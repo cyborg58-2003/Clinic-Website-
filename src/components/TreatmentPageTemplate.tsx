@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Treatment, treatmentsData, departments } from "../lib/treatments";
 import { getTreatmentImage } from "../lib/treatmentImages";
+import { getTypeTagStyle } from "../lib/badgeUtils";
 
 const getDeptLabel = (deptId: string): string => {
   const found = departments.find((d) => d.id === deptId);
@@ -207,7 +208,21 @@ export default function TreatmentPageTemplate({ treatment }: TemplateProps) {
                       {treatment.downtime}
                     </div>
                   )}
-                <div className="badge-standard flex items-center gap-1.5 py-1 text-[11px]">{badgeText}</div>
+                {(() => {
+                  const style = getTypeTagStyle(badgeText);
+                  return (
+                    <div
+                      className="px-3 py-1 text-[11px] font-bold rounded-full uppercase tracking-wider transition-transform duration-200 hover:scale-105"
+                      style={{
+                        backgroundColor: style.bg,
+                        color: style.color,
+                        border: style.border,
+                      }}
+                    >
+                      {badgeText}
+                    </div>
+                  );
+                })()}
               </div>
 
               {/* Key Highlights */}

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight, Calendar, Clock, Search } from "lucide-react";
 import { treatmentsData } from "../../../lib/treatments";
 import { getTreatmentImage } from "../../../lib/treatmentImages";
+import { getTypeTagStyle } from "../../../lib/badgeUtils";
 
 // Helper function to get department title
 function getDeptTitle(dept: string): string {
@@ -313,16 +314,24 @@ function DepartmentComponent() {
                               }}
                             />
                             {/* Badge info */}
-                            <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
-                              <span
-                                className="inline-block rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs"
-                                style={{
-                                  backgroundColor: "#C9A84C",
-                                  border: "1px solid rgba(255, 255, 255, 0.45)",
-                                }}
-                              >
-                                {t.typeTag || "NON-SURGICAL"}
-                              </span>
+                            <div className="absolute top-2.5 left-2.5 flex justify-between items-center z-10 pointer-events-none">
+                              {(() => {
+                                const tagText = t.typeTag || "NON-SURGICAL";
+                                const badgeStyle = getTypeTagStyle(tagText);
+                                return (
+                                  <span
+                                    className="inline-block rounded-full px-2.5 py-0.5 text-[9.5px] font-extrabold uppercase tracking-wider shadow-sm transition-transform duration-200 group-hover:scale-105"
+                                    style={{
+                                      backgroundColor: badgeStyle.darkBg,
+                                      color: badgeStyle.darkColor,
+                                      border: badgeStyle.darkBorder,
+                                      boxShadow: "0 2px 6px rgba(0,0,0,0.3)",
+                                    }}
+                                  >
+                                    {tagText}
+                                  </span>
+                                );
+                              })()}
                               {t.downtime && t.downtime !== "None" && t.downtime.trim() !== "" && (
                                 <span
                                   className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
