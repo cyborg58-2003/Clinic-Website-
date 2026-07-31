@@ -1,0 +1,1 @@
+Place your doctor.png file in this folder. It will then be loaded at the URL "/doctor.png" in the web application.

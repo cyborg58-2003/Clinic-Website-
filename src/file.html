@@ -1,0 +1,2160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DFJ Clinics — Dr. Farha Javaid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #2d4a6b;
+        --primary-light: #3e5f84;
+        --accent: #c9a84c;
+        --accent-soft: #e4d6a7;
+        --bg: #f5f7fa;
+        --bg-secondary: #eef2f6;
+        --text: #1a2b3c;
+        --text-muted: #5a6b7d;
+        --white: #ffffff;
+        --line: #dce3ea;
+        --radius: 14px;
+        --shadow: 0 8px 30px rgba(45, 74, 107, 0.08);
+        --shadow-lg: 0 20px 60px rgba(45, 74, 107, 0.14);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Playfair Display", serif;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--primary);
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      ul {
+        list-style: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        background: none;
+      }
+      .container {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+      .eyebrow {
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 24px;
+        height: 1.5px;
+        background: var(--accent);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 15px 30px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14.5px;
+        transition: all 0.25s ease;
+        white-space: nowrap;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: var(--primary-light);
+        transform: translateY(-1px);
+      }
+      .btn-gold {
+        background: var(--accent);
+        color: #2a2110;
+      }
+      .btn-gold:hover {
+        background: #d8b85c;
+        transform: translateY(-1px);
+      }
+      .btn-outline {
+        border: 1.5px solid var(--primary);
+        color: var(--primary);
+      }
+      .btn-outline:hover {
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-ghost-white {
+        border: 1.5px solid rgba(255, 255, 255, 0.5);
+        color: #fff;
+      }
+      .btn-ghost-white:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: #fff;
+      }
+
+      /* ---------- NAV ---------- */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 82px;
+      }
+      .logo {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+      .logo .name {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--primary);
+      }
+      .logo .tag {
+        font-size: 10.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .nav-links > li {
+        position: relative;
+      }
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 12px 16px;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--text);
+        border-radius: 8px;
+        transition: color 0.2s ease;
+      }
+      .nav-link:hover,
+      .nav-link.active-trigger {
+        color: var(--primary);
+      }
+      .nav-link .chev {
+        width: 9px;
+        height: 9px;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(45deg) translateY(-2px);
+        transition: transform 0.25s ease;
+      }
+      .has-mega:hover .chev,
+      .has-mega.open .chev {
+        transform: rotate(225deg) translateY(2px);
+      }
+      .nav-cta-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .icon-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg-secondary);
+        color: var(--primary);
+      }
+
+      /* Mega menu */
+      .mega-panel {
+        position: absolute;
+        top: calc(100% + 14px);
+        left: 50%;
+        transform: translateX(-50%) translateY(8px);
+        width: 920px;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--line);
+        padding: 32px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.22s ease,
+          transform 0.22s ease;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr) 1.1fr;
+        gap: 0;
+      }
+      .has-mega.open .mega-panel {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0);
+      }
+      .mega-col {
+        padding: 0 22px;
+        border-right: 1px solid var(--line);
+      }
+      .mega-col:first-child {
+        padding-left: 0;
+      }
+      .mega-col-title {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--primary);
+        margin-bottom: 16px;
+      }
+      .mega-col-title .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .mega-col ul li a {
+        display: block;
+        padding: 8px 0;
+        font-size: 14px;
+        color: var(--text-muted);
+        font-weight: 500;
+        border-radius: 6px;
+        transition:
+          color 0.15s ease,
+          padding-left 0.15s ease;
+      }
+      .mega-col ul li a:hover {
+        color: var(--primary);
+        padding-left: 4px;
+      }
+      .mega-col .view-all {
+        margin-top: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .mega-featured {
+        padding-left: 24px;
+        display: flex;
+        flex-direction: column;
+      }
+      .mega-featured .card {
+        background: linear-gradient(160deg, var(--primary) 0%, #1c3450 100%);
+        border-radius: 12px;
+        padding: 22px;
+        color: #fff;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 220px;
+        position: relative;
+        overflow: hidden;
+      }
+      .mega-featured .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 80% 0%, rgba(201, 168, 76, 0.35), transparent 55%);
+      }
+      .mega-featured .card .tag {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent-soft);
+        font-weight: 700;
+        position: relative;
+      }
+      .mega-featured .card h4 {
+        color: #fff;
+        font-size: 19px;
+        margin: 8px 0 10px;
+        position: relative;
+      }
+      .mega-featured .card a {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--accent);
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      /* Mobile nav */
+      .burger {
+        display: none;
+        width: 40px;
+        height: 40px;
+        align-items: center;
+        justify-content: center;
+      }
+      .burger span,
+      .burger span::before,
+      .burger span::after {
+        content: "";
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: var(--primary);
+        position: relative;
+        transition: 0.25s;
+      }
+      .burger span::before {
+        position: absolute;
+        top: -6px;
+      }
+      .burger span::after {
+        position: absolute;
+        top: 6px;
+      }
+
+      .mobile-panel {
+        display: none;
+        position: fixed;
+        inset: 82px 0 0 0;
+        background: #fff;
+        z-index: 190;
+        overflow-y: auto;
+        padding: 24px 24px 100px;
+        transform: translateY(-8px);
+        opacity: 0;
+        transition: 0.2s;
+      }
+      .mobile-panel.open {
+        display: block;
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .m-acc {
+        border-bottom: 1px solid var(--line);
+      }
+      .m-acc-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 4px;
+        font-weight: 700;
+        font-size: 15.5px;
+        color: var(--primary);
+      }
+      .m-acc-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      .m-acc.open .m-acc-body {
+        max-height: 400px;
+      }
+      .m-acc-body a {
+        display: block;
+        padding: 9px 4px;
+        color: var(--text-muted);
+        font-size: 14.5px;
+      }
+      .m-plain {
+        display: block;
+        padding: 18px 4px;
+        font-weight: 700;
+        color: var(--primary);
+        border-bottom: 1px solid var(--line);
+        font-size: 15.5px;
+      }
+
+      /* ---------- HERO ---------- */
+      .hero {
+        position: relative;
+        padding: 90px 0 100px;
+        background:
+          radial-gradient(circle at 85% 20%, rgba(201, 168, 76, 0.12), transparent 45%),
+          linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg) 100%);
+        overflow: hidden;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 60px;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: 48px;
+        line-height: 1.12;
+        margin-bottom: 22px;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+      .hero p.lead {
+        font-size: 17px;
+        color: var(--text-muted);
+        max-width: 480px;
+        margin-bottom: 34px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 14px;
+        margin-bottom: 40px;
+      }
+      .hero-trust {
+        display: flex;
+        gap: 34px;
+      }
+      .hero-trust .stat b {
+        display: block;
+        font-family: "Playfair Display", serif;
+        font-size: 26px;
+        color: var(--primary);
+      }
+      .hero-trust .stat span {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        font-weight: 500;
+      }
+      .hero-visual {
+        position: relative;
+        border-radius: 20px;
+        background: linear-gradient(155deg, #3e5f84, #1c3450);
+        aspect-ratio: 4/4.6;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+      }
+      .hero-visual::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 30% 100%, rgba(201, 168, 76, 0.4), transparent 60%);
+      }
+      .hero-visual .badge {
+        position: absolute;
+        bottom: 24px;
+        left: 24px;
+        right: 24px;
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 12px;
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        z-index: 2;
+      }
+      .hero-visual .badge .initials {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .hero-visual .badge b {
+        display: block;
+        font-size: 14px;
+        color: var(--primary);
+      }
+      .hero-visual .badge span {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      /* ---------- SECTION HEAD ---------- */
+      .sec {
+        padding: 88px 0;
+      }
+      .sec-head {
+        max-width: 640px;
+        margin-bottom: 52px;
+      }
+      .sec-head.center {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+      }
+      .sec-head h2 {
+        font-size: 36px;
+        line-height: 1.2;
+      }
+      .sec-head p {
+        color: var(--text-muted);
+        margin-top: 14px;
+        font-size: 15.5px;
+      }
+
+      /* ---------- DEPARTMENTS ---------- */
+      .dept-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+      }
+      .dept-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 30px 26px;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .dept-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-lg);
+      }
+      .dept-card .icon-wrap {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        background: var(--bg-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        color: var(--primary);
+      }
+      .dept-card:hover .icon-wrap {
+        background: var(--primary);
+        color: #fff;
+      }
+      .dept-card h3 {
+        font-size: 19px;
+        margin-bottom: 10px;
+      }
+      .dept-card p {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+        min-height: 64px;
+      }
+      .dept-card .count {
+        font-size: 12px;
+        color: var(--accent);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 14px;
+        display: block;
+      }
+      .dept-card .link {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--primary);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .dept-card .link .arrow {
+        transition: transform 0.2s;
+      }
+      .dept-card:hover .link .arrow {
+        transform: translateX(4px);
+      }
+
+      /* ---------- TREATMENTS ---------- */
+      .treat-scroller {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+      }
+      .t-card {
+        background: #fff;
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        transition: 0.25s;
+        cursor: pointer;
+      }
+      .t-card:hover {
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-5px);
+      }
+      .t-card .thumb {
+        aspect-ratio: 4/3.1;
+        position: relative;
+      }
+      .t-card:nth-child(1) .thumb {
+        background: linear-gradient(140deg, #c9a84c, #8e6f2b);
+      }
+      .t-card:nth-child(2) .thumb {
+        background: linear-gradient(140deg, #2d4a6b, #0f1e2e);
+      }
+      .t-card:nth-child(3) .thumb {
+        background: linear-gradient(140deg, #7c93a8, #2d4a6b);
+      }
+      .t-card:nth-child(4) .thumb {
+        background: linear-gradient(140deg, #d8b85c, #2d4a6b);
+      }
+      .t-card .thumb .pill {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--primary);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 11px;
+        border-radius: 100px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .t-body {
+        padding: 20px 20px 22px;
+      }
+      .t-body h4 {
+        font-size: 16.5px;
+        margin-bottom: 8px;
+      }
+      .t-body p {
+        font-size: 13.3px;
+        color: var(--text-muted);
+        margin-bottom: 14px;
+      }
+      .t-body .more {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      /* ---------- WHY CHOOSE ---------- */
+      .why-wrap {
+        background: var(--primary);
+        border-radius: 24px;
+        padding: 70px 60px;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .why-wrap::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 90% 10%, rgba(201, 168, 76, 0.25), transparent 50%);
+      }
+      .why-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 60px;
+        position: relative;
+      }
+      .why-wrap .sec-head h2 {
+        color: #fff;
+      }
+      .why-wrap .sec-head p {
+        color: rgba(255, 255, 255, 0.72);
+      }
+      .why-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+      }
+      .why-item {
+        display: flex;
+        gap: 16px;
+      }
+      .why-item .num {
+        font-family: "Playfair Display", serif;
+        font-size: 26px;
+        color: var(--accent);
+        font-style: italic;
+        flex-shrink: 0;
+      }
+      .why-item h4 {
+        color: #fff;
+        font-size: 16px;
+        margin-bottom: 6px;
+      }
+      .why-item p {
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.65);
+      }
+
+      /* ---------- DOCTOR ---------- */
+      .doctor-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 60px;
+        align-items: center;
+      }
+      .doctor-photo {
+        aspect-ratio: 3/3.6;
+        border-radius: 20px;
+        background: linear-gradient(150deg, #eef2f6, #dce3ea);
+        position: relative;
+        box-shadow: var(--shadow);
+      }
+      .doctor-photo .frame {
+        position: absolute;
+        inset: 18px;
+        border: 1.5px solid var(--accent);
+        border-radius: 14px;
+      }
+      .cred-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 24px 0 30px;
+      }
+      .cred-chip {
+        background: var(--bg-secondary);
+        border-radius: 100px;
+        padding: 9px 16px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .cred-chip .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      /* ---------- TESTIMONIALS ---------- */
+      .testi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      .testi-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 28px;
+      }
+      .stars {
+        color: var(--accent);
+        font-size: 14px;
+        margin-bottom: 14px;
+        letter-spacing: 2px;
+      }
+      .testi-card p {
+        font-size: 14.5px;
+        color: var(--text);
+        margin-bottom: 20px;
+        font-style: italic;
+      }
+      .testi-who {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .testi-who .av {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--bg-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        color: var(--primary);
+      }
+      .testi-who b {
+        font-size: 13.5px;
+        display: block;
+      }
+      .testi-who span {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      /* ---------- BOOKING ---------- */
+      .booking-wrap {
+        background: var(--bg-secondary);
+        border-radius: 24px;
+        padding: 60px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+      .booking-form {
+        background: #fff;
+        border-radius: 16px;
+        padding: 32px;
+        box-shadow: var(--shadow);
+      }
+      .field {
+        margin-bottom: 16px;
+      }
+      .field label {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--text-muted);
+        display: block;
+        margin-bottom: 7px;
+      }
+      .field input,
+      .field select {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+        color: var(--text);
+      }
+      .field input:focus,
+      .field select:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+
+      /* ---------- FOOTER ---------- */
+      footer {
+        background: #1c3450;
+        color: rgba(255, 255, 255, 0.7);
+        padding: 70px 0 28px;
+      }
+      .foot-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
+        gap: 50px;
+        margin-bottom: 50px;
+      }
+      footer h4 {
+        color: #fff;
+        font-size: 14px;
+        margin-bottom: 18px;
+        font-family: "Inter", sans-serif;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      footer .logo .name {
+        color: #fff;
+      }
+      footer p.desc {
+        font-size: 13.5px;
+        margin: 14px 0 20px;
+        max-width: 280px;
+      }
+      footer li a {
+        display: block;
+        padding: 6px 0;
+        font-size: 13.5px;
+        transition: color 0.2s;
+      }
+      footer li a:hover {
+        color: var(--accent);
+      }
+      .foot-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 24px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 12.5px;
+      }
+
+      /* ---------- STICKY MOBILE CTA ---------- */
+      .sticky-cta {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 180;
+        background: #fff;
+        border-top: 1px solid var(--line);
+        padding: 12px 16px;
+        box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.06);
+        gap: 10px;
+      }
+      .sticky-cta a {
+        flex: 1;
+        text-align: center;
+        padding: 13px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .sticky-cta .wa {
+        background: #e9f9ee;
+        color: #1e8a4c;
+      }
+      .sticky-cta .book {
+        background: var(--primary);
+        color: #fff;
+      }
+
+      /* ================= TREATMENT TEMPLATE PAGE ================= */
+      #treatment-page {
+        display: none;
+      }
+      #treatment-page.active {
+        display: block;
+      }
+      #home-page.hidden {
+        display: none;
+      }
+
+      .tp-hero {
+        background: linear-gradient(160deg, var(--primary), #16283d);
+        color: #fff;
+        padding: 56px 0 64px;
+        position: relative;
+        overflow: hidden;
+      }
+      .tp-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 85% 20%, rgba(201, 168, 76, 0.28), transparent 50%);
+      }
+      .tp-breadcrumb {
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 18px;
+        position: relative;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .tp-breadcrumb a {
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 600;
+      }
+      .tp-hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 50px;
+        align-items: center;
+        position: relative;
+      }
+      .tp-hero h1 {
+        color: #fff;
+        font-size: 40px;
+        margin-bottom: 16px;
+      }
+      .tp-hero p {
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 15.5px;
+        max-width: 460px;
+        margin-bottom: 28px;
+      }
+      .tp-meta {
+        display: flex;
+        gap: 26px;
+        margin-top: 10px;
+      }
+      .tp-meta div span {
+        display: block;
+        font-size: 11.5px;
+        color: var(--accent-soft);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 4px;
+      }
+      .tp-meta div b {
+        font-size: 14.5px;
+        color: #fff;
+      }
+      .tp-hero-visual {
+        aspect-ratio: 1/1;
+        border-radius: 18px;
+        background: linear-gradient(150deg, #c9a84c, #8e6f2b);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .tp-body-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 56px;
+        align-items: start;
+      }
+      .tp-section {
+        margin-bottom: 52px;
+      }
+      .tp-section h2 {
+        font-size: 26px;
+        margin-bottom: 16px;
+      }
+      .tp-section p {
+        color: var(--text-muted);
+        font-size: 15px;
+        margin-bottom: 14px;
+      }
+      .tp-benefits {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .tp-benefit {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .tp-benefit .check {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--bg-secondary);
+        color: var(--primary);
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .tp-benefit p {
+        margin: 0;
+        font-size: 13.8px;
+        color: var(--text);
+      }
+
+      .tp-steps {
+        counter-reset: step;
+      }
+      .tp-step {
+        display: flex;
+        gap: 20px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .tp-step:last-child {
+        border-bottom: none;
+      }
+      .tp-step .n {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 24px;
+        color: var(--accent);
+        width: 36px;
+        flex-shrink: 0;
+      }
+      .tp-step h4 {
+        font-size: 15.5px;
+        margin-bottom: 6px;
+      }
+      .tp-step p {
+        font-size: 13.8px;
+        margin: 0;
+        color: var(--text-muted);
+      }
+
+      .tp-faq-item {
+        border-bottom: 1px solid var(--line);
+      }
+      .tp-faq-q {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 2px;
+        font-weight: 600;
+        font-size: 14.5px;
+        color: var(--primary);
+        cursor: pointer;
+      }
+      .tp-faq-a {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      .tp-faq-a p {
+        padding: 0 2px 18px;
+        font-size: 13.8px;
+        color: var(--text-muted);
+      }
+      .tp-faq-item.open .tp-faq-a {
+        max-height: 200px;
+      }
+      .tp-faq-q .plus {
+        transition: transform 0.2s;
+      }
+      .tp-faq-item.open .plus {
+        transform: rotate(45deg);
+      }
+
+      .tp-sidebar {
+        position: sticky;
+        top: 100px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .tp-book-card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 26px;
+        box-shadow: var(--shadow);
+      }
+      .tp-book-card h4 {
+        font-size: 16px;
+        margin-bottom: 6px;
+      }
+      .tp-book-card p {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-bottom: 18px;
+      }
+      .tp-doctor-mini {
+        background: var(--bg-secondary);
+        border-radius: 14px;
+        padding: 22px;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .tp-doctor-mini .av {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .tp-doctor-mini b {
+        font-size: 13.5px;
+        display: block;
+      }
+      .tp-doctor-mini span {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+      .tp-related {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .tp-related a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 14px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--primary);
+      }
+      .tp-related a:hover {
+        background: var(--bg-secondary);
+      }
+
+      /* ---------- RESPONSIVE ---------- */
+      @media (max-width: 980px) {
+        .nav-links,
+        .nav-cta-group .btn-outline {
+          display: none;
+        }
+        .burger {
+          display: flex;
+        }
+        .hero-grid,
+        .doctor-grid,
+        .why-grid,
+        .booking-wrap,
+        .tp-hero-grid,
+        .tp-body-grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        .dept-grid,
+        .treat-scroller {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .testi-grid {
+          grid-template-columns: 1fr;
+        }
+        .why-list {
+          grid-template-columns: 1fr;
+        }
+        .foot-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 34px;
+        }
+        .sticky-cta {
+          display: flex;
+        }
+        .sec {
+          padding: 56px 0;
+        }
+        body {
+          padding-bottom: 70px;
+        }
+        .tp-sidebar {
+          position: static;
+        }
+        .hero h1 {
+          font-size: 34px;
+        }
+        .tp-hero h1 {
+          font-size: 29px;
+        }
+      }
+      @media (max-width: 600px) {
+        .container {
+          padding: 0 20px;
+        }
+        .dept-grid,
+        .treat-scroller,
+        .tp-benefits {
+          grid-template-columns: 1fr;
+        }
+        .foot-grid {
+          grid-template-columns: 1fr;
+        }
+        .why-wrap,
+        .booking-wrap {
+          padding: 36px 24px;
+        }
+        .hero-trust {
+          flex-wrap: wrap;
+          gap: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- =============== HEADER / NAV =============== -->
+    <header>
+      <div class="container navbar">
+        <a href="#" class="logo">
+          <span class="name">DFJ Clinics</span>
+          <span class="tag">Dr. Farha Javaid</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a class="nav-link" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#doctor">About</a></li>
+          <li class="has-mega" id="megaTrigger">
+            <a class="nav-link" href="#treatments" onclick="return false;"
+              >Treatments <span class="chev"></span
+            ></a>
+            <div class="mega-panel">
+              <div class="mega-col">
+                <div class="mega-col-title"><span class="dot"></span>Aesthetic</div>
+                <ul>
+                  <li>
+                    <a
+                      href="#"
+                      onclick="
+                        openTreatment('botox');
+                        return false;
+                      "
+                      >Botox</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="#"
+                      onclick="
+                        openTreatment('hifu');
+                        return false;
+                      "
+                      >HIFU Face Lift</a
+                    >
+                  </li>
+                  <li>
+                    <a
+                      href="#"
+                      onclick="
+                        openTreatment('hydrafacial');
+                        return false;
+                      "
+                      >Medical Grade HydraFacial</a
+                    >
+                  </li>
+                  <li><a href="#">Laser Hair Removal</a></li>
+                  <li><a href="#">Thread Lift &amp; Fillers</a></li>
+                </ul>
+                <a class="view-all" href="#">View all 25 →</a>
+              </div>
+              <div class="mega-col">
+                <div class="mega-col-title"><span class="dot"></span>Gynecology</div>
+                <ul>
+                  <li>
+                    <a
+                      href="#"
+                      onclick="
+                        openTreatment('pcos');
+                        return false;
+                      "
+                      >PCOS</a
+                    >
+                  </li>
+                  <li><a href="#">Fibroids</a></li>
+                  <li><a href="#">Recurrent UTI</a></li>
+                  <li><a href="#">Irregular Periods</a></li>
+                  <li><a href="#">Hormonal Issues</a></li>
+                </ul>
+                <a class="view-all" href="#">View all 6 →</a>
+              </div>
+              <div class="mega-col">
+                <div class="mega-col-title"><span class="dot"></span>Obstetrics</div>
+                <ul>
+                  <li>
+                    <a
+                      href="#"
+                      onclick="
+                        openTreatment('painless-delivery');
+                        return false;
+                      "
+                      >Painless Delivery</a
+                    >
+                  </li>
+                  <li><a href="#">Normal Delivery</a></li>
+                  <li><a href="#">C-Section</a></li>
+                  <li><a href="#">Infertility</a></li>
+                  <li><a href="#">Pregnancy Care</a></li>
+                </ul>
+                <a class="view-all" href="#">View all 6 →</a>
+              </div>
+              <div class="mega-col">
+                <div class="mega-col-title"><span class="dot"></span>Aesthetic Gynecology</div>
+                <ul>
+                  <li>
+                    <a
+                      href="#"
+                      onclick="
+                        openTreatment('vaginal-tightening');
+                        return false;
+                      "
+                      >Vaginal Tightening</a
+                    >
+                  </li>
+                  <li><a href="#">Labiaplasty</a></li>
+                  <li><a href="#">Vaginoplasty</a></li>
+                  <li><a href="#">Botox for Vaginismus</a></li>
+                  <li><a href="#">Hymenoplasty</a></li>
+                </ul>
+                <a class="view-all" href="#">View all 11 →</a>
+              </div>
+              <div class="mega-featured">
+                <div class="card">
+                  <span class="tag">Featured this month</span>
+                  <h4>HIFU Face Lift</h4>
+                  <a
+                    href="#"
+                    onclick="
+                      openTreatment('hifu');
+                      return false;
+                    "
+                    >Explore treatment →</a
+                  >
+                </div>
+              </div>
+            </div>
+          </li>
+          <li><a class="nav-link" href="#doctor">Doctor</a></li>
+          <li><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-cta-group">
+          <a href="#" class="btn btn-outline">Call Now</a>
+          <a href="#booking" class="btn btn-gold">Book Appointment</a>
+          <button class="burger" id="burgerBtn" aria-label="Menu"><span></span></button>
+        </div>
+      </div>
+
+      <!-- Mobile panel -->
+      <div class="mobile-panel" id="mobilePanel">
+        <a class="m-plain" href="#home">Home</a>
+        <a class="m-plain" href="#doctor">About</a>
+        <div class="m-acc">
+          <div class="m-acc-head" onclick="this.parentElement.classList.toggle('open')">
+            Treatments <span class="plus">+</span>
+          </div>
+          <div class="m-acc-body">
+            <a href="#" style="font-weight: 700; color: var(--primary)">Aesthetic Treatments</a>
+            <a
+              href="#"
+              onclick="
+                openTreatment('botox');
+                return false;
+              "
+              >— Botox</a
+            >
+            <a
+              href="#"
+              onclick="
+                openTreatment('hifu');
+                return false;
+              "
+              >— HIFU Face Lift</a
+            >
+            <a href="#" style="font-weight: 700; color: var(--primary); margin-top: 10px"
+              >Gynecological Concerns</a
+            >
+            <a
+              href="#"
+              onclick="
+                openTreatment('pcos');
+                return false;
+              "
+              >— PCOS</a
+            >
+            <a href="#" style="font-weight: 700; color: var(--primary); margin-top: 10px"
+              >Obstetrics</a
+            >
+            <a
+              href="#"
+              onclick="
+                openTreatment('painless-delivery');
+                return false;
+              "
+              >— Painless Delivery</a
+            >
+            <a href="#" style="font-weight: 700; color: var(--primary); margin-top: 10px"
+              >Aesthetic Gynecology</a
+            >
+            <a
+              href="#"
+              onclick="
+                openTreatment('vaginal-tightening');
+                return false;
+              "
+              >— Vaginal Tightening</a
+            >
+          </div>
+        </div>
+        <a class="m-plain" href="#doctor">Doctor</a>
+        <a class="m-plain" href="#gallery">Gallery</a>
+        <a class="m-plain" href="#testimonials">Testimonials</a>
+        <a class="m-plain" href="#contact">Contact</a>
+        <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px">
+          <a href="#" class="btn btn-outline">Call Now</a>
+          <a href="#booking" class="btn btn-gold">Book Appointment</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- =============== HOME PAGE =============== -->
+    <div id="home-page">
+      <!-- HERO -->
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">Wah Cantt's Premier Women's Health &amp; Aesthetic Clinic</div>
+            <h1>Care that understands <em>every</em> chapter of a woman's life.</h1>
+            <p class="lead">
+              From aesthetic treatments to obstetrics and specialised gynecological care — Dr. Farha
+              Javaid brings 45+ treatments together under one trusted roof.
+            </p>
+            <div class="hero-actions">
+              <a href="#booking" class="btn btn-primary">Book Appointment</a>
+              <a href="#treatments" class="btn btn-outline">Explore Treatments</a>
+            </div>
+            <div class="hero-trust">
+              <div class="stat"><b>12+</b><span>Years Experience</span></div>
+              <div class="stat"><b>8,000+</b><span>Patients Treated</span></div>
+              <div class="stat"><b>45+</b><span>Treatments Offered</span></div>
+              <div class="stat"><b>4.9★</b><span>Patient Rating</span></div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="badge">
+              <div class="initials">FJ</div>
+              <div>
+                <b>Dr. Farha Javaid</b>
+                <span>Aesthetic Gynecologist &amp; Obstetrician</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEPARTMENTS -->
+      <section class="sec" id="treatments">
+        <div class="container">
+          <div class="sec-head">
+            <div class="eyebrow">Departments</div>
+            <h2>Four departments, one standard of care</h2>
+            <p>
+              Every treatment is grouped by the department that best explains what it treats — not
+              how the clinic is organised internally.
+            </p>
+          </div>
+          <div class="dept-grid">
+            <div class="dept-card">
+              <div class="icon-wrap">✦</div>
+              <span class="count">25 Treatments</span>
+              <h3>Aesthetic Treatments</h3>
+              <p>
+                Skin, face and body treatments — from HydraFacials and Botox to HIFU and hair
+                transplant.
+              </p>
+              <a class="link" href="#">Explore Treatments <span class="arrow">→</span></a>
+            </div>
+            <div class="dept-card">
+              <div class="icon-wrap">◈</div>
+              <span class="count">6 Treatments</span>
+              <h3>Gynecological Concerns</h3>
+              <p>
+                PCOS, fibroids, recurrent infections and hormonal issues, diagnosed and managed with
+                care.
+              </p>
+              <a class="link" href="#">Explore Treatments <span class="arrow">→</span></a>
+            </div>
+            <div class="dept-card">
+              <div class="icon-wrap">◐</div>
+              <span class="count">6 Treatments</span>
+              <h3>Obstetrics</h3>
+              <p>
+                Pregnancy care, painless delivery, C-section and support through recurrent
+                miscarriage.
+              </p>
+              <a class="link" href="#">Explore Treatments <span class="arrow">→</span></a>
+            </div>
+            <div class="dept-card">
+              <div class="icon-wrap">❖</div>
+              <span class="count">11 Treatments</span>
+              <h3>Aesthetic Gynecology</h3>
+              <p>
+                Private, judgement-free care — from vaginal tightening to labiaplasty and
+                hymenoplasty.
+              </p>
+              <a class="link" href="#">Explore Treatments <span class="arrow">→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- POPULAR TREATMENTS -->
+      <section class="sec" style="background: var(--bg-secondary)">
+        <div class="container">
+          <div class="sec-head">
+            <div class="eyebrow">Most Requested</div>
+            <h2>Popular treatments this season</h2>
+          </div>
+          <div class="treat-scroller">
+            <div class="t-card" onclick="openTreatment('botox')">
+              <div class="thumb"><span class="pill">Aesthetic</span></div>
+              <div class="t-body">
+                <h4>Botox</h4>
+                <p>Smooth fine lines with a 15-minute, no-downtime treatment.</p>
+                <span class="more">Learn more →</span>
+              </div>
+            </div>
+            <div class="t-card" onclick="openTreatment('pcos')">
+              <div class="thumb"><span class="pill">Gynecology</span></div>
+              <div class="t-body">
+                <h4>PCOS Care</h4>
+                <p>A structured plan to manage symptoms and restore cycle regularity.</p>
+                <span class="more">Learn more →</span>
+              </div>
+            </div>
+            <div class="t-card" onclick="openTreatment('painless-delivery')">
+              <div class="thumb"><span class="pill">Obstetrics</span></div>
+              <div class="t-body">
+                <h4>Painless Delivery</h4>
+                <p>Epidural-supported delivery for a calmer, safer birth experience.</p>
+                <span class="more">Learn more →</span>
+              </div>
+            </div>
+            <div class="t-card" onclick="openTreatment('hifu')">
+              <div class="thumb"><span class="pill">Aesthetic</span></div>
+              <div class="t-body">
+                <h4>HIFU Face Lift</h4>
+                <p>Non-surgical lifting and tightening using focused ultrasound.</p>
+                <span class="more">Learn more →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY CHOOSE -->
+      <section class="sec">
+        <div class="container">
+          <div class="why-wrap">
+            <div class="why-grid">
+              <div class="sec-head" style="margin-bottom: 0">
+                <div class="eyebrow" style="color: var(--accent-soft)">Why DFJ Clinics</div>
+                <h2>Built around trust, privacy and results</h2>
+                <p>
+                  A clinic designed so every patient — whether here for a facial or a delivery —
+                  feels equally seen.
+                </p>
+              </div>
+              <div class="why-list">
+                <div class="why-item">
+                  <span class="num">01</span>
+                  <div>
+                    <h4>Private consultation rooms</h4>
+                    <p>Especially important for aesthetic gynecology and sensitive concerns.</p>
+                  </div>
+                </div>
+                <div class="why-item">
+                  <span class="num">02</span>
+                  <div>
+                    <h4>One doctor, full continuity</h4>
+                    <p>Dr. Farha personally oversees every treatment plan.</p>
+                  </div>
+                </div>
+                <div class="why-item">
+                  <span class="num">03</span>
+                  <div>
+                    <h4>Transparent pricing</h4>
+                    <p>No hidden consultation fees or upsells.</p>
+                  </div>
+                </div>
+                <div class="why-item">
+                  <span class="num">04</span>
+                  <div>
+                    <h4>WhatsApp-first support</h4>
+                    <p>Book, ask, and follow up without phone-tag.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOCTOR -->
+      <section class="sec" id="doctor">
+        <div class="container doctor-grid">
+          <div class="doctor-photo"><div class="frame"></div></div>
+          <div>
+            <div class="eyebrow">Your Doctor</div>
+            <h2 style="font-size: 32px; margin-bottom: 16px">Dr. Farha Javaid</h2>
+            <p
+              style="
+                color: var(--text-muted);
+                font-size: 15.5px;
+                max-width: 520px;
+                margin-bottom: 6px;
+              "
+            >
+              Aesthetic Gynecologist, Obstetrician and Cosmetic Physician based in Wah Cantt, with
+              over a decade dedicated to women's health across every life stage.
+            </p>
+            <div class="cred-row">
+              <span class="cred-chip"><span class="dot"></span>MBBS, FCPS Gynecology</span>
+              <span class="cred-chip"><span class="dot"></span>Aesthetic Medicine Cert.</span>
+              <span class="cred-chip"><span class="dot"></span>12+ Years Practice</span>
+            </div>
+            <a href="#booking" class="btn btn-primary">Book a Consultation</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="sec" id="testimonials" style="background: var(--bg-secondary)">
+        <div class="container">
+          <div class="sec-head center">
+            <div class="eyebrow" style="justify-content: center">Patient Stories</div>
+            <h2>What patients say</h2>
+          </div>
+          <div class="testi-grid">
+            <div class="testi-card">
+              <div class="stars">★★★★★</div>
+              <p>
+                "Dr. Farha explained every option clearly before my HydraFacial. No pressure, just
+                honest advice."
+              </p>
+              <div class="testi-who">
+                <div class="av">A</div>
+                <div><b>Ayesha K.</b><span>Aesthetic Patient</span></div>
+              </div>
+            </div>
+            <div class="testi-card">
+              <div class="stars">★★★★★</div>
+              <p>
+                "My painless delivery was exactly that. The team stayed calm and made me feel
+                completely safe."
+              </p>
+              <div class="testi-who">
+                <div class="av">S</div>
+                <div><b>Sana M.</b><span>Obstetrics Patient</span></div>
+              </div>
+            </div>
+            <div class="testi-card">
+              <div class="stars">★★★★★</div>
+              <p>
+                "Finally a clinic where I could ask sensitive questions without feeling awkward."
+              </p>
+              <div class="testi-who">
+                <div class="av">R</div>
+                <div><b>Rabia H.</b><span>Aesthetic Gynecology</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOOKING -->
+      <section class="sec" id="booking">
+        <div class="container">
+          <div class="booking-wrap">
+            <div>
+              <div class="eyebrow">Book Appointment</div>
+              <h2 style="font-size: 32px; margin-bottom: 16px">
+                Let's find the right treatment for you
+              </h2>
+              <p
+                style="
+                  color: var(--text-muted);
+                  font-size: 15px;
+                  margin-bottom: 22px;
+                  max-width: 420px;
+                "
+              >
+                Prefer WhatsApp? Message us directly and we'll confirm a slot within the hour.
+              </p>
+              <a href="#" class="btn btn-gold">Message on WhatsApp</a>
+            </div>
+            <div class="booking-form">
+              <div class="field">
+                <label>Full Name</label><input type="text" placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label>Phone Number</label><input type="text" placeholder="03XX-XXXXXXX" />
+              </div>
+              <div class="field">
+                <label>Department</label>
+                <select>
+                  <option>Aesthetic Treatments</option>
+                  <option>Gynecological Concerns</option>
+                  <option>Obstetrics</option>
+                  <option>Aesthetic Gynecology</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" style="width: 100%">Request Appointment</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer id="contact">
+        <div class="container">
+          <div class="foot-grid">
+            <div>
+              <div class="logo"><span class="name">DFJ Clinics</span></div>
+              <p class="desc">
+                Aesthetic, gynecological and obstetric care under Dr. Farha Javaid, Wah Cantt.
+              </p>
+            </div>
+            <div>
+              <h4>Departments</h4>
+              <ul>
+                <li><a href="#">Aesthetic Treatments</a></li>
+                <li><a href="#">Gynecological Concerns</a></li>
+                <li><a href="#">Obstetrics</a></li>
+                <li><a href="#">Aesthetic Gynecology</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Clinic</h4>
+              <ul>
+                <li><a href="#doctor">About Dr. Farha</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#booking">Book Appointment</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Contact</h4>
+              <ul>
+                <li><a href="#">Wah Cantt, Punjab</a></li>
+                <li><a href="#">+92 3XX XXXXXXX</a></li>
+                <li><a href="#">WhatsApp Us</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="foot-bottom">
+            <span>© 2026 DFJ Clinics. All rights reserved.</span>
+            <span>Privacy Policy · Terms</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- =============== REUSABLE TREATMENT TEMPLATE PAGE =============== -->
+    <div id="treatment-page">
+      <section class="tp-hero">
+        <div class="container">
+          <div class="tp-breadcrumb">
+            <a
+              href="#"
+              onclick="
+                closeTreatment();
+                return false;
+              "
+              >Home</a
+            >
+            / <a href="#">Treatments</a> / <span id="tp-crumb-dept">Aesthetic</span> /
+            <span id="tp-crumb-name">Botox</span>
+          </div>
+          <div class="tp-hero-grid">
+            <div>
+              <h1 id="tp-title">Botox</h1>
+              <p id="tp-subtitle">
+                A quick, precise treatment that relaxes expression lines for a smoother, more rested
+                look — with zero downtime.
+              </p>
+              <div class="tp-meta">
+                <div><span>Duration</span><b id="tp-duration">15–20 mins</b></div>
+                <div><span>Downtime</span><b id="tp-downtime">None</b></div>
+                <div><span>Results Last</span><b id="tp-results">4–6 months</b></div>
+              </div>
+            </div>
+            <div class="tp-hero-visual"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="container tp-body-grid">
+          <div>
+            <div class="tp-section">
+              <h2>Overview</h2>
+              <p id="tp-overview">
+                Botox temporarily relaxes the small facial muscles responsible for expression lines
+                around the forehead, brows and eyes. It's one of the most researched aesthetic
+                treatments available, performed here by Dr. Farha Javaid using precise, conservative
+                dosing for a natural result.
+              </p>
+            </div>
+
+            <div class="tp-section">
+              <h2>Benefits</h2>
+              <div class="tp-benefits" id="tp-benefits">
+                <div class="tp-benefit">
+                  <span class="check">✓</span>
+                  <p>Softens forehead and frown lines</p>
+                </div>
+                <div class="tp-benefit">
+                  <span class="check">✓</span>
+                  <p>No surgery, no downtime</p>
+                </div>
+                <div class="tp-benefit">
+                  <span class="check">✓</span>
+                  <p>Results appear within 3–7 days</p>
+                </div>
+                <div class="tp-benefit">
+                  <span class="check">✓</span>
+                  <p>Can prevent lines from deepening</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tp-section">
+              <h2>Suitable Candidates</h2>
+              <p id="tp-candidates">
+                Adults with visible expression lines, forehead creases, or crow's feet who want a
+                subtle, non-surgical refresh. Not recommended during pregnancy or breastfeeding.
+              </p>
+            </div>
+
+            <div class="tp-section">
+              <h2>Procedure Steps</h2>
+              <div class="tp-steps" id="tp-steps">
+                <div class="tp-step">
+                  <span class="n">1</span>
+                  <div>
+                    <h4>Consultation &amp; mapping</h4>
+                    <p>Dr. Farha assesses muscle movement and marks injection points.</p>
+                  </div>
+                </div>
+                <div class="tp-step">
+                  <span class="n">2</span>
+                  <div>
+                    <h4>Treatment</h4>
+                    <p>A series of fine injections, completed in under 20 minutes.</p>
+                  </div>
+                </div>
+                <div class="tp-step">
+                  <span class="n">3</span>
+                  <div>
+                    <h4>Aftercare guidance</h4>
+                    <p>Brief instructions before you head home — no downtime needed.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tp-section">
+              <h2>Recovery</h2>
+              <p id="tp-recovery">
+                You can resume normal activity immediately. Avoid lying down or strenuous exercise
+                for 4 hours post-treatment. Full results settle within 5–7 days.
+              </p>
+            </div>
+
+            <div class="tp-section">
+              <h2>Frequently Asked Questions</h2>
+              <div id="tp-faq">
+                <div class="tp-faq-item">
+                  <div class="tp-faq-q" onclick="this.parentElement.classList.toggle('open')">
+                    Does it hurt? <span class="plus">+</span>
+                  </div>
+                  <div class="tp-faq-a">
+                    <p>
+                      Most patients describe it as a brief pinching sensation. Numbing cream is
+                      available on request.
+                    </p>
+                  </div>
+                </div>
+                <div class="tp-faq-item">
+                  <div class="tp-faq-q" onclick="this.parentElement.classList.toggle('open')">
+                    When will I see results? <span class="plus">+</span>
+                  </div>
+                  <div class="tp-faq-a">
+                    <p>Initial changes appear within 3 days, with full effect visible by day 7.</p>
+                  </div>
+                </div>
+                <div class="tp-faq-item">
+                  <div class="tp-faq-q" onclick="this.parentElement.classList.toggle('open')">
+                    How often should I repeat it? <span class="plus">+</span>
+                  </div>
+                  <div class="tp-faq-a">
+                    <p>Most patients return every 4–6 months to maintain results.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tp-sidebar">
+            <div class="tp-book-card">
+              <h4>Ready to book?</h4>
+              <p>Consultations are available this week in Wah Cantt.</p>
+              <a href="#" class="btn btn-primary" style="width: 100%; margin-bottom: 10px"
+                >Book Appointment</a
+              >
+              <a href="#" class="btn btn-outline" style="width: 100%">Message on WhatsApp</a>
+            </div>
+            <div class="tp-doctor-mini">
+              <div class="av">FJ</div>
+              <div><b>Dr. Farha Javaid</b><span>Performs this treatment personally</span></div>
+            </div>
+            <div>
+              <h4 style="font-size: 14px; color: var(--primary); margin-bottom: 12px">
+                Related Treatments
+              </h4>
+              <div class="tp-related" id="tp-related">
+                <a
+                  href="#"
+                  onclick="
+                    openTreatment('hifu');
+                    return false;
+                  "
+                  >HIFU Face Lift <span>→</span></a
+                >
+                <a href="#">Fillers <span>→</span></a>
+                <a href="#">Thread Lift <span>→</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- STICKY MOBILE CTA -->
+    <div class="sticky-cta">
+      <a href="#" class="wa">WhatsApp</a>
+      <a href="#booking" class="book">Book Appointment</a>
+    </div>
+
+    <script>
+      // Mega menu (hover on desktop, click fallback)
+      const megaTrigger = document.getElementById("megaTrigger");
+      let closeTimer;
+      megaTrigger.addEventListener("mouseenter", () => {
+        clearTimeout(closeTimer);
+        megaTrigger.classList.add("open");
+      });
+      megaTrigger.addEventListener("mouseleave", () => {
+        closeTimer = setTimeout(() => megaTrigger.classList.remove("open"), 200);
+      });
+      megaTrigger.querySelector(".nav-link").addEventListener("click", (e) => {
+        e.preventDefault();
+        megaTrigger.classList.toggle("open");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") megaTrigger.classList.remove("open");
+      });
+
+      // Mobile panel
+      const burgerBtn = document.getElementById("burgerBtn");
+      const mobilePanel = document.getElementById("mobilePanel");
+      burgerBtn.addEventListener("click", () => mobilePanel.classList.toggle("open"));
+
+      // Treatment data (drives the single reusable template)
+      const treatments = {
+        botox: {
+          dept: "Aesthetic",
+          title: "Botox",
+          subtitle:
+            "A quick, precise treatment that relaxes expression lines for a smoother, more rested look — with zero downtime.",
+          duration: "15–20 mins",
+          downtime: "None",
+          results: "4–6 months",
+          overview:
+            "Botox temporarily relaxes the small facial muscles responsible for expression lines around the forehead, brows and eyes. It's one of the most researched aesthetic treatments available, performed here by Dr. Farha Javaid using precise, conservative dosing for a natural result.",
+          candidates:
+            "Adults with visible expression lines, forehead creases, or crow's feet who want a subtle, non-surgical refresh. Not recommended during pregnancy or breastfeeding.",
+          recovery:
+            "You can resume normal activity immediately. Avoid lying down or strenuous exercise for 4 hours post-treatment. Full results settle within 5–7 days.",
+        },
+        hifu: {
+          dept: "Aesthetic",
+          title: "HIFU Face Lift",
+          subtitle:
+            "Non-surgical lifting and tightening that stimulates collagen deep beneath the skin using focused ultrasound.",
+          duration: "45–60 mins",
+          downtime: "None",
+          results: "12–18 months",
+          overview:
+            "High-Intensity Focused Ultrasound (HIFU) delivers targeted energy beneath the skin's surface to stimulate natural collagen production, lifting and tightening without surgery or injections.",
+          candidates:
+            "Best suited to patients with mild to moderate skin laxity who want a gradual, natural-looking lift rather than a surgical facelift.",
+          recovery:
+            "Mild redness or warmth may last a few hours. No real downtime — most patients return to normal activity the same day.",
+        },
+        pcos: {
+          dept: "Gynecology",
+          title: "PCOS",
+          subtitle:
+            "A structured, ongoing management plan to regulate cycles, manage symptoms, and support long-term hormonal health.",
+          duration: "Ongoing plan",
+          downtime: "None",
+          results: "Managed long-term",
+          overview:
+            "Polycystic Ovary Syndrome is managed here through a combination of hormonal assessment, lifestyle guidance, and where needed, medication — tailored to whether the priority is symptom relief or fertility planning.",
+          candidates:
+            "Patients experiencing irregular periods, acne, unexplained weight changes, or difficulty conceiving alongside a PCOS diagnosis or symptoms.",
+          recovery:
+            "This is a managed condition rather than a single procedure — your plan is reviewed and adjusted at each follow-up.",
+        },
+        "painless-delivery": {
+          dept: "Obstetrics",
+          title: "Painless Delivery",
+          subtitle:
+            "Epidural-supported vaginal delivery designed to reduce pain while keeping you alert and in control throughout labour.",
+          duration: "Varies by labour",
+          downtime: "2–3 day recovery",
+          results: "—",
+          overview:
+            "Painless delivery uses epidural anaesthesia to significantly reduce labour pain while preserving your ability to push and stay present for the birth. Dr. Farha and her team monitor both mother and baby closely throughout.",
+          candidates:
+            "Most expectant mothers are candidates; suitability is confirmed during your antenatal visits based on your individual health profile.",
+          recovery:
+            "Recovery is similar to a standard vaginal delivery — most patients are up and about within a day, with full recovery over 1–2 weeks.",
+        },
+        "vaginal-tightening": {
+          dept: "Aesthetic Gynecology",
+          title: "Vaginal Tightening",
+          subtitle:
+            "A private, non-surgical treatment to restore tone and confidence, discussed and performed with complete discretion.",
+          duration: "20–30 mins",
+          downtime: "None to minimal",
+          results: "12+ months",
+          overview:
+            "This treatment uses gentle energy-based technology to stimulate tissue tightening. Consultations are conducted in a private room with no judgement — Dr. Farha ensures every question is answered clearly before you proceed.",
+          candidates:
+            "Patients seeking improved tone after childbirth or with age-related changes, in a comfortable and completely confidential setting.",
+          recovery:
+            "Most patients resume all normal activity immediately, with no visible signs of treatment.",
+        },
+      };
+
+      function openTreatment(key) {
+        const t = treatments[key];
+        if (!t) return;
+        document.getElementById("tp-title").textContent = t.title;
+        document.getElementById("tp-subtitle").textContent = t.subtitle;
+        document.getElementById("tp-duration").textContent = t.duration;
+        document.getElementById("tp-downtime").textContent = t.downtime;
+        document.getElementById("tp-results").textContent = t.results;
+        document.getElementById("tp-overview").textContent = t.overview;
+        document.getElementById("tp-candidates").textContent = t.candidates;
+        document.getElementById("tp-recovery").textContent = t.recovery;
+        document.getElementById("tp-crumb-dept").textContent = t.dept;
+        document.getElementById("tp-crumb-name").textContent = t.title;
+
+        document.getElementById("home-page").classList.add("hidden");
+        document.getElementById("treatment-page").classList.add("active");
+        megaTrigger.classList.remove("open");
+        mobilePanel.classList.remove("open");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      function closeTreatment() {
+        document.getElementById("home-page").classList.remove("hidden");
+        document.getElementById("treatment-page").classList.remove("active");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    </script>
+  </body>
+</html>
