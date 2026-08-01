@@ -562,7 +562,7 @@ export default function TreatmentPageTemplate({ treatment }: TemplateProps) {
                 </div>
                 <div>
                   <h4 className="font-bold text-[14px] text-navy leading-snug">
-                    Performed by Dr. Farha
+                    Performed by Trained Specialists
                   </h4>
                   <p className="text-[12px] text-text-body leading-snug mt-0.5">
                     13+ years clinical experience.

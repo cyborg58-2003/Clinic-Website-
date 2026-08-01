@@ -833,7 +833,7 @@ export default function HomePage() {
                                   badgeType === "navy"
                                     ? "rgba(45,74,107,0.85)"
                                     : "rgba(201,168,76,0.9)",
-                                color: badgeType === "navy" ? "#FFFFFF" : "#2D4A6B",
+                                color: badgeType === "navy" ? "#FFFFFF" : "#1A2E40",
                               }}
                             >
                               {badgeText}
