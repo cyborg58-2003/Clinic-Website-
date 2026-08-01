@@ -337,7 +337,7 @@ export default function HomePage() {
 
             {/* Description */}
             <p className="mt-5 text-[15px] text-[#1A2B3C] leading-[1.6] max-w-[440px] drop-shadow-sm font-medium">
-              Expert gynecological and aesthetic care for every stage of a womanâ€™s life â€”
+              Expert gynecological and aesthetic care for every stage of a woman's life —
               delivered with empathy, privacy, and clinical excellence.
             </p>
 
@@ -1298,7 +1298,7 @@ export default function HomePage() {
                     <Lock size={14} className="text-gold" />
                     <span>Private & Confidential</span>
                   </div>
-                  <span className="text-white/30 hidden sm:inline">â€¢</span>
+                  <span className="text-white/30 hidden sm:inline">•</span>
                   <div className="flex items-center gap-1.5">
                     <User size={14} className="text-gold" />
                     <span>Expert Care</span>

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Phone, Menu, X, ChevronDown, ChevronRight, Star } from "lucide-react";
+import { Phone, Menu, X, ChevronDown, ChevronRight, Star, ArrowRight } from "lucide-react";
 import { departments, treatmentsData } from "../lib/treatments";
 
 const C = {
@@ -549,18 +549,21 @@ export default function Navbar() {
                             to="/treatments/$department"
                             params={{ department: dept.id }}
                             onClick={() => setMobileMenuOpen(false)}
-                            className="text-[14px] font-medium py-1.5 text-slate-700 hover:text-gold transition-colors flex items-center justify-between"
+                            className="text-[14px] font-medium py-1.5 text-slate-700 hover:text-gold transition-colors flex items-center justify-between group"
                           >
                             <span>{dept.label}</span>
-                            <span className="text-xs text-slate-400 font-normal">Explore â†’</span>
+                            <span className="text-xs text-slate-400 font-normal flex items-center gap-1">
+                              Explore <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+                            </span>
                           </Link>
                         ))}
                         <Link
                           to="/treatments"
                           onClick={() => setMobileMenuOpen(false)}
-                          className="text-sm font-bold text-center py-2 bg-navy text-white rounded-none mt-2 transition-transform active:scale-[0.98]"
+                          className="text-sm font-bold text-center py-2.5 bg-navy text-white rounded-lg mt-2 flex items-center justify-center gap-2 transition-transform active:scale-[0.98]"
                         >
-                          View Treatments Hub â†’
+                          <span>View Treatments Hub</span>
+                          <ArrowRight size={15} />
                         </Link>
                       </div>
                     )}
