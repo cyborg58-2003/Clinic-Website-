@@ -413,21 +413,16 @@ export default function HomePage() {
         align-items: center;
         gap: 8px;
         cursor: pointer;
-        transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
         white-space: nowrap;
-      }
-      .specialties-pill:hover {
-        transform: translateY(-2px);
       }
       .specialties-pill:not(.active):hover {
         border-color: rgba(45, 74, 107, 0.3) !important;
-        box-shadow: 0 4px 12px rgba(45, 74, 107, 0.06);
       }
       .specialties-pill.active {
         background-color: #2D4A6B;
         color: #FFFFFF;
         border-color: #2D4A6B;
-        box-shadow: 0 4px 14px rgba(45, 74, 107, 0.25);
       }
       .specialties-grid {
         display: grid;
@@ -452,15 +447,14 @@ export default function HomePage() {
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 350ms cubic-bezier(0.16, 1, 0.3, 1), border-color 350ms ease;
+        transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
         position: relative;
         text-decoration: none;
-        will-change: transform, box-shadow;
       }
       .specialties-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 16px 32px rgba(45,74,107,0.12);
-        border-color: rgba(201, 168, 76, 0.4);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(45,74,107,0.08);
+        border-color: transparent;
       }
       .specialties-card-img-wrap {
         width: 100%;
@@ -475,7 +469,7 @@ export default function HomePage() {
         inset: 0;
         background: linear-gradient(180deg, rgba(10,24,40,0.05) 0%, rgba(10,24,40,0.45) 100%);
         pointer-events: none;
-        transition: opacity 350ms ease;
+        transition: opacity 300ms ease;
         z-index: 2;
       }
       .specialties-card-img {
@@ -485,7 +479,7 @@ export default function HomePage() {
         min-height: 100%;
         object-fit: cover;
         object-position: center;
-        transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), filter 600ms ease;
+        transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), filter 500ms ease;
         display: block;
       }
       .specialties-card:hover .specialties-card-img {
@@ -505,10 +499,10 @@ export default function HomePage() {
       }
       .specialties-card-icon {
         color: #2D4A6B;
-        transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 400ms ease;
       }
       .specialties-card:hover .specialties-card-icon {
-        transform: scale(1.08);
+        transform: scale(1.05);
       }
       .specialties-card-desc {
         font-size: 14px;
@@ -522,10 +516,10 @@ export default function HomePage() {
       }
       .specialties-card-arrow {
         display: inline-block;
-        transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 150ms ease;
       }
       .specialties-card:hover .specialties-card-arrow {
-        transform: translateX(6px);
+        transform: translateX(4px);
       }
       .specialties-bottom-cta {
         display: inline-flex;
@@ -538,14 +532,12 @@ export default function HomePage() {
         font-size: 14px;
         font-weight: 600;
         text-decoration: none;
-        transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+        transition: background-color 200ms ease;
         cursor: pointer;
         border: none;
       }
       .specialties-bottom-cta:hover {
         background-color: #B8973F !important;
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(201, 168, 76, 0.3);
       }
       @media (max-width: 640px) {
         .specialties-card-mobile-hide {
@@ -722,8 +714,7 @@ export default function HomePage() {
                     color: "#5B6472",
                     fontSize: "15px",
                     opacity: isFading ? 0 : 1,
-                    transform: isFading ? "translateY(10px) scale(0.99)" : "translateY(0) scale(1)",
-                    transition: "opacity 280ms cubic-bezier(0.16, 1, 0.3, 1), transform 280ms cubic-bezier(0.16, 1, 0.3, 1)",
+                    transition: "opacity 100ms ease-in-out",
                   }}
                 >
                   No treatments match your search in this category.
@@ -760,8 +751,7 @@ export default function HomePage() {
                   gap: "48px",
                   marginTop: "48px",
                   opacity: isFading ? 0 : 1,
-                  transform: isFading ? "translateY(10px) scale(0.99)" : "translateY(0) scale(1)",
-                  transition: "opacity 280ms cubic-bezier(0.16, 1, 0.3, 1), transform 280ms cubic-bezier(0.16, 1, 0.3, 1)",
+                  transition: "opacity 100ms ease-in-out",
                 }}
               >
                 <div className="specialties-grid">
