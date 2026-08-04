@@ -76,7 +76,7 @@ export default function AboutPage() {
           <div className="flex flex-col lg:grid lg:grid-cols-[520px_1fr] gap-[40px] lg:gap-[70px] items-center">
             
             {/* LEFT COLUMN — Portrait Card */}
-            <div className="w-[82%] mx-auto lg:w-full shrink-0 rounded-[32px] overflow-hidden shadow-[0_30px_60px_rgba(27,58,92,0.15)] flex justify-center items-center bg-transparent -mt-12 lg:-mt-20">
+            <div className="w-[82%] mx-auto lg:w-full shrink-0 rounded-[32px] overflow-hidden shadow-[0_30px_60px_rgba(27,58,92,0.15)] flex justify-center items-center bg-transparent mt-2 lg:-mt-20">
                <img 
                  src="/dr_hero_card.jpg" 
                  alt="Dr. Farha Javaid Qualifications" 
@@ -193,7 +193,14 @@ export default function AboutPage() {
                       : "text-navy/70 hover:bg-gold/10 hover:text-navy"
                   }`}
                 >
-                  {tab}
+                  {tab === "Medical Qualifications" ? (
+                    <>
+                      <span className="block md:inline">Medical</span>
+                      <span className="block md:inline md:ml-1">Qualifications</span>
+                    </>
+                  ) : (
+                    tab
+                  )}
                 </button>
               ))}
             </div>
