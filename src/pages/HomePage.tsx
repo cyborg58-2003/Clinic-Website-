@@ -18,6 +18,7 @@ import {
   User,
   Search,
   List,
+  Sparkles,
 } from "lucide-react";
 
 import { treatmentsData } from "../lib/treatments";
@@ -72,8 +73,6 @@ const LOCAL_BUSINESS_JSONLD = {
   },
 };
 
-
-
 const C = {
   primary: "var(--color-navy)", // deep steel blue
   primaryDark: "#1F334A", // darker steel blue
@@ -95,8 +94,6 @@ const body = { fontFamily: "'Plus Jakarta Sans', sans-serif" };
 
 const TEL = "tel:+923415555223";
 const WA = "https://wa.me/923415555223";
-
-
 
 const getDeptLabel = (deptId: string): string => {
   switch (deptId) {
@@ -208,91 +205,124 @@ export default function HomePage() {
       {/* 1. HERO SECTION */}
       {/* Mobile Hero (visible on screens < 768px / < 1024px) */}
       <section
-        className="block md:hidden relative overflow-hidden text-[#1A2B3C] pt-8 px-3.5 pb-6 flex flex-col justify-between"
+        className="block md:hidden relative overflow-hidden text-[#1A2B3C] pt-3.5 px-3.5 pb-3 flex flex-col justify-between"
         style={{
           backgroundImage: "url(/hero_mobile_back.png)",
           backgroundSize: "cover",
-          backgroundPosition: "92% top",
+          backgroundPosition: "bottom",
           backgroundColor: "#FAF7F2",
           minHeight: "calc(100svh - 76px)",
         }}
       >
-        {/* Upper Content (Top Badge + Heading) */}
-        <div>
-          {/* Top Badge: Pioneer Aesthetic Gynecologist */}
-          <div className="flex justify-start pt-1 pb-2">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DFAD56]/80 bg-white/95 px-3 py-1 shadow-sm max-w-[260px]">
-              <div className="w-3.5 h-3.5 rounded-full bg-[#DFAD56]/20 flex items-center justify-center flex-shrink-0 text-[#DFAD56]">
-                <Shield className="w-2.5 h-2.5" />
-              </div>
-              <span className="text-[9.5px] font-semibold text-[#1A2B3C] leading-tight">
-                Pakistan's Pioneer Aesthetic Gynecologist
-              </span>
+        {/* Top Badge — absolutely pinned top-left */}
+        <div className="relative z-10 flex justify-start pt-3 pb-0">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DFAD56]/60 bg-white/95 backdrop-blur-md px-2.5 py-1 shadow-sm max-w-full overflow-hidden">
+            <div className="w-3.5 h-3.5 rounded-full bg-[#DFAD56]/20 flex items-center justify-center flex-shrink-0">
+              <Shield className="w-2.5 h-2.5 text-[#DFAD56]" />
             </div>
+            <span className="text-sm font-semibold text-[#1A2B3C] leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
+              Pakistan's Pioneers in Aesthetic Gynaecology & Regenerative Medicine
+            </span>
           </div>
+        </div>
 
-          {/* Main Headline */}
-          <div className="pt-2 flex flex-col items-start text-left max-w-[48%] xs:max-w-[50%]">
+        {/* Center Content — headline + description + buttons, vertically centered */}
+        <div className="relative z-10 flex-1 flex flex-col justify-center">
+          <div className="flex flex-col items-start text-left max-w-[52%]">
             <h1
-              className="font-serif font-bold text-[#1A2B3C] text-[23px] xs:text-[26px] sm:text-[29px] leading-[1.12] tracking-tight mb-2"
-              style={{ fontFamily: "'Playfair Display', 'Outfit', serif" }}
+              className="font-bold text-[19px] xs:text-[21px] leading-[1.18] tracking-tight mt-1"
+              style={{ ...display, color: "var(--color-navy)" }}
             >
-              Compassionate <br />
-              Care. Confident <br />
-              <span style={{ color: "#DFAD56" }}>You.</span>
+              Advancing Health. <br />
+              Restoring Confidence. <br />
+              <span style={{ color: "var(--color-gold)" }}>
+                Where Science <br />
+                Meets Life.
+              </span>
             </h1>
 
-            {/* Accent Gold Line */}
-            <div className="w-9 h-[3px] rounded-full" style={{ backgroundColor: "#DFAD56" }} />
+            {/* Gold Sparkle Divider Line */}
+            <div className="flex items-center gap-2 mt-2.5 mb-2 w-full max-w-[115px]">
+              <div className="h-[1.5px] bg-[#DFAD56] flex-1" />
+              <Sparkles className="w-2.5 h-2.5 text-[#DFAD56]" />
+              <div className="h-[1.5px] bg-[#DFAD56] flex-1" />
+            </div>
+
+            {/* Description Paragraph */}
+            <p className="text-[9.5px] xs:text-[10px] text-[#2C3E50] leading-[1.55] font-medium max-w-[165px] xs:max-w-[175px]">
+              Combining advanced regenerative medicine, aesthetic excellence, and expert OB-GYN care to support the health and well-being of women and men.
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col gap-2 w-full mt-3 max-w-[170px] xs:max-w-[185px]">
+              {/* Button 1: Book Appointment */}
+              <Link
+                to="/book-appointment"
+                className="btn-primary shimmer-btn-primary flex items-center justify-between rounded-xl px-3.5 py-2.5 font-bold text-white text-[10px] shadow-md transition-all duration-200 active:scale-[0.98]"
+                style={{
+                  backgroundColor: C.secondary,
+                }}
+              >
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <Calendar className="w-3.5 h-3.5 text-white flex-shrink-0" />
+                  <span className="whitespace-nowrap">Book Appointment</span>
+                </div>
+                <ArrowRight className="w-3.5 h-3.5 text-white flex-shrink-0 ml-1" />
+              </Link>
+
+              {/* Button 2: Explore Treatments */}
+              <Link
+                to="/treatments"
+                className="btn-secondary flex items-center justify-between rounded-xl px-3.5 py-2.5 font-semibold text-[#1A2B3C] text-[10px] border border-[#DFAD56] bg-white/90 shadow-sm transition-all duration-200 active:scale-[0.98]"
+              >
+                <span className="whitespace-nowrap">Explore Treatments</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#1A2B3C] flex-shrink-0 ml-1" />
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* Middle Content: Description Paragraph shifted to middle (constrained inside gold line) */}
-        <div className="my-auto py-3 max-w-[48%] xs:max-w-[50%]">
-          <p className="text-[10.5px] xs:text-[11.5px] text-[#2C3E50] leading-[1.48] max-w-[145px] xs:max-w-[160px] font-medium">
-            Expert gynecological and aesthetic care for every stage of a woman’s life—delivered with empathy, privacy, and clinical excellence.
-          </p>
-        </div>
-
-        {/* Lower Content: Horizontal CTA Buttons Row + Badge (Pushed clear below photo) */}
-        <div className="relative z-10 w-full mt-12 sm:mt-14">
-          {/* Horizontal CTA Buttons Row (No truncation, side-by-side equal width) */}
-          <div className="flex flex-row flex-nowrap items-center gap-2 sm:gap-3 w-full">
-            {/* Button 1: Book Appointment */}
-            <Link
-              to="/book-appointment"
-              className="flex items-center justify-between flex-1 rounded-xl px-2.5 sm:px-3.5 py-2.5 sm:py-3 font-bold text-[#1A2B3C] shadow-md transition-all duration-200 active:scale-[0.98]"
-              style={{
-                background: "linear-gradient(135deg, #ECB454 0%, #DF9B34 100%)",
-                boxShadow: "0 4px 14px rgba(223, 155, 52, 0.35)",
-              }}
-            >
-              <div className="flex items-center gap-1.5 min-w-0">
-                <Calendar className="w-3.5 h-3.5 text-[#1A2B3C] flex-shrink-0" />
-                <span className="text-[10.5px] xs:text-[11.5px] sm:text-[13px] whitespace-nowrap">Book Appointment</span>
+        {/* Bottom Stats Row — no background, floats over hero image */}
+        <div className="relative z-10 mt-auto">
+          <div className="px-0 pt-2 pb-4">
+            <div className="flex items-center justify-around gap-3">
+              {/* Stat 1: 15+ Years */}
+              <div className="flex items-center gap-2 flex-1 justify-center">
+                <div className="size-9 rounded-full border border-[#DFAD56]/50 flex items-center justify-center flex-shrink-0">
+                  <Trophy className="size-5 text-gold" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-md font-bold text-surface">15+ Years</span>
+                  <span className="text-sm text-surface leading-tight">Experience</span>
+                </div>
               </div>
-              <ArrowRight className="w-3.5 h-3.5 text-[#1A2B3C] flex-shrink-0 ml-1" />
-            </Link>
 
-            {/* Button 2: Explore Treatments */}
-            <Link
-              to="/treatments"
-              className="flex items-center justify-between flex-1 rounded-xl px-2.5 sm:px-3.5 py-2.5 sm:py-3 font-semibold text-[#1A2B3C] border border-[#DFAD56] bg-white/95 shadow-sm transition-all duration-200 active:scale-[0.98]"
-            >
-              <div className="flex items-center gap-1.5 min-w-0">
-                <List className="w-3.5 h-3.5 text-[#1A2B3C] flex-shrink-0" />
-                <span className="text-[10.5px] xs:text-[11.5px] sm:text-[13px] whitespace-nowrap">Explore Treatments</span>
+              <div className="w-px h-6 bg-[#DFAD56]/30 mx-1" />
+
+              {/* Stat 2: FCPS • MRCOG */}
+              <div className="flex items-center gap-2 flex-1 justify-center">
+                <div className="size-9 rounded-full border border-[#DFAD56]/50 flex items-center justify-center flex-shrink-0">
+                  <Users className="size-5 text-gold" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-md font-bold text-surface">FCPS • MRCOG</span>
+                  <span className="text-sm text-surface leading-tight">(UK)</span>
+                </div>
               </div>
-              <ArrowRight className="w-3.5 h-3.5 text-[#1A2B3C] flex-shrink-0 ml-1" />
-            </Link>
-          </div>
 
-          {/* Bottom Banner Card */}
-          <div className="bg-[#FAF7F2] border border-[#EBE3D5] rounded-xl py-2 px-3 flex items-center justify-center gap-1.5 mt-2.5 shadow-sm">
-            <Shield className="w-3.5 h-3.5 text-[#DFAD56]" />
-            <span className="text-[11px] font-bold text-[#1A2B3C]">
-              Safe. Private. Personalised Care.
-            </span>
+              <div className="w-px h-6 bg-[#DFAD56]/30 mx-1" />
+
+              {/* Stat 3: 5000+ */}
+              <div className="flex items-center gap-2 flex-1 justify-center">
+                <div className="size-9 rounded-full border border-[#DFAD56]/50 flex items-center justify-center flex-shrink-0">
+                  <Heart className="size-5 text-gold" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-md font-bold text-surface">5000+</span>
+                  <span className="text-sm text-surface">Happy Patients</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -301,11 +331,13 @@ export default function HomePage() {
       <section
         className="hidden md:flex relative overflow-hidden flex items-center bg-no-repeat bg-cover hero-bg-animate"
         style={{
-          backgroundImage: "url(/hero-bg.webp)",
-          backgroundPosition: "right center",
+          backgroundImage: "url('/hero_back_with_dr.png')",
+          backgroundPosition: "center center",
+          backgroundSize: "100% 100%",
+          backgroundColor: "#FAF7F2",
           height: "calc(100svh - 84px)",
-          maxHeight: "760px",
-          minHeight: "440px",
+          maxHeight: "720px",
+          minHeight: "500px",
         }}
       >
         {/* Subtle gradient overlay to enhance readability of dark steel blue text */}
@@ -313,51 +345,54 @@ export default function HomePage() {
           className="absolute inset-0 z-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(to right, rgba(245, 247, 250, 0.95) 0%, rgba(245, 247, 250, 0.8) 35%, rgba(245, 247, 250, 0.3) 60%, rgba(245, 247, 250, 0) 80%)",
+              "linear-gradient(to right, rgba(250, 247, 242, 0.95) 0%, rgba(250, 247, 242, 0.85) 40%, rgba(250, 247, 242, 0.2) 65%, rgba(250, 247, 242, 0) 80%)",
           }}
         />
 
         <div className="max-w-[1200px] mx-auto px-6 lg:px-10 w-full relative z-10 py-10 lg:py-14">
-          <div className="max-w-[520px] flex flex-col items-start">
+          <div className="max-w-[540px] xl:max-w-[580px] flex flex-col items-start">
             {/* Badge */}
-            <span className="btn-secondary">
-              <img src="/icon-pioneer.webp" alt="Pioneer" className="w-4 h-4 object-contain" />
-              Pakistan's Pioneer Aesthetic Gynecologist
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/95 border border-[#DFAD56]/60 text-[#1A2B3C] shadow-sm">
+              <div className="w-4 h-4 rounded-full bg-[#DFAD56]/20 flex items-center justify-center flex-shrink-0">
+                <Shield className="w-2.5 h-2.5 text-[#DFAD56]" />
+              </div>
+              Pakistan's Pioneers in Aesthetic Gynaecology & Regenerative Medicine
             </span>
 
             {/* Headline */}
             <h1
-              className="text-3xl md:text-4xl lg:text-[48px] font-bold mt-6 leading-[1.1] drop-shadow-md"
+              className="text-3xl md:text-4xl lg:text-[42px] xl:text-[46px] font-bold mt-5 leading-[1.18] tracking-tight"
               style={{ ...display, color: "var(--color-navy)" }}
             >
-              Compassionate Care.
-              <br />
-              Confident <span style={{ color: "var(--color-gold)" }}>You.</span>
+              Advancing Health. <br />
+              Restoring Confidence. <br />
+              <span style={{ color: "var(--color-gold)" }}>Where Science Meets Life.</span>
             </h1>
 
             {/* Description */}
-            <p className="mt-5 text-[15px] text-[#1A2B3C] leading-[1.6] max-w-[440px] drop-shadow-sm font-medium">
-              Expert gynecological and aesthetic care for every stage of a woman's life —
-              delivered with empathy, privacy, and clinical excellence.
+            <p className="mt-4 text-[15px] text-[#2C3E50] leading-[1.65] max-w-[460px] font-medium">
+              Combining advanced regenerative medicine, aesthetic excellence, and expert OB-GYN care
+              to support the health and well-being of women and men.
             </p>
 
             {/* CTA Buttons */}
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3.5">
               <Link
                 to="/book-appointment"
-                className="btn-primary shimmer-btn-primary"
+                className="btn-primary shimmer-btn-primary px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-md transition-transform active:scale-95"
                 style={{ backgroundColor: C.secondary }}
               >
                 <Calendar className="w-4 h-4" />
                 Book Appointment
               </Link>
-              <Link to="/treatments" className="btn-secondary">
+              <Link
+                to="/treatments"
+                className="btn-secondary px-6 py-3 rounded-xl font-semibold flex items-center gap-2 border border-[#DFAD56] bg-white/90 text-[#1A2B3C] shadow-sm hover:bg-white transition-transform active:scale-95"
+              >
                 Explore Treatments
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
-
-
           </div>
         </div>
       </section>
@@ -725,7 +760,7 @@ export default function HomePage() {
             let displayed = filtered.slice(0, 4);
             if (displayDept === "dermatology" && !displayQuery) {
               const repSlugs = ["acne-vulgaris", "melasma", "psoriasis", "alopecia-hair-loss"];
-              displayed = filtered.filter(t => repSlugs.includes(t.slug)).slice(0, 4);
+              displayed = filtered.filter((t) => repSlugs.includes(t.slug)).slice(0, 4);
             }
 
             const getBadgeText = (t: (typeof displayed)[0]): string => {
@@ -778,7 +813,10 @@ export default function HomePage() {
                               />
                             ) : (
                               /* Blank placeholder — no matching image yet */
-                              <div className="specialties-card-img" style={{ background: "rgba(10,24,40,0.6)" }} />
+                              <div
+                                className="specialties-card-img"
+                                style={{ background: "rgba(10,24,40,0.6)" }}
+                              />
                             )}
                             <span
                               style={{
