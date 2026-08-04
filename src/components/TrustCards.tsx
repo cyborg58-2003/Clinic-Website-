@@ -39,7 +39,7 @@ const TrustCards = () => {
   ];
 
   return (
-    <section className="relative z-20 max-w-[1200px] mx-auto pr-6 pl-10 md:pr-12 md:pl-16 lg:pr-24 lg:pl-32 xl:pr-32 xl:pl-44 mt-8 lg:-mt-[40px] mb-20">
+    <section className="hidden md:block relative z-20 max-w-[1200px] mx-auto pr-6 pl-10 md:pr-12 md:pl-16 lg:pr-24 lg:pl-32 xl:pr-32 xl:pl-44 mt-8 lg:-mt-[40px] mb-20">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
         {cards.map((card, index) => {
           const isDark = card.type === "dark";
