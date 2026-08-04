@@ -29,6 +29,7 @@ import {
   Building2,
   Quote,
   HeartPulse,
+  Dna,
 } from "lucide-react";
 
 const SITE_TITLE = "About Dr. Farha Javaid | DFJ Clinics";
@@ -60,7 +61,7 @@ const CustomShieldStarRibbon = ({ size = 60, className = "", strokeWidth = 1.2 }
 );
 
 export default function AboutPage() {
-  const [activeTab, setActiveTab] = useState("Certifications");
+  const [activeTab, setActiveTab] = useState("Medical Qualifications");
   
   useEffect(() => {
     const targets = document.querySelectorAll<HTMLElement>(".reveal-section");
@@ -72,10 +73,10 @@ export default function AboutPage() {
       <section id="bio" className="w-full flex justify-center overflow-hidden">
         <div className="w-full max-w-[1400px] mx-auto px-[24px] py-[40px] lg:px-[60px] lg:py-[80px]">
           
-          <div className="flex flex-col lg:grid lg:grid-cols-[640px_1fr] gap-[40px] lg:gap-[70px] items-start">
+          <div className="flex flex-col lg:grid lg:grid-cols-[520px_1fr] gap-[40px] lg:gap-[70px] items-center">
             
             {/* LEFT COLUMN — Portrait Card */}
-            <div className="w-full lg:w-[640px] shrink-0 rounded-[32px] overflow-hidden shadow-[0_30px_60px_rgba(27,58,92,0.15)] flex justify-center items-center bg-transparent">
+            <div className="w-[82%] mx-auto lg:w-full shrink-0 rounded-[32px] overflow-hidden shadow-[0_30px_60px_rgba(27,58,92,0.15)] flex justify-center items-center bg-transparent -mt-12 lg:-mt-20">
                <img 
                  src="/dr_hero_card.jpg" 
                  alt="Dr. Farha Javaid Qualifications" 
@@ -84,7 +85,7 @@ export default function AboutPage() {
             </div>
 
             {/* RIGHT COLUMN — Content */}
-            <div className="w-full flex flex-col -mt-2 lg:-mt-10">
+            <div className="w-full flex flex-col -mt-4 lg:-mt-10">
               
               {/* Eyebrow */}
               <div className="flex items-center gap-[14px] mb-[24px]">
@@ -100,9 +101,28 @@ export default function AboutPage() {
                 Dr. Farha Javaid
               </h1>
 
-              {/* Tagline */}
-              <div className="font-[700] uppercase text-[#C9A24B] mb-[28px]" style={{ fontSize: "14px", letterSpacing: "0.06em" }}>
-                A LEADER. A HEALER. A TRUSTED PARTNER IN MENS & WOMEN'S HEALTH.
+              {/* Tagline Badges */}
+              <div className="flex flex-wrap gap-1.5 md:gap-[10px] mb-[28px]">
+                {[
+                  { text: "Aesthetic Physician", Icon: Stethoscope },
+                  { text: "Consultant Obstetrician & Gynaecologist", Icon: HeartPulse },
+                  { text: "Aesthetic & Medical Laser Expert", Icon: Sparkles },
+                  { text: "Regenerative Medicine", Icon: Dna },
+                  { text: "IVF & PCOS Specialist", Icon: Baby }
+                ].map((badge, idx) => (
+                  <span 
+                    key={idx}
+                    className={`inline-flex items-center justify-center px-2.5 py-1 md:px-[14px] md:py-[6px] rounded-full border font-[700] uppercase whitespace-nowrap shadow-sm shadow-[#C9A24B]/15 transition-all duration-300 ease-out lg:hover:scale-[1.03] lg:hover:-translate-y-0.5 text-[9px] sm:text-[10px] md:text-[11px] ${
+                      idx === 0 
+                        ? "bg-[#C9A24B] text-white border-transparent lg:hover:bg-[#B89445] lg:hover:shadow-md lg:hover:shadow-[#C9A24B]/30" 
+                        : "bg-[#C9A24B]/10 text-[#1B3A5C] border-[#C9A24B]/40 lg:hover:bg-[#C9A24B]/20 lg:hover:shadow-md lg:hover:shadow-[#C9A24B]/20"
+                    }`}
+                    style={{ letterSpacing: "0.06em" }}
+                  >
+                    <badge.Icon className="w-3 h-3 md:w-3.5 md:h-3.5 mr-1 md:mr-[6px] shrink-0" strokeWidth={2.5} />
+                    {badge.text}
+                  </span>
+                ))}
               </div>
 
               {/* Bio */}
@@ -122,20 +142,20 @@ export default function AboutPage() {
               </div>
 
               {/* Quote box */}
-              <div className="mt-[36px] border-l-[6px] border-[#C9A24B] py-[40px] px-[32px] md:px-[48px] relative overflow-hidden flex flex-col" style={{ background: "linear-gradient(135deg, #F8ECD4 0%, #F1DFB8 100%)", borderRadius: "0 24px 24px 0" }}>
+              <div className="mt-[36px] w-full border-l-[6px] border-[#C9A24B] py-[16px] px-[32px] md:px-[40px] relative overflow-hidden flex flex-col" style={{ background: "linear-gradient(135deg, #F8ECD4 0%, #F1DFB8 100%)", borderRadius: "0 24px 24px 0", maxWidth: "620px" }}>
                 <span 
                   className="absolute z-0 pointer-events-none"
-                  style={{ fontFamily: "serif", fontSize: "160px", color: "rgba(201,162,75,0.2)", top: "-10px", right: "24px" }}
+                  style={{ fontFamily: "serif", fontSize: "160px", color: "rgba(201,162,75,0.2)", top: "-20px", right: "24px" }}
                 >
                   "
                 </span>
                 <p 
-                  className="relative z-10 italic font-[600] text-[#1B3A5C] mb-[16px]"
-                  style={{ fontFamily: "'Fraunces', serif", fontSize: "24px", lineHeight: "1.5", maxWidth: "480px" }}
+                  className="relative z-10 italic font-[600] text-[#1B3A5C] mb-[8px]"
+                  style={{ fontFamily: "'Fraunces', serif", fontSize: "22px", lineHeight: "1.4", maxWidth: "480px" }}
                 >
                   "Empowering women through expert care, advanced treatments, and a personal touch."
                 </p>
-                <div className="relative z-10 self-end flex items-center gap-[12px] mt-auto">
+                <div className="relative z-10 self-end flex items-center gap-[12px]">
                   <div className="w-[24px] h-[2px] bg-[#C9A24B]"></div>
                   <span className="font-[800] text-[#1B3A5C] tracking-[0.1em] uppercase" style={{ fontSize: "12px", fontFamily: "'Manrope', 'Inter', sans-serif" }}>
                     Dr. Farha Javaid
@@ -163,7 +183,7 @@ export default function AboutPage() {
           <div className="bg-surface rounded-3xl border border-gold/30 shadow-lg overflow-hidden max-w-5xl mx-auto flex flex-col">
             {/* Tab Bar */}
             <div className="flex w-full overflow-x-auto border-b border-gold/20 scrollbar-hide bg-surface/50">
-              {["Certifications", "Clinical Roles", "Medical Qualifications", "Specialties", "Advanced Training"].map((tab) => (
+              {["Medical Qualifications", "Certifications", "Clinical Roles", "Specialties", "Advanced Training", "Workshops & Development", "Academic & Speaking"].map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
@@ -180,14 +200,17 @@ export default function AboutPage() {
 
             {/* Tab Content */}
             <div className="p-8 md:p-12 lg:p-14 flex-1">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10">
+              <div className={`grid grid-cols-1 md:grid-cols-2 ${(activeTab === "Certifications" || activeTab === "Clinical Roles" || activeTab === "Workshops & Development") ? "lg:grid-cols-3 lg:gap-x-10 xl:gap-x-12" : ""} gap-x-16 gap-y-10`}>
                 {activeTab === "Certifications" && [
-                  { title: "American Board Certified", desc: "Obstetrics & Gynecology" },
-                  { title: "American Laser Certified", desc: "Aesthetic Procedures" },
-                  { title: "Workshop", desc: "Ultherapy & Injectable Designation Workshop" },
+                  { title: "Botulinum Toxin (Botox) & Dermal Fillers", desc: "Certification – Injectable Techniques (UK)" },
+                  { title: "PRP, PRGF, Microneedling & Mesotherapy", desc: "Certification – Regenerative Techniques (UK)" },
                   { title: "International Board Membership", desc: "FIGO & AAGL" },
                   { title: "Fellowship", desc: "Advanced Minimally Invasive Gynecologic Surgery (FMIGS)" },
                   { title: "International Faculty & Speaker", desc: "Women's Health & Aesthetic Medicine" },
+                  { title: "American Board Certified in Regenerative Medicine", desc: "Board Certification" },
+                  { title: "American Board Certified in Regenerative & Aesthetic Gynaecology", desc: "Board Certification" },
+                  { title: "American Board Certified Trainer", desc: "Regenerative & Functional Gynaecology" },
+                  { title: "Member – Association of Aesthetic Physicians of Pakistan", desc: "Professional Membership" },
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-5">
                     <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
@@ -201,11 +224,13 @@ export default function AboutPage() {
                 ))}
 
                 {activeTab === "Clinical Roles" && [
-                  { title: "Founder & Medical Director", desc: "DFJ Clinics" },
-                  { title: "President", desc: "Pakistan Association of Aesthetic Gynecology (PAAG)" },
-                  { title: "President", desc: "International Association of Functional Gynecology & Wellbeing" },
-                  { title: "International Trainer", desc: "Aesthetic & Functional Gynecology" },
-                  { title: "Clinical Lead", desc: "Women's Wellness & Regenerative Medicine" },
+                  { title: "Chief Executive Officer", desc: "DFJ Clinics | 2023–Present" },
+                  { title: "Consultant Aesthetic & Regenerative Gynaecologist", desc: "DFJ Clinics | 2023–Present" },
+                  { title: "Consultant Obstetrician & Gynaecologist", desc: "SAUH | 2016–Present" },
+                  { title: "Medical Laser Specialist", desc: "2022–Present" },
+                  { title: "Consultant Aesthetic Physician", desc: "3D Lifestyle | 2022–2023" },
+                  { title: "Senior Registrar, Obstetrics & Gynaecology", desc: "2012–2016" },
+                  { title: "Medical Intern", desc: "Obstetrics & Gynaecology & Radiology | 2011–2012" },
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-5">
                     <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
@@ -219,9 +244,12 @@ export default function AboutPage() {
                 ))}
 
                 {activeTab === "Medical Qualifications" && [
-                  { title: "MBBS", desc: "Bachelor of Medicine, Bachelor of Surgery" },
+                  { title: "MBBS", desc: "University of Health Sciences (UHS)" },
                   { title: "MCPS (Obstetrics & Gynaecology)", desc: "College of Physicians & Surgeons Pakistan (CPSP)" },
-                  { title: "PMC Registry Verification", desc: "Licence No: 55375-P" },
+                  { title: "Registered Medical Practitioner", desc: "Pakistan Medical & Dental Council (PMDC)" },
+                  { title: "Professional Diploma in Regenerative Medicine", desc: "United Kingdom" },
+                  { title: "Professional Diploma in Aesthetic Gynaecology", desc: "United Kingdom" },
+                  { title: "Master in IVF & Reproductive Medicine", desc: "Advanced Training in PCOS Management – University of Kiel, Germany" },
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-5">
                     <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
@@ -252,12 +280,56 @@ export default function AboutPage() {
                 ))}
 
                 {activeTab === "Advanced Training" && [
-                  { title: "Botulinum Toxin (Botox)", desc: "Advanced Application Techniques" },
-                  { title: "Dermal Fillers", desc: "Full-Face & Body Volumization" },
-                  { title: "Thread Lift Techniques", desc: "Non-Surgical Lifting" },
-                  { title: "Platelet-Rich Plasma (PRP)", desc: "Regenerative Therapy" },
-                  { title: "Exosome Therapy", desc: "Cellular Rejuvenation" },
-                  { title: "PLLA Biostimulators", desc: "Collagen Restoration" },
+                  { title: "Advanced Dermal Fillers Training", desc: "Basic & Advanced Techniques (UK)" },
+                  { title: "Advanced Thread Lift Training", desc: "Basic to Advanced Techniques (UK)" },
+                  { title: "Advanced Reproductive Health Training", desc: "BACME, UK – Ovum Pick-Up (OPU), Embryo Transfer (ET) & Laparoscopy Simulation" },
+                  { title: "Exosome & PLLA Biostimulators", desc: "Cellular Rejuvenation & Collagen Restoration" },
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-start gap-5">
+                    <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
+                        <CheckCircle2 size={18} />
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="font-bold text-navy text-[16px] leading-[1.3]">{item.title}</h4>
+                      <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+
+                {activeTab === "Workshops & Development" && [
+                  { title: "Basic Life Support (BLS)", desc: "College of Physicians & Surgeons Pakistan (CPSP)" },
+                  { title: "Aesthetic Dermatology", desc: "Workshop" },
+                  { title: "Breast Cancer Symposium", desc: "Scientific Symposium" },
+                  { title: "Sexually Transmitted Diseases (STDs)", desc: "Seminar" },
+                  { title: "Women's Health Awareness", desc: "Leaflet Competition" },
+                  { title: "Pakistan Association of Dermatologists (PAD)", desc: "Workshop" },
+                  { title: "Emergency Obstetric Skills", desc: "Workshop" },
+                  { title: "16th Biennial Scientific Conference", desc: "Society of Obstetricians & Gynaecologists of Pakistan (SOGP)" },
+                  { title: "Hepatitis C – Prognosis & Management", desc: "Workshop on Advances" },
+                  { title: "Primary Surgical Skills", desc: "Workshop" },
+                  { title: "Communication Skills", desc: "Workshop" },
+                  { title: "Introduction to Computer & Internet Skills", desc: "Skill Development" },
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-start gap-5">
+                    <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
+                        <CheckCircle2 size={18} />
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="font-bold text-navy text-[16px] leading-[1.3]">{item.title}</h4>
+                      <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+
+                {activeTab === "Academic & Speaking" && [
+                  { title: "Faculty Member & Speaker", desc: "AASP × AAWC, 2025" },
+                  { title: "Faculty Member", desc: "42nd PADCON, 2023" },
+                  { title: "Invited Speaker", desc: "2nd RAFA Summit, 2025" },
+                  { title: "Organizer", desc: "Professional Diploma in Facial Aesthetics (AACME), 2023" },
+                  { title: "Guest Speaker", desc: "Breast Cancer Awareness Session, 2022" },
+                  { title: "Master Trainer", desc: "IVF, Reproductive Medicine & PCOS, UKSH, Germany, 2024" },
+                  { title: "Speaker & Chairperson", desc: "5th Global Conference on Gynaecology & Obstetrics, Malaysia, 2026" },
+                  { title: "American Board-Certified International Speaker & Trainer", desc: "Regenerative, Functional & Cosmetic Gynaecology (2024–Present) — delivering three international hands-on training programs annually for healthcare professionals" },
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-5">
                     <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
