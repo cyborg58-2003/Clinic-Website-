@@ -230,13 +230,14 @@ function BeforeAfterCarousel() {
                   <span className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-gold rounded-tr-[4px] z-10" />
                   <span className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-gold rounded-bl-[4px] z-10" />
                   <span className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-gold rounded-br-[4px] z-10" />
-                  <img
-                    src={BA_CASES[active].image}
-                    alt={`${BA_CASES[active].treatment} before and after results`}
-                    className="w-full h-auto block border-2 border-gold"
-                    style={{ borderRadius: "10px" }}
-                    draggable={false}
-                  />
+                  <div className="w-full overflow-hidden border-2 border-gold" style={{ borderRadius: "10px", aspectRatio: "16/10" }}>
+                    <img
+                      src={BA_CASES[active].image}
+                      alt={`${BA_CASES[active].treatment} before and after results`}
+                      className="w-full h-full object-cover object-top block"
+                      draggable={false}
+                    />
+                  </div>
                 </div>
               </div>
             </div>
