@@ -132,7 +132,7 @@ export default function AboutPage() {
               </h1>
 
               {/* Tagline */}
-              <p className="font-[800] text-[#C9A24B] uppercase mb-[28px] text-[12px] md:text-[14px]" style={{ letterSpacing: "0.1em" }}>
+              <p className="font-[700] text-[#C9A24B] uppercase mb-[28px] text-[12px] md:text-[14px]" style={{ letterSpacing: "0.1em" }}>
                 A LEADER. A HEALER. A TRUSTED PARTNER IN MENS & WOMEN'S HEALTH.
               </p>
 
@@ -219,14 +219,7 @@ export default function AboutPage() {
             {/* Mobile Tab UI */}
             <div className="md:hidden flex flex-col items-center justify-center py-6 px-4 border-b border-gold/20 bg-surface/50">
                <h3 className="text-gold font-bold text-[16px] uppercase tracking-widest text-center mb-3">
-                 {activeTab === "Medical Qualifications" ? (
-                   <>
-                     <span className="block">Medical</span>
-                     <span className="block">Qualifications</span>
-                   </>
-                 ) : (
-                   activeTab
-                 )}
+                 {activeTab}
                </h3>
                
                {/* Indicators */}
