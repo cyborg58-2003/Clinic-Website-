@@ -372,20 +372,20 @@ export default function HomePage() {
       <section
         className="block md:hidden relative overflow-hidden text-[#2D4A6B] pt-5 px-4.5 pb-6 flex flex-col justify-between"
         style={{
-          backgroundImage: "url(/mobile_hero_back_newone.webp)",
+          backgroundImage: "url(/)",
           backgroundSize: "cover",
           backgroundPosition: "right bottom",
           backgroundColor: "#FAF7F2",
           minHeight: "calc(100vh - 65px)",
         }}
       >
-        {/* Top Badge — Generous bottom margin before content */}
-        <div className="relative z-10 flex justify-start pt-2 mb-6">
+        {/* Top Badge — Center aligned top pill */}
+        <div className="relative z-10 flex justify-center pt-2 mb-6">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A84C]/60 bg-white/95 backdrop-blur-md px-4 py-1.5 shadow-sm max-w-full">
             <div className="w-4 h-4 rounded-full bg-[#C9A84C]/20 flex items-center justify-center flex-shrink-0">
               <Shield className="w-2.5 h-2.5 text-[#C9A84C]" />
             </div>
-            <span className="text-[11px] xs:text-xs font-semibold text-[#2D4A6B] leading-tight text-left">
+            <span className="text-[11px] xs:text-xs font-semibold text-[#2D4A6B] leading-tight text-center">
               Pioneers in Aesthetic Gynaecology & Regenerative Medicine
             </span>
           </div>
@@ -408,11 +408,11 @@ export default function HomePage() {
               className="font-bold text-[25px] xs:text-[28px] sm:text-[30px] leading-[1.22] tracking-tight mb-2"
               style={{ ...display, color: "#2D4A6B" }}
             >
-              Advancing Health. <br />
-              Restoring Confidence. <br />
+              Advancing Health <br />
+              Restoring Confidence <br />
               <span style={{ color: "#C9A84C" }}>
                 Where Science <br />
-                Meets Life.
+                Meets Life
               </span>
             </h1>
 
@@ -523,12 +523,14 @@ export default function HomePage() {
         <div className="max-w-[1200px] mx-auto px-6 lg:px-10 w-full relative z-10 py-10 lg:py-14">
           <div className="max-w-[540px] xl:max-w-[580px] flex flex-col items-start">
             {/* Badge */}
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/95 border border-[#DFAD56]/60 text-[#1A2B3C] shadow-sm">
-              <div className="w-4 h-4 rounded-full bg-[#DFAD56]/20 flex items-center justify-center flex-shrink-0">
-                <Shield className="w-2.5 h-2.5 text-[#DFAD56]" />
-              </div>
-              Pakistan's Pioneers in Aesthetic Gynaecology & Regenerative Medicine
-            </span>
+            <div className="w-full flex justify-center lg:justify-start">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/95 border border-[#DFAD56]/60 text-[#1A2B3C] shadow-sm text-center">
+                <div className="w-4 h-4 rounded-full bg-[#DFAD56]/20 flex items-center justify-center flex-shrink-0">
+                  <Shield className="w-2.5 h-2.5 text-[#DFAD56]" />
+                </div>
+                Pakistan's Pioneers in Aesthetic Gynaecology & Regenerative Medicine
+              </span>
+            </div>
 
             {/* Headline */}
             <h1
