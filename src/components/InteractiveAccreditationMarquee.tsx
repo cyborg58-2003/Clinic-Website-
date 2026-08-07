@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 
 export interface AccreditationLogo {
   name: string;
@@ -15,31 +15,28 @@ export function InteractiveAccreditationMarquee({ logos }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
 
   const positionRef = useRef(0);
-  const velocityRef = useRef(-40); // default speed: 40px/s to the left (-40)
-  const targetVelocityRef = useRef(-40);
-  const lastMoveTimeRef = useRef(0);
-  const lastMouseXRef = useRef<number | null>(null);
+  const velocityRef = useRef(-35); // default base auto-scroll speed (-35px/s)
+  const isDraggingRef = useRef(false);
+  const startXRef = useRef(0);
+  const startPosRef = useRef(0);
+  const lastXRef = useRef(0);
+  const dragVelocityRef = useRef(0);
+
+  const [isGrabbing, setIsGrabbing] = useState(false);
 
   useEffect(() => {
     let animId: number;
     let lastTime = performance.now();
 
     const update = (now: number) => {
-      const delta = Math.min((now - lastTime) / 1000, 0.05); // cap delta at 50ms to prevent huge jumps on tab switch
+      const delta = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
-      // When there is no mouse movement for 120ms, smoothly interpolate target velocity back to default -40px/s
-      if (now - lastMoveTimeRef.current > 120) {
-        targetVelocityRef.current = -40;
+      if (!isDraggingRef.current) {
+        // Smoothly decay drag momentum back to default auto-scroll speed
+        velocityRef.current += (-35 - velocityRef.current) * (1 - Math.exp(-5 * delta));
+        positionRef.current += velocityRef.current * delta;
       }
-
-      // Exponential LERP velocity towards targetVelocity (buttery smooth 60fps physics)
-      const lerpSpeed = 9; // smoothing factor
-      const lerpFactor = 1 - Math.exp(-lerpSpeed * delta);
-      velocityRef.current += (targetVelocityRef.current - velocityRef.current) * lerpFactor;
-
-      // Update position
-      positionRef.current += velocityRef.current * delta;
 
       // Seamless infinite looping logic
       if (trackRef.current) {
@@ -60,32 +57,61 @@ export function InteractiveAccreditationMarquee({ logos }: Props) {
     return () => cancelAnimationFrame(animId);
   }, []);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const now = performance.now();
-    let dx = e.movementX;
+  // Mouse Drag to Slide Left/Right
+  const handleMouseDown = (e: React.MouseEvent) => {
+    isDraggingRef.current = true;
+    setIsGrabbing(true);
+    startXRef.current = e.clientX;
+    startPosRef.current = positionRef.current;
+    lastXRef.current = e.clientX;
+    dragVelocityRef.current = 0;
+  };
 
-    // Fallback if movementX is 0 or unpopulated
-    if (dx === 0 && lastMouseXRef.current !== null) {
-      dx = e.clientX - lastMouseXRef.current;
-    }
-    lastMouseXRef.current = e.clientX;
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDraggingRef.current) return;
+    const dx = e.clientX - startXRef.current;
+    const instantaneousDx = e.clientX - lastXRef.current;
+    lastXRef.current = e.clientX;
 
-    if (dx !== 0) {
-      lastMoveTimeRef.current = now;
-      // Inverted mouse interaction:
-      // Moving mouse RIGHT (dx > 0) -> logos slide fast to the LEFT (- velocity)
-      // Moving mouse LEFT (dx < 0) -> logos move to the RIGHT (+ velocity)
-      const speedBoost = dx * 28;
-      const newTarget = -40 - speedBoost;
-      
-      // Clamp max velocity between -900 and +900 px/s for fast responsive control
-      targetVelocityRef.current = Math.max(-900, Math.min(900, newTarget));
+    // Slide logos directly with mouse cursor position
+    positionRef.current = startPosRef.current + dx;
+    dragVelocityRef.current = instantaneousDx * 45; // drag momentum
+  };
+
+  const handleMouseUpOrLeave = () => {
+    if (isDraggingRef.current) {
+      isDraggingRef.current = false;
+      setIsGrabbing(false);
+      // Transfer drag release momentum for smooth inertia decay
+      if (Math.abs(dragVelocityRef.current) > 20) {
+        velocityRef.current = Math.max(-650, Math.min(650, dragVelocityRef.current));
+      }
     }
   };
 
-  const handleMouseLeave = () => {
-    lastMouseXRef.current = null;
-    targetVelocityRef.current = -40;
+  // Touch Drag for Mobile
+  const handleTouchStart = (e: React.TouchEvent) => {
+    isDraggingRef.current = true;
+    setIsGrabbing(true);
+    startXRef.current = e.touches[0].clientX;
+    startPosRef.current = positionRef.current;
+    lastXRef.current = e.touches[0].clientX;
+    dragVelocityRef.current = 0;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!isDraggingRef.current) return;
+    const clientX = e.touches[0].clientX;
+    const dx = clientX - startXRef.current;
+    const instantaneousDx = clientX - lastXRef.current;
+    lastXRef.current = clientX;
+
+    positionRef.current = startPosRef.current + dx;
+    dragVelocityRef.current = instantaneousDx * 45;
+  };
+
+  const handleTouchEnd = () => {
+    handleMouseUpOrLeave();
   };
 
   // Duplicate list internally so scrolling is 100% continuous and seamless
@@ -94,9 +120,16 @@ export function InteractiveAccreditationMarquee({ logos }: Props) {
   return (
     <div
       ref={containerRef}
+      onMouseDown={handleMouseDown}
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="w-full overflow-hidden select-none cursor-grab active:cursor-grabbing py-6 relative touch-pan-x"
+      onMouseUp={handleMouseUpOrLeave}
+      onMouseLeave={handleMouseUpOrLeave}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      className={`w-full overflow-hidden select-none py-6 relative touch-pan-x ${
+        isGrabbing ? "cursor-grabbing" : "cursor-grab"
+      }`}
       style={{
         maskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
         WebkitMaskImage: "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
@@ -117,7 +150,7 @@ export function InteractiveAccreditationMarquee({ logos }: Props) {
               alt={logo.name}
               draggable={false}
               loading="lazy"
-              className="h-28 md:h-36 w-auto object-contain max-h-[140px] pointer-events-none"
+              className="h-28 md:h-36 w-auto object-contain max-h-[140px] pointer-events-none select-none"
             />
           </div>
         ))}
