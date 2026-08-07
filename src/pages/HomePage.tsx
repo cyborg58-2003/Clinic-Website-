@@ -405,7 +405,7 @@ export default function HomePage() {
 
             {/* Headline — Spacious line height & bottom margin */}
             <h1
-              className="font-bold text-[21px] xs:text-[23px] sm:text-[25px] leading-[1.28] tracking-tight mb-2"
+              className="font-bold text-[25px] xs:text-[28px] sm:text-[30px] leading-[1.22] tracking-tight mb-2"
               style={{ ...display, color: "#2D4A6B" }}
             >
               Advancing Health. <br />
