@@ -373,15 +373,14 @@ export default function HomePage() {
         className="block md:hidden relative overflow-hidden text-[#2D4A6B] pt-3 px-3.5 pb-4 flex flex-col justify-between"
         style={{
           backgroundImage: "url(/mobile_hero_back_newone.webp)",
-          backgroundSize: "100% auto",
-          backgroundRepeat:"no-repeat",
+          backgroundSize: "cover",
           backgroundPosition: "right bottom",
           backgroundColor: "#FAF7F2",
           minHeight: "calc(100svh - 84px)",
         }}
       >
-        {/* Top Badge — 14-16px gap below badge before headline */}
-        <div className="relative z-10 flex justify-start pt-1 mb-3.5">
+        {/* Top Badge — Full width / left aligned top pill */}
+        <div className="relative z-10 flex justify-start pt-1 mb-3">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A84C]/60 bg-white/95 backdrop-blur-md px-3 py-1 shadow-sm max-w-full">
             <div className="w-3.5 h-3.5 rounded-full bg-[#C9A84C]/20 flex items-center justify-center flex-shrink-0">
               <Shield className="w-2.5 h-2.5 text-[#C9A84C]" />
@@ -392,61 +391,87 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Center Content — Headline spans 74% width to guarantee 2-line wrap for "Advancing Health. Restoring Confidence." */}
-        <div className="relative z-10 flex-1 flex flex-col justify-start pt-0 pb-2">
-          <div className="flex flex-col items-start text-left pl-0">
-            {/* Headline — max-w-[74%] guarantees 2 clean lines for "Advancing Health." & "Restoring Confidence." at 375px */}
+        {/* Main Content Column — Bounded max-w-[55%] on left to perfectly clear Dr. Farha on right */}
+        <div className="relative z-10 flex-1 flex flex-col justify-start pt-1 pb-2">
+          <div className="flex flex-col items-start text-left max-w-[55%] xs:max-w-[52%]">
+            
+            {/* Category Tagline */}
+            <div className="flex items-center gap-1.5 mb-2">
+              <span className="w-3.5 h-[1.5px] bg-[#C9A84C]" />
+              <span className="text-[9.5px] xs:text-[10px] font-bold tracking-[0.14em] uppercase text-[#C9A84C]">
+                SCIENCE. CARE. CONFIDENCE.
+              </span>
+            </div>
+
+            {/* Headline */}
             <h1
-              className="font-bold text-[19px] xs:text-[21px] sm:text-[23px] leading-[1.18] tracking-tight max-w-[74%] xs:max-w-[70%]"
-              style={{ ...display, color: "#2D4A6B", lineHeight: 1.18 }}
+              className="font-bold text-[20px] xs:text-[22px] sm:text-[24px] leading-[1.16] tracking-tight"
+              style={{ ...display, color: "#2D4A6B" }}
             >
               Advancing Health. <br />
               Restoring Confidence. <br />
-              <span style={{ color: "#C9A84C", lineHeight: 1.18 }}>
+              <span style={{ color: "#C9A84C" }}>
                 Where Science <br />
                 Meets Life.
               </span>
             </h1>
 
-            {/* Clean full-width thin rule with centered accent dot — 14px vertical rhythm */}
-            <div className="flex items-center gap-2 mt-3 mb-3.5 w-full max-w-[130px]">
-              <div className="h-[1px] bg-[#C9A84C]/60 flex-1" />
-              <div className="w-1.5 h-1.5 rounded-full bg-[#C9A84C] flex-shrink-0" />
-              <div className="h-[1px] bg-[#C9A84C]/60 flex-1" />
-            </div>
+            {/* Thin Accent Gold Line */}
+            <div className="w-9 h-[1.5px] bg-[#C9A84C] my-2.5" />
 
-            {/* Description Paragraph — max-w-[60%] with increased font size for readability */}
-            <p className="text-[11.5px] xs:text-[12.5px] text-[#2C3E50] leading-[1.48] font-medium max-w-[60%] xs:max-w-[56%] pr-3">
-              Combining advanced regenerative medicine, aesthetic excellence, and expert OB-GYN care to support your health.
+            {/* Description Paragraph */}
+            <p className="text-[11px] xs:text-[11.5px] text-[#2C3E50] leading-[1.45] font-normal">
+              Combining advanced regenerative medicine, aesthetic excellence, and expert OB-GYN care to support your health and well-being.
             </p>
 
-            {/* CTA Buttons — sleek compact inline buttons with large top margin from description text */}
-            <div className="flex flex-col items-start gap-2 mt-10 mb-8">
+            {/* Micro Feature Icons Row (Star, Heart, Shield) */}
+            <div className="flex items-center justify-between w-full my-3 py-1 border-y border-[#C9A84C]/25 text-center">
+              <div className="flex flex-col items-center flex-1">
+                <Star className="w-3.5 h-3.5 text-[#C9A84C] mb-0.5" />
+                <span className="text-[9px] font-semibold text-[#2D4A6B] leading-tight">Advanced<br/>Care</span>
+              </div>
+              <div className="w-px h-6 bg-[#C9A84C]/30" />
+              <div className="flex flex-col items-center flex-1 px-0.5">
+                <Heart className="w-3.5 h-3.5 text-[#C9A84C] mb-0.5" />
+                <span className="text-[9px] font-semibold text-[#2D4A6B] leading-tight">Personalized<br/>Approach</span>
+              </div>
+              <div className="w-px h-6 bg-[#C9A84C]/30" />
+              <div className="flex flex-col items-center flex-1">
+                <Shield className="w-3.5 h-3.5 text-[#C9A84C] mb-0.5" />
+                <span className="text-[9px] font-semibold text-[#2D4A6B] leading-tight">Trusted<br/>Expertise</span>
+              </div>
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col gap-2 w-full mt-1 mb-2">
               {/* Button 1: Book Appointment */}
               <Link
                 to="/book-appointment"
-                className="btn-primary shimmer-btn-primary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold text-white text-[10px] leading-none shadow-sm transition-all duration-200 active:scale-[0.98]"
+                className="btn-primary shimmer-btn-primary flex items-center justify-between rounded-xl px-3.5 py-2.5 font-bold text-white text-[10.5px] leading-none shadow-md transition-all duration-200 active:scale-[0.98] w-full"
                 style={{ backgroundColor: "#C9A84C" }}
               >
-                <Calendar className="w-3 h-3 text-white flex-shrink-0" />
-                <span className="whitespace-nowrap leading-none">Book Appointment</span>
-                <ArrowRight className="w-3 h-3 text-white flex-shrink-0 ml-0.5" />
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <Calendar className="w-3.5 h-3.5 text-white flex-shrink-0" />
+                  <span className="whitespace-nowrap leading-none">Book Appointment</span>
+                </div>
+                <ArrowRight className="w-3.5 h-3.5 text-white flex-shrink-0 ml-1" />
               </Link>
 
               {/* Button 2: Explore Treatments */}
               <Link
                 to="/treatments"
-                className="btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-semibold text-[#2D4A6B] text-[10px] leading-none border border-[#C9A84C] bg-white/95 shadow-sm transition-all duration-200 active:scale-[0.98]"
+                className="btn-secondary flex items-center justify-between rounded-xl px-3.5 py-2.5 font-semibold text-[#2D4A6B] text-[10.5px] leading-none border border-[#C9A84C] bg-white/95 shadow-sm transition-all duration-200 active:scale-[0.98] w-full"
               >
                 <span className="whitespace-nowrap leading-none">Explore Treatments</span>
-                <ArrowRight className="w-3 h-3 text-[#2D4A6B] flex-shrink-0 ml-0.5" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#2D4A6B] flex-shrink-0 ml-1" />
               </Link>
             </div>
+
           </div>
         </div>
 
-        {/* Bottom Stats Bar — 16px bottom margin, consistent 1-line stat headers */}
-        <div className="relative z-10 mt-auto pt-1 pb-3 px-1">
+        {/* Bottom Stats Bar */}
+        <div className="relative z-10 mt-auto pt-1 pb-1 px-1">
           <div className="flex items-center justify-evenly gap-2 bg-white/90 backdrop-blur-md rounded-2xl border border-[#C9A84C]/40 py-2 px-3 shadow-sm">
             {/* Stat 1: 15+ Years */}
             <div className="flex flex-col items-center text-center flex-1">
