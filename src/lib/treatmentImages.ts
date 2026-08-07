@@ -8,7 +8,7 @@ export const treatmentImages: Record<string, string> = {
   "dfj-medical-grade-facials": "/treatment-hydrafacial.webp",
   "laser-hair-removal": "/treatment-laser-hair-removal.webp",
   "q-switch-laser": "/treatment-lasers.webp",
-  "nd-yag-laser": "/treatment-laser.webp",
+  "nd-yag-laser": "/treatment-laser.png",
   "tattoo-removal": "/treatment-tattoo-removal.webp",
   "led-phototherapy": "/treatment-led-treatment.webp",
   "hifu-face-body": "/treatment-hifu-face-lift.webp",
@@ -28,23 +28,23 @@ export const treatmentImages: Record<string, string> = {
 
   // Advanced Aesthetic Treatments
   "rf-microneedling": "/treatment-microneedling-rf.webp",
-  "exosomes": "/exosomes.webp",
+  "exosomes": "/exosomes.png",
   "plla-biostimulator": "/treatment-dermal-fillers.webp",
   "profhilo": "/treatment-profilho.webp",
-  "polynucleotides-peptides": "/polynucleotide-treatment.webp",
-  "lip-boosters": "/close-up-woman-lip-filler-procedure.jpg",
-  "advance-nad-therapy": "/side-view-sick-asian-man-sitting-chair.jpg",
+  "polynucleotides-peptides": "/polynucleotide-treatment.png",
+  "lip-boosters": "/close-up-woman-lip-filler-procedure.png",
+  "advance-nad-therapy": "/side-view-sick-asian-man-sitting-chair.png",
   "detox-therapy": "/treatment-dfj-detox-therapy.webp",
   "sculptra": "/treatment-dermal-fillers.webp",
   "subcision-scars": "/treatment-acne-scars.webp",
 
   // Hair Treatments
-  "hair-prp": "/treatment-alopecia-hair-loss.webp",
-  "hair-prgf": "/top-view-woman-getting-prp-treatment.jpg",
+  "hair-prp": "/treatment-alopecia-hair-loss.png",
+  "hair-prgf": "/top-view-woman-getting-prp-treatment.png",
   "hair-microneedling": "/Exosomes-and-Virtue-RF-Microneedling.jpg",
 
   // Advanced Hair Treatments
-  "hair-exosomes": "/treatment-alopecia-hair-exosomes.webp",
+  "hair-exosomes": "/treatment-alopecia-hair-exosomes.png",
   "hair-filler": "/Understanding-DR.-CYJ-Hair-Filler-2.webp",
   "hair-rf-microneedling": "/treatment-derma-pen.webp",
   "hair-transplant": "/treatment-hair-transplant.webp",
@@ -54,7 +54,7 @@ export const treatmentImages: Record<string, string> = {
   pcos: "/treatment-pcos.webp",
   "menstrual-hormonal-disorders": "/treatment-irregular-periods.webp",
   "ovarian-cysts": "/treatment-fibroids.webp",
-  fibroids: "/treatment-fibroids.webp",
+  fibroids: "/treatment-fibroids3.webp",
   "cervical-abnormalities": "/treatment-recurrent-vaginal-infection.webp",
   "endometriosis-adenomyosis": "/treatment-painful-intercourse.webp",
   "vaginal-pelvic-health": "/treatment-recurrent-vaginal-infection.webp",
@@ -65,7 +65,7 @@ export const treatmentImages: Record<string, string> = {
   colposcopy: "/treatment-recurrent-vaginal-infection.webp",
   hysteroscopy: "/treatment-fibroids.webp",
   "laparoscopic-surgery": "/treatment-vaginoplasty.webp",
-  myomectomy: "/treatment-fibroids.webp",
+  myomectomy: "/treatment-fibroids1.webp",
   hysterectomy: "/treatment-c-section.webp",
   "recurrent-uti": "/treatment-recurrent-uti.webp",
   "irregular-periods": "/treatment-irregular-periods.webp",
@@ -76,7 +76,7 @@ export const treatmentImages: Record<string, string> = {
   "loss-of-sensation": "/treatment-loss-of-sensation.webp",
 
   // ── Obstetrics Care ───────────────────────────────────────────────────
-  "preconception-counseling": "/",
+  "preconception-counseling": "/preconceptionalcounseling.webp",
   "antenatal-care": "/",
   "normal-painless-delivery": "/treatment-painless-delivery.webp",
   "c-section": "/treatment-c-section.webp",
@@ -87,12 +87,12 @@ export const treatmentImages: Record<string, string> = {
   "pre-post-pregnancy": "/treatment-pre-post-pregnancy.webp",
 
   // ── Aesthetic Gynecology ──────────────────────────────────────────────
-  "intimate-peel": "/",
+  "intimate-peel": "/WomenreceivingIntimate-Lightening-Body-Peel-in-Marietta-GA.webp",
   "o-shot": "/treatment-prp-for-dry-vagina.webp",
   "prp-exosomes-vaginal-rejuvenation": "/treatment-prp-for-dry-vagina.webp",
-  "botox-for-vaginismus": "/",
-  "vaginal-fillers": "/",
-  "labial-thread-lift": "/",
+  "botox-for-vaginismus": "/Botox-Photo.webp",
+  "vaginal-fillers": "/choosing-the-right-vaginal-rejuvenation-treatment-for-you.webp",
+  "labial-thread-lift": "/nonsurgical-vulvovaginal-rejuvenation.webp",
   "vaginal-tightening": "/treatment-vaginal-tightening.webp",
   hymenoplasty: "/treatment-hymenoplasty.webp",
   labiaplasty: "/treatment-labiaplasty.webp",
