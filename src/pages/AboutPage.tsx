@@ -65,47 +65,47 @@ const accreditationLogos = [
   {
     name: "ABCC",
     title: "American Board of Cosmetic Surgery",
-    src: "/Accreditations/ABCC.webp",
+    src: "/Accreditations/badges/ABCC.webp",
   },
   {
     name: "AECS",
     title: "Aesthetic Education & Consulting Services",
-    src: "/Accreditations/AECS.webp",
+    src: "/Accreditations/badges/AECS.webp",
   },
   {
     name: "American Aesthetic Association",
     title: "American Aesthetic Association",
-    src: "/Accreditations/America-Aesthetic-Association.webp",
+    src: "/Accreditations/badges/America-Aesthetic-Association.webp",
   },
   {
     name: "ISAGSS",
     title: "International Society of Aesthetic Genital Surgery & Sexology",
-    src: "/Accreditations/ISAGSS.webp",
+    src: "/Accreditations/badges/ISAGSS.webp",
   },
   {
     name: "ISPP",
     title: "International Society for Pelviperineology",
-    src: "/Accreditations/ISPP.webp",
+    src: "/Accreditations/badges/ISPP.webp",
   },
   {
     name: "PAOG",
     title: "Pakistan Association of Obstetricians and Gynaecologists",
-    src: "/Accreditations/PAOG.webp",
+    src: "/Accreditations/badges/PAOG.webp",
   },
   {
     name: "PTGiEIR",
     title: "Polish Society of Aesthetic & Reconstructive Gynecology",
-    src: "/Accreditations/PTGiER.webp",
+    src: "/Accreditations/badges/PTGiER.webp",
   },
   {
     name: "Royal Academy of Facial Aesthetics",
     title: "Royal Academy of Facial Aesthetics",
-    src: "/Accreditations/royal_academy-of-facial-aesthetics.webp",
+    src: "/Accreditations/badges/royal_academy-of-facial-aesthetics.webp",
   },
   {
     name: "UK-SH",
     title: "Universitätsklinikum Schleswig-Holstein",
-    src: "/Accreditations/UK-SH.webp",
+    src: "/Accreditations/badges/UK-SH.webp",
   },
 ];
 
