@@ -249,7 +249,7 @@ export default function ContactPage() {
                     href="https://wa.me/923415555223"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary"
+                    className="btn-whatsapp"
                   >
                     <MessageCircle size={18} />
                     Chat on WhatsApp

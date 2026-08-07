@@ -103,14 +103,14 @@ export default function AboutPage() {
       <section id="bio" className="w-full flex justify-center overflow-hidden">
         <div className="w-full max-w-[1400px] mx-auto px-[24px] py-[40px] lg:px-[60px] lg:py-[80px]">
           
-          <div className="flex flex-col lg:grid lg:grid-cols-[520px_1fr] gap-[40px] lg:gap-[70px] items-center">
+          <div className="flex flex-col lg:grid lg:grid-cols-[430px_1fr] gap-[30px] lg:gap-[60px] items-center">
             
-            {/* LEFT COLUMN — Portrait Card */}
-            <div className="w-[82%] mx-auto lg:w-full shrink-0 rounded-[32px] overflow-hidden shadow-[0_30px_60px_rgba(27,58,92,0.15)] flex justify-center items-center bg-transparent -mt-2 lg:-mt-12">
+            {/* LEFT COLUMN — Portrait Card (Smaller Size) */}
+            <div className="w-[68%] xs:w-[62%] sm:w-[52%] lg:w-full max-w-[430px] mx-auto shrink-0 rounded-[28px] overflow-hidden shadow-[0_20px_50px_rgba(27,58,92,0.12)] flex justify-center items-center bg-transparent -mt-2 lg:-mt-12">
                <img 
                  src="/dr_hero_card.jpeg" 
                  alt="Dr. Farha Javaid Qualifications" 
-                 className="w-full h-auto object-contain scale-[1.06] translate-x-[1%] translate-y-[1.5%]" 
+                 className="w-full h-auto object-contain" 
                />
             </div>
 
