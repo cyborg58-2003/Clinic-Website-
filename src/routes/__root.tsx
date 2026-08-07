@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import FloatingWhatsApp from "../components/FloatingWhatsApp";
 
 const C = {
   primary: "var(--color-navy)", // deep steel blue
@@ -174,6 +175,9 @@ function RootComponent() {
 
         {/* FOOTER */}
         <Footer />
+
+        {/* FLOATING WHATSAPP BUTTON */}
+        <FloatingWhatsApp />
       </div>
     </QueryClientProvider>
   );
