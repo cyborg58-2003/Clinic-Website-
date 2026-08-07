@@ -61,6 +61,54 @@ const CustomShieldStarRibbon = ({ size = 60, className = "", strokeWidth = 1.2 }
   </svg>
 );
 
+const accreditationLogos = [
+  {
+    name: "ABCC",
+    title: "American Board of Cosmetic Surgery",
+    src: "/accreditations/ABCC.webp",
+  },
+  {
+    name: "AECS",
+    title: "Aesthetic Education & Consulting Services",
+    src: "/accreditations/AECS.webp",
+  },
+  {
+    name: "American Aesthetic Association",
+    title: "American Aesthetic Association",
+    src: "/accreditations/America-Aesthetic-Association.webp",
+  },
+  {
+    name: "ISAGSS",
+    title: "International Society of Aesthetic Genital Surgery & Sexology",
+    src: "/accreditations/ISAGSS.webp",
+  },
+  {
+    name: "ISPP",
+    title: "International Society for Pelviperineology",
+    src: "/accreditations/ISPP.webp",
+  },
+  {
+    name: "PAOG",
+    title: "Pakistan Association of Obstetricians and Gynaecologists",
+    src: "/accreditations/PAOG.webp",
+  },
+  {
+    name: "PTGiEIR",
+    title: "Polish Society of Aesthetic & Reconstructive Gynecology",
+    src: "/accreditations/PTGiER.webp",
+  },
+  {
+    name: "Royal Academy of Facial Aesthetics",
+    title: "Royal Academy of Facial Aesthetics",
+    src: "/accreditations/royal_academy-of-facial-aesthetics.webp",
+  },
+  {
+    name: "UK-SH",
+    title: "Universitätsklinikum Schleswig-Holstein",
+    src: "/accreditations/UK-SH.webp",
+  },
+];
+
 const CREDENTIAL_TABS = [
   "Medical Qualifications",
   "Certifications",
@@ -103,14 +151,14 @@ export default function AboutPage() {
       <section id="bio" className="w-full flex justify-center overflow-hidden">
         <div className="w-full max-w-[1400px] mx-auto px-[24px] py-[40px] lg:px-[60px] lg:py-[80px]">
           
-          <div className="flex flex-col lg:grid lg:grid-cols-[430px_1fr] gap-[30px] lg:gap-[60px] items-center">
+          <div className="flex flex-col lg:grid lg:grid-cols-[520px_1fr] gap-[40px] lg:gap-[70px] items-center">
             
-            {/* LEFT COLUMN — Portrait Card (Smaller Size) */}
-            <div className="w-[68%] xs:w-[62%] sm:w-[52%] lg:w-full max-w-[430px] mx-auto shrink-0 rounded-[28px] overflow-hidden shadow-[0_20px_50px_rgba(27,58,92,0.12)] flex justify-center items-center bg-transparent -mt-2 lg:-mt-12">
+            {/* LEFT COLUMN — Portrait Card */}
+            <div className="w-[82%] mx-auto lg:w-full shrink-0 rounded-[32px] overflow-hidden shadow-[0_30px_60px_rgba(27,58,92,0.15)] flex justify-center items-center bg-transparent -mt-2 lg:-mt-12">
                <img 
                  src="/dr_hero_card.jpeg" 
                  alt="Dr. Farha Javaid Qualifications" 
-                 className="w-full h-auto object-contain" 
+                 className="w-full object-contain object-cover object-top scale-[1.06] translate-x-[1%] " 
                />
             </div>
 
@@ -595,34 +643,36 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 7. NEW SECTION: PROUDLY RECOGNIZED & TRUSTED */}
-      <section className="py-20 md:py-24 bg-surface border-b border-border-subtle w-full">
-        <div className="max-w-[1200px] w-full mx-auto px-6 reveal-base">
-          <div className="text-center mb-16 md:mb-20">
-            <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase text-gold mb-4 flex items-center justify-center gap-3">
+      {/* 7. NEW SECTION: PROUDLY RECOGNIZED & TRUSTED (Auto-Scrolling Logo Carousel) */}
+      <section className="py-16 md:py-20 bg-white border-b border-border-subtle w-full overflow-hidden">
+        <div className="max-w-[1300px] w-full mx-auto px-4 md:px-6 reveal-base">
+          <div className="text-center mb-10 md:mb-14">
+            <span className="text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase text-gold mb-3 flex items-center justify-center gap-3">
               <span className="w-8 h-[2px] bg-gold"></span> CERTIFIED EXCELLENCE <span className="w-8 h-[2px] bg-gold"></span>
             </span>
-            <h2 className="text-[2.5rem] md:text-[3rem] font-bold text-navy leading-[1.1] mb-6" style={display}>
+            <h2 className="text-[2.2rem] md:text-[2.8rem] font-bold text-navy leading-[1.1] mb-2" style={display}>
               Accreditations & Affiliations
             </h2>
           </div>
           
-          <div className="flex flex-wrap justify-center items-center gap-10 md:gap-20">
-            {/* Placeholder Logos styling with lucide icons and text */}
-            {[
-              { icon: Shield, name: "PMC", desc: "Pakistan Medical Commission" },
-              { icon: Globe, name: "FIGO", desc: "International Federation of Gynecology & Obstetrics" },
-              { icon: Award, name: "AAGL", desc: "American Association of Gynecologic Laparoscopists" },
-              { icon: Users, name: "ISAPS", desc: "International Society of Aesthetic Plastic Surgery" },
-            ].map((logo, idx) => (
-               <div key={idx} className="flex items-center gap-4 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                  <logo.icon size={44} className="text-navy" />
-                  <div className="text-left">
-                     <div className="font-bold text-[22px] text-navy tracking-tight">{logo.name}</div>
-                     <div className="text-[10px] text-navy/70 uppercase font-bold max-w-[140px] leading-[1.3] mt-0.5">{logo.desc}</div>
-                  </div>
-               </div>
-            ))}
+          {/* Smooth Auto-Scrolling Logo Carousel */}
+          <div className="accreditation-marquee-container py-4">
+            <div className="accreditation-marquee-track">
+              {[...accreditationLogos, ...accreditationLogos].map((logo, idx) => (
+                <div
+                  key={idx}
+                  className="accreditation-logo-item"
+                  title={logo.title}
+                >
+                  <img
+                    src={logo.src}
+                    alt={logo.name}
+                    loading="lazy"
+                    className="h-14 md:h-16 w-auto object-contain max-h-[64px]"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

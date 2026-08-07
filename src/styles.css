@@ -992,3 +992,59 @@ input.dfj-search-input:focus-visible {
 .card-standard:hover .card-image {
   transform: scale(1.04);
 }
+
+/* ===== Accreditation Logo Marquee ===== */
+@keyframes accreditation-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.accreditation-marquee-container {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.accreditation-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  width: max-content;
+  animation: accreditation-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.accreditation-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (min-width: 768px) {
+  .accreditation-marquee-track {
+    gap: 64px;
+    animation-duration: 38s;
+  }
+}
+
+.accreditation-logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 64px;
+  filter: grayscale(100%);
+  opacity: 0.65;
+  transition: filter 300ms ease, opacity 300ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, filter, opacity;
+}
+
+.accreditation-logo-item:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.08);
+}
