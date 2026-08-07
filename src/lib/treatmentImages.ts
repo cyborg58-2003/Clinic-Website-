@@ -7,7 +7,7 @@ export const treatmentImages: Record<string, string> = {
   // Face & Body Procedures
   "dfj-medical-grade-facials": "/treatment-hydrafacial.webp",
   "laser-hair-removal": "/treatment-laser-hair-removal.webp",
-  "q-switch-laser": "/treatment-laser.webp",
+  "q-switch-laser": "/treatment-lasers.webp",
   "nd-yag-laser": "/treatment-laser.webp",
   "tattoo-removal": "/treatment-tattoo-removal.webp",
   "led-phototherapy": "/treatment-led-treatment.webp",
@@ -15,7 +15,7 @@ export const treatmentImages: Record<string, string> = {
   "body-contouring": "/treatment-cryolipolysis.webp",
   "weight-loss": "/treatment-fat-loss-injections.webp",
   "chemical-peels": "/treatment-chemical-peeling.webp",
-  "face-prp-prgf": "/treatment-prp.webp",
+  "face-prp-prgf": "/treatment-prp-.webp",
   "mesotherapy": "/treatment-mesotherapy.webp",
   "microneedling": "/treatment-derma-pen.webp",
   "mole-removal": "/treatment-mole-removal.webp",
@@ -23,30 +23,30 @@ export const treatmentImages: Record<string, string> = {
   "filler": "/treatment-fillers.webp",
   "non-surgical-thread-lift": "/treatment-thread-lift.webp",
   "bb-glow": "/treatment-bb-glow.webp",
-  "vampire-facial": "/treatment-prp",
+  "vampire-facial": "/treatment-prp.webp",
   "skin-lightening-drips": "/treatment-dfj-lightening-drips.webp",
 
   // Advanced Aesthetic Treatments
   "rf-microneedling": "/treatment-microneedling-rf.webp",
-  "exosomes": "/",
+  "exosomes": "/exosomes.webp",
   "plla-biostimulator": "/treatment-dermal-fillers.webp",
   "profhilo": "/treatment-profilho.webp",
-  "polynucleotides-peptides": "/",
-  "lip-boosters": "/",
-  "advance-nad-therapy": "/",
+  "polynucleotides-peptides": "/polynucleotide-treatment.webp",
+  "lip-boosters": "/close-up-woman-lip-filler-procedure.jpg",
+  "advance-nad-therapy": "/side-view-sick-asian-man-sitting-chair.jpg",
   "detox-therapy": "/treatment-dfj-detox-therapy.webp",
   "sculptra": "/treatment-dermal-fillers.webp",
   "subcision-scars": "/treatment-acne-scars.webp",
 
   // Hair Treatments
   "hair-prp": "/treatment-alopecia-hair-loss.webp",
-  "hair-prgf": "",
-  "hair-microneedling": "/treatment-derma-pen.webp",
+  "hair-prgf": "/top-view-woman-getting-prp-treatment.jpg",
+  "hair-microneedling": "/Exosomes-and-Virtue-RF-Microneedling.jpg",
 
   // Advanced Hair Treatments
-  "hair-exosomes": "/",
-  "hair-filler": "/",
-  "hair-rf-microneedling": "/",
+  "hair-exosomes": "/treatment-alopecia-hair-exosomes.webp",
+  "hair-filler": "/Understanding-DR.-CYJ-Hair-Filler-2.webp",
+  "hair-rf-microneedling": "/treatment-derma-pen.webp",
   "hair-transplant": "/treatment-hair-transplant.webp",
 
   // ── Gynecological Concerns ────────────────────────────────────────────
