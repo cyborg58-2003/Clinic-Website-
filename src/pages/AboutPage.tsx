@@ -305,15 +305,31 @@ export default function AboutPage() {
               >
               <div className={`grid grid-cols-1 md:grid-cols-2 ${(activeTab === "Certifications" || activeTab === "Clinical Roles" || activeTab === "Workshops & Development") ? "lg:grid-cols-3 lg:gap-x-10 xl:gap-x-12" : ""} gap-x-16 gap-y-10`}>
                 {activeTab === "Certifications" && [
-                  { title: "Botulinum Toxin (Botox) & Dermal Fillers", desc: "Certification – Injectable Techniques (UK)" },
-                  { title: "PRP, PRGF, Microneedling & Mesotherapy", desc: "Certification – Regenerative Techniques (UK)" },
-                  { title: "International Board Membership", desc: "FIGO & AAGL" },
-                  { title: "Fellowship", desc: "Advanced Minimally Invasive Gynecologic Surgery (FMIGS)" },
-                  { title: "International Faculty & Speaker", desc: "Women's Health & Aesthetic Medicine" },
-                  { title: "American Board Certified in Regenerative Medicine", desc: "Board Certification" },
-                  { title: "American Board Certified in Regenerative & Aesthetic Gynaecology", desc: "Board Certification" },
-                  { title: "American Board Certified Trainer", desc: "Regenerative & Functional Gynaecology" },
-                  { title: "Member – Association of Aesthetic Physicians of Pakistan", desc: "Professional Membership" },
+                  { 
+                    title: "Advanced Dermal Fillers Training (Basic & Advanced)", 
+                    desc: "United Kingdom (UK)" 
+                  },
+                  { 
+                    title: "Certification in Injectable Botulinum Toxin (Botox) & Dermal Fillers", 
+                    desc: "United Kingdom (UK)" 
+                  },
+                  { 
+                    title: "Advanced Thread Lift Training – Basic to Advanced Techniques", 
+                    desc: "United Kingdom (UK)" 
+                  },
+                  { 
+                    title: "Certification in PRP (Platelet-Rich Plasma), PRGF (Plasma Rich in Growth Factors), Microneedling & Mesotherapy", 
+                    desc: "United Kingdom (UK)" 
+                  },
+                  { 
+                    title: "Advanced Reproductive Health Training (BACME, UK)", 
+                    desc: "Simulations & Clinical Training",
+                    subItems: [
+                      "Ovum Pick-Up (OPU) Simulation",
+                      "Embryo Transfer (ET) Simulation",
+                      "Laparoscopy Simulation"
+                    ]
+                  },
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-5">
                     <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
@@ -322,6 +338,16 @@ export default function AboutPage() {
                     <div className="flex-1">
                       <h4 className="font-bold text-navy text-[16px] leading-[1.3]">{item.title}</h4>
                       <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>
+                      {item.subItems && (
+                        <ul className="mt-2.5 space-y-1.5">
+                          {item.subItems.map((sub, sIdx) => (
+                            <li key={sIdx} className="flex items-center gap-2 text-[13px] text-navy/80 font-medium">
+                              <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
+                              <span>{sub}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   </div>
                 ))}
