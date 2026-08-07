@@ -373,7 +373,8 @@ export default function HomePage() {
         className="block md:hidden relative overflow-hidden text-[#2D4A6B] pt-3 px-3.5 pb-4 flex flex-col justify-between"
         style={{
           backgroundImage: "url(/mobile_hero_back_newone.webp)",
-          backgroundSize: "cover",
+          backgroundSize: "100% auto",
+          backgroundRepeat:"no-repeat",
           backgroundPosition: "right bottom",
           backgroundColor: "#FAF7F2",
           minHeight: "calc(100svh - 84px)",
