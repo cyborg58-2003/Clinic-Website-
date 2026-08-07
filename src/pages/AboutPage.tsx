@@ -65,47 +65,47 @@ const accreditationLogos = [
   {
     name: "ABCC",
     title: "American Board of Cosmetic Surgery",
-    src: "/accreditations/ABCC.webp",
+    src: "/Accreditations/ABCC.webp",
   },
   {
     name: "AECS",
     title: "Aesthetic Education & Consulting Services",
-    src: "/accreditations/AECS.webp",
+    src: "/Accreditations/AECS.webp",
   },
   {
     name: "American Aesthetic Association",
     title: "American Aesthetic Association",
-    src: "/accreditations/America-Aesthetic-Association.webp",
+    src: "/Accreditations/America-Aesthetic-Association.webp",
   },
   {
     name: "ISAGSS",
     title: "International Society of Aesthetic Genital Surgery & Sexology",
-    src: "/accreditations/ISAGSS.webp",
+    src: "/Accreditations/ISAGSS.webp",
   },
   {
     name: "ISPP",
     title: "International Society for Pelviperineology",
-    src: "/accreditations/ISPP.webp",
+    src: "/Accreditations/ISPP.webp",
   },
   {
     name: "PAOG",
     title: "Pakistan Association of Obstetricians and Gynaecologists",
-    src: "/accreditations/PAOG.webp",
+    src: "/Accreditations/PAOG.webp",
   },
   {
     name: "PTGiEIR",
     title: "Polish Society of Aesthetic & Reconstructive Gynecology",
-    src: "/accreditations/PTGiER.webp",
+    src: "/Accreditations/PTGiER.webp",
   },
   {
     name: "Royal Academy of Facial Aesthetics",
     title: "Royal Academy of Facial Aesthetics",
-    src: "/accreditations/royal_academy-of-facial-aesthetics.webp",
+    src: "/Accreditations/royal_academy-of-facial-aesthetics.webp",
   },
   {
     name: "UK-SH",
     title: "Universitätsklinikum Schleswig-Holstein",
-    src: "/accreditations/UK-SH.webp",
+    src: "/Accreditations/UK-SH.webp",
   },
 ];
 
@@ -668,7 +668,7 @@ export default function AboutPage() {
                     src={logo.src}
                     alt={logo.name}
                     loading="lazy"
-                    className="h-14 md:h-16 w-auto object-contain max-h-[64px]"
+                    className="h-20 md:h-24 w-auto object-contain max-h-[90px]"
                   />
                 </div>
               ))}
