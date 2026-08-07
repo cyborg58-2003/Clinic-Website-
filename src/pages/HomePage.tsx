@@ -140,15 +140,18 @@ function BeforeAfterCarousel() {
   const touchStartX = useRef(0);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const goTo = useCallback((idx: number, dir: "left" | "right" = "left") => {
-    if (isTransitioning) return;
-    setSlideDir(dir);
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setActive(idx);
-      setTimeout(() => setIsTransitioning(false), 50);
-    }, 150);
-  }, [isTransitioning]);
+  const goTo = useCallback(
+    (idx: number, dir: "left" | "right" = "left") => {
+      if (isTransitioning) return;
+      setSlideDir(dir);
+      setIsTransitioning(true);
+      setTimeout(() => {
+        setActive(idx);
+        setTimeout(() => setIsTransitioning(false), 50);
+      }, 150);
+    },
+    [isTransitioning],
+  );
 
   const goNext = useCallback(() => {
     const next = (active + 1) % BA_CASES.length;
@@ -163,7 +166,9 @@ function BeforeAfterCarousel() {
   useEffect(() => {
     if (isPaused) return;
     intervalRef.current = setInterval(goNext, 4000);
-    return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
   }, [isPaused, goNext]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -205,8 +210,14 @@ function BeforeAfterCarousel() {
           className="max-w-[700px] mx-auto"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          onTouchStart={(e) => { setIsPaused(true); handleTouchStart(e); }}
-          onTouchEnd={(e) => { handleTouchEnd(e); setIsPaused(false); }}
+          onTouchStart={(e) => {
+            setIsPaused(true);
+            handleTouchStart(e);
+          }}
+          onTouchEnd={(e) => {
+            handleTouchEnd(e);
+            setIsPaused(false);
+          }}
           aria-live="polite"
         >
           <div
@@ -230,7 +241,10 @@ function BeforeAfterCarousel() {
                   <span className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-gold rounded-tr-[4px] z-10" />
                   <span className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-gold rounded-bl-[4px] z-10" />
                   <span className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-gold rounded-br-[4px] z-10" />
-                  <div className="w-full overflow-hidden border-2 border-gold" style={{ borderRadius: "10px", aspectRatio: "16/10" }}>
+                  <div
+                    className="w-full overflow-hidden border-2 border-gold"
+                    style={{ borderRadius: "10px", aspectRatio: "16/10" }}
+                  >
                     <img
                       src={BA_CASES[active].image}
                       alt={`${BA_CASES[active].treatment} before and after results`}
@@ -264,9 +278,7 @@ function BeforeAfterCarousel() {
                 onClick={() => goTo(idx, idx > active ? "left" : "right")}
                 aria-label={`Go to ${c.treatment} results`}
                 className={`h-2 rounded-full transition-all duration-300 ${
-                  idx === active
-                    ? "w-6 bg-gold"
-                    : "w-2 bg-navy/20 hover:bg-navy/40"
+                  idx === active ? "w-6 bg-gold" : "w-2 bg-navy/20 hover:bg-navy/40"
                 }`}
               />
             ))}
@@ -376,14 +388,15 @@ export default function HomePage() {
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundColor: "#FAF7F2",
-          minHeight: "calc(100vh - 65px)",
+          height: "calc(100vh - 65px)",
+          maxHeight: "calc(100vh - 65px)",
         }}
       >
         {/* Doctor Image pinned to bottom right corner */}
         <img
           src="/Dr.png"
           alt="Dr. Farha Javaid"
-          className="absolute bottom-0 right-0 max-w-[95%] xs:max-w-[52%] max-h-[75%] h-auto object-contain pointer-events-none z-0 select-none"
+          className="absolute bottom-0 right-0 max-w-[56%] xs:max-w-[50%] max-h-[72%] h-auto object-contain pointer-events-none z-0 select-none"
         />
 
         {/* Top Badge — Center aligned top pill */}
@@ -401,7 +414,6 @@ export default function HomePage() {
         {/* Main Content Column */}
         <div className="relative z-10 flex-1 flex flex-col justify-center py-2">
           <div className="flex flex-col items-start text-left max-w-[58%] xs:max-w-[55%]">
-            
             {/* Category Tagline — Single Line & Positioned Higher */}
             <div className="flex items-center gap-1.5 -mt-2 mb-3 w-max max-w-full">
               <span className="w-3.5 h-[1.5px] bg-[#C9A84C] flex-shrink-0" />
@@ -416,9 +428,7 @@ export default function HomePage() {
               style={{ ...display, color: "#2D4A6B" }}
             >
               Advancing Health. Restoring Confidence. <br />
-              <span style={{ color: "#C9A84C" }}>
-                Where Science Meets Life.
-              </span>
+              <span style={{ color: "#C9A84C" }}>Where Science Meets Life.</span>
             </h1>
 
             {/* Thin Accent Gold Line */}
@@ -452,7 +462,6 @@ export default function HomePage() {
                 <ArrowRight className="w-2.5 h-2.5 text-[#2D4A6B] flex-shrink-0 ml-1.5" />
               </Link>
             </div>
-
           </div>
         </div>
 
@@ -461,24 +470,36 @@ export default function HomePage() {
           <div className="flex items-center justify-evenly gap-1.5 bg-white/90 backdrop-blur-md rounded-xl border border-[#C9A84C]/40 py-2.5 px-3 shadow-sm">
             {/* Stat 1: 15+ Years */}
             <div className="flex flex-col items-center text-center flex-1">
-              <span className="text-[12px] xs:text-[13px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">15+ Years</span>
-              <span className="text-[10px] xs:text-[10.5px] text-[#C9A84C] font-medium leading-tight mt-0.5">Experience</span>
+              <span className="text-[12px] xs:text-[13px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">
+                15+ Years
+              </span>
+              <span className="text-[10px] xs:text-[10.5px] text-[#C9A84C] font-medium leading-tight mt-0.5">
+                Experience
+              </span>
             </div>
 
             <div className="w-px h-6 bg-[#C9A84C]/40 flex-shrink-0" />
 
             {/* Stat 2: FCPS, MRCOG */}
             <div className="flex flex-col items-center text-center flex-1">
-              <span className="text-[12px] xs:text-[13px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">FCPS, MRCOG</span>
-              <span className="text-[10px] xs:text-[10.5px] text-[#C9A84C] font-medium leading-tight mt-0.5">UK Certified</span>
+              <span className="text-[12px] xs:text-[13px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">
+                FCPS, MRCOG
+              </span>
+              <span className="text-[10px] xs:text-[10.5px] text-[#C9A84C] font-medium leading-tight mt-0.5">
+                UK Certified
+              </span>
             </div>
 
             <div className="w-px h-6 bg-[#C9A84C]/40 flex-shrink-0" />
 
             {/* Stat 3: 5000+ */}
             <div className="flex flex-col items-center text-center flex-1">
-              <span className="text-[12px] xs:text-[13px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">5000+</span>
-              <span className="text-[10px] xs:text-[10.5px] text-[#C9A84C] font-medium leading-tight mt-0.5">Patients</span>
+              <span className="text-[12px] xs:text-[13px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">
+                5000+
+              </span>
+              <span className="text-[10px] xs:text-[10.5px] text-[#C9A84C] font-medium leading-tight mt-0.5">
+                Patients
+              </span>
             </div>
           </div>
         </div>
@@ -1257,7 +1278,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
 
       {/* 4. BEFORE & AFTER RESULTS */}
       <BeforeAfterCarousel />
