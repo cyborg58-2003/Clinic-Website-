@@ -402,10 +402,10 @@ export default function HomePage() {
         <div className="relative z-10 flex-1 flex flex-col justify-center py-2">
           <div className="flex flex-col items-start text-left max-w-[58%] xs:max-w-[55%]">
             
-            {/* Category Tagline */}
-            <div className="flex items-center gap-1.5 mb-2">
-              <span className="w-3.5 h-[1.5px] bg-[#C9A84C]" />
-              <span className="text-[9px] xs:text-[10px] font-bold tracking-[0.14em] uppercase text-[#C9A84C]">
+            {/* Category Tagline — Single Line & Positioned Higher */}
+            <div className="flex items-center gap-1.5 -mt-2 mb-3 w-max max-w-full">
+              <span className="w-3.5 h-[1.5px] bg-[#C9A84C] flex-shrink-0" />
+              <span className="text-[9px] xs:text-[10px] font-bold tracking-[0.14em] uppercase text-[#C9A84C] whitespace-nowrap">
                 SCIENCE. CARE. CONFIDENCE.
               </span>
             </div>
@@ -425,9 +425,9 @@ export default function HomePage() {
             <div className="w-9 h-[1.5px] bg-[#C9A84C] my-2.5" />
 
             {/* Description Paragraph */}
-            <p className="text-[12px] xs:text-[13px] text-[#2C3E50]/90 leading-[1.45] font-medium mb-3 max-w-[95%]">
+            {/* <p className="text-[12px] xs:text-[13px] text-[#2C3E50]/90 leading-[1.45] font-medium mb-3 max-w-[95%]">
               Combining advanced regenerative medicine, aesthetic excellence, and expert OB-GYN care to support your health and well-being.
-            </p>
+            </p> */}
 
             {/* CTA Buttons — Prominent Book Appointment & Explore Treatments */}
             <div className="flex flex-col items-start gap-2 w-full max-w-[160px] xs:max-w-[170px] mt-3 mb-1">
