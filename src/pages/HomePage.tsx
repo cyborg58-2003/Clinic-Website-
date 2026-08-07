@@ -372,13 +372,19 @@ export default function HomePage() {
       <section
         className="block md:hidden relative overflow-hidden text-[#2D4A6B] pt-5 px-4.5 pb-6 flex flex-col justify-between"
         style={{
-          backgroundImage: "url(/mobile_hero_back_newone.webp)",
-          backgroundSize: "100% auto",
-          backgroundPosition: "right bottom",
+          backgroundImage: "url(/bg_hero.jpeg)",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
           backgroundColor: "#FAF7F2",
           minHeight: "calc(100vh - 65px)",
         }}
       >
+        {/* Doctor Image pinned to bottom right corner */}
+        <img
+          src="/Dr.png"
+          alt="Dr. Farha Javaid"
+          className="absolute bottom-0 right-0 max-w-[95%] xs:max-w-[70%] sm:max-w-[65%] h-auto object-contain pointer-events-none z-0 select-none"
+        />
         {/* Top Badge — Center aligned top pill */}
         <div className="relative z-10 flex justify-center pt-2 mb-6">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A84C]/60 bg-white/95 backdrop-blur-md px-4 py-1.5 shadow-sm max-w-full">
@@ -403,29 +409,27 @@ export default function HomePage() {
               </span>
             </div>
 
-            {/* Headline — Spacious line height & bottom margin */}
+            {/* Headline — Exactly 2 Clean Lines */}
             <h1
-              className="font-bold text-[25px] xs:text-[28px] sm:text-[30px] leading-[1.22] tracking-tight mb-2"
+              className="font-bold text-[22px] xs:text-[24px] sm:text-[26px] leading-[1.25] tracking-tight mb-2"
               style={{ ...display, color: "#2D4A6B" }}
             >
-              Advancing Health <br />
-              Restoring Confidence <br />
+              Advancing Health. Restoring Confidence. <br />
               <span style={{ color: "#C9A84C" }}>
-                Where Science <br />
-                Meets Life
+                Where Science Meets Life.
               </span>
             </h1>
 
             {/* Thin Accent Gold Line */}
             <div className="w-11 h-[1.5px] bg-[#C9A84C] my-5" />
 
-            {/* Description Paragraph — Spacious line height & bottom spacing */}
-            <p className="text-[11.5px] xs:text-[12.5px] text-[#2C3E50] leading-[1.65] font-normal mb-6">
+            {/* Description Paragraph — Horizontally Squeezed & Larger Text */}
+            <p className="text-[13.5px] xs:text-[14.5px] text-[#2C3E50]/90 leading-[1.55] font-medium mb-5 max-w-[65%] xs:max-w-[60%]">
               Combining advanced regenerative medicine, aesthetic excellence, and expert OB-GYN care to support your health and well-being.
             </p>
 
             {/* Micro Feature Icons Row (Star, Heart, Shield) — Compact horizontally */}
-            <div className="flex items-center gap-2 xs:gap-3 my-5 py-2 px-1 border-y border-[#C9A84C]/30 text-center max-w-max">
+            {/* <div className="flex items-center gap-2 xs:gap-3 my-5 py-2 px-1 border-y border-[#C9A84C]/30 text-center max-w-max">
               <div className="flex flex-col items-center px-1">
                 <Star className="w-3.5 h-3.5 text-[#C9A84C] mb-1" />
                 <span className="text-[9px] xs:text-[9.5px] font-semibold text-[#2D4A6B] leading-tight">Advanced<br/>Care</span>
@@ -440,30 +444,29 @@ export default function HomePage() {
                 <Shield className="w-3.5 h-3.5 text-[#C9A84C] mb-1" />
                 <span className="text-[9px] xs:text-[9.5px] font-semibold text-[#2D4A6B] leading-tight">Trusted<br/>Expertise</span>
               </div>
-            </div>
+            </div> */}
 
-            {/* CTA Buttons — Primary Book Appointment & Smaller Secondary Explore Treatments */}
-            <div className="flex flex-col items-start gap-1.5 w-full max-w-[140px] xs:max-w-[150px] mt-3 mb-2">
-              {/* Button 1: Book Appointment (Primary - Full Width of container) */}
+            {/* CTA Buttons — Prominent Book Appointment & Explore Treatments (Pushed down) */}
+            <div className="flex flex-col items-start gap-2 w-full max-w-[165px] xs:max-w-[175px] mt-9 xs:mt-11 mb-2">
+              {/* Button 1: Book Appointment (Glassy Transparent) */}
               <Link
                 to="/book-appointment"
-                className="btn-primary shimmer-btn-primary flex items-center justify-between rounded-md px-2.5 py-1.5 font-bold text-white text-[9px] xs:text-[9.5px] leading-none shadow-sm transition-all duration-200 active:scale-[0.98] w-full"
-                style={{ backgroundColor: "#C9A84C" }}
+                className="btn-primary shimmer-btn-primary flex items-center justify-between rounded-lg px-3.5 py-2.5 font-bold text-white text-[10.5px] xs:text-[11px] leading-none bg-[#C9A84C]/75 backdrop-blur-md border border-white/40 shadow-md transition-all duration-200 active:scale-[0.98] w-full hover:bg-[#C9A84C]/85"
               >
-                <div className="flex items-center gap-1 min-w-0">
-                  <Calendar className="w-3 h-3 text-white flex-shrink-0" />
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <Calendar className="w-3.5 h-3.5 text-white flex-shrink-0" />
                   <span className="whitespace-nowrap leading-none">Book Appointment</span>
                 </div>
-                <ArrowRight className="w-3 h-3 text-white flex-shrink-0 ml-0.5" />
+                <ArrowRight className="w-3.5 h-3.5 text-white flex-shrink-0 ml-1" />
               </Link>
 
-              {/* Button 2: Explore Treatments (Secondary - Smaller size & compact width) */}
+              {/* Button 2: Explore Treatments (Secondary) */}
               <Link
                 to="/treatments"
-                className="btn-secondary inline-flex items-center justify-between rounded-lg px-2.5 py-1 font-semibold text-[#2D4A6B] text-[7.5px] xs:text-[8px] leading-none border border-gold bg-white/95 shadow-sm transition-all duration-200 active:scale-[0.98] self-start"
+                className="btn-secondary inline-flex items-center justify-between rounded-lg px-3 py-2 font-semibold text-[#2D4A6B] text-[9px] xs:text-[9.5px] leading-none border border-gold bg-white/95 shadow-sm transition-all duration-200 active:scale-[0.98] self-start"
               >
                 <span className="whitespace-nowrap leading-none">Explore Treatments</span>
-                <ArrowRight className="w-2 h-2 text-[#2D4A6B] flex-shrink-0 ml-1" />
+                <ArrowRight className="w-2.5 h-2.5 text-[#2D4A6B] flex-shrink-0 ml-1.5" />
               </Link>
             </div>
 
