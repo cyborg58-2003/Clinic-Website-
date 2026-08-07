@@ -668,7 +668,7 @@ export default function AboutPage() {
                     src={logo.src}
                     alt={logo.name}
                     loading="lazy"
-                    className="h-20 md:h-24 w-auto object-contain max-h-[90px]"
+                    className="h-28 md:h-36 w-auto object-contain max-h-[140px]"
                   />
                 </div>
               ))}
