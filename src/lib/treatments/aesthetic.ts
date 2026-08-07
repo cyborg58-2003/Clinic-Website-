@@ -103,10 +103,10 @@ export const aestheticTreatments: Treatment[] = [
     typeTag: "ADVANCED TECH",
     hasDedicatedPage: true,
     shortDescription:
-      "High-peak nanosecond Nd:YAG laser for treating melasma, hyperpigmentation, freckles, age spots, and skin toning.",
+      "High-peak nanosecond Q-Switch-Laser laser for treating melasma, hyperpigmentation, freckles, age spots, and skin toning.",
     heroSubtitle:
       "Clear dark spots, sun freckles, and uneven skin tone for a brighter complexion.",
-    duration: "30 mins",
+    duration: "15-20 mins",
     downtime: "None to 1 day",
     resultsLast: "Long-lasting clarity",
     overview:
@@ -134,7 +134,7 @@ export const aestheticTreatments: Treatment[] = [
       { question: "Does Q-Switch laser help melasma?", answer: "Yes, its photo-acoustic low-fluence technique shatters melasma pigment without inducing inflammatory heat rebound." }
     ],
     relatedSlugs: ["nd-yag-laser", "tattoo-removal", "chemical-peels"],
-    highlights: ["Melasma & Sun Spots", "Hyperpigmentation", "Skin Toning"],
+    highlights: ["Melasma ","Sun Spots", "Post Inflammatory HyperPigmentation"],
     showBeforeAfter: true,
   },
   {
@@ -145,10 +145,10 @@ export const aestheticTreatments: Treatment[] = [
     typeTag: "ADVANCED TECH",
     hasDedicatedPage: true,
     shortDescription:
-      "Deep-penetrating 1064nm long-pulsed laser for treating facial spider veins, vascular lesions, and deep dermal collagen remodeling.",
+      "Deep-penetrating 1064nm long-pulsed laser for treating subspot, pigementing spot and tatoo removal",
     heroSubtitle:
       "Remove facial spider veins and boost collagen for firmer, clearer skin.",
-    duration: "30–45 mins",
+    duration: "15-20 mins",
     downtime: "None to 1 day",
     resultsLast: "Long-lasting results",
     overview:
@@ -175,7 +175,7 @@ export const aestheticTreatments: Treatment[] = [
       { question: "Will treated facial veins disappear immediately?", answer: "Smaller vessels collapse instantly; larger veins fade over 2 to 3 weeks as the body reabsorbs them." }
     ],
     relatedSlugs: ["q-switch-laser", "laser-hair-removal"],
-    highlights: ["Facial Spider Veins", "Vascular Lesions", "Deep Collagen"],
+    highlights: ["Freckles","Improve skin texture and tone", "Deep Pigmentation"],
     showBeforeAfter: true,
   },
   {
@@ -189,7 +189,7 @@ export const aestheticTreatments: Treatment[] = [
       "Advanced dual-wavelength laser photo-acoustic shattering of professional, amateur, and cosmetic tattoo ink pigments.",
     heroSubtitle:
       "Safely fade and remove unwanted tattoos with advanced laser care.",
-    duration: "30–45 mins",
+    duration: "15-20 mins",
     downtime: "2–4 days",
     resultsLast: "Permanent removal",
     overview:
@@ -230,7 +230,7 @@ export const aestheticTreatments: Treatment[] = [
       "Non-invasive Low-Level Light Therapy (LLLT) using clinical narrow-band wavelengths for acne clearance, wound healing, and collagen repair.",
     heroSubtitle:
       "Painless light therapy to clear active acne, calm redness, and heal your skin.",
-    duration: "20–30 mins",
+    duration: "15-20 mins",
     downtime: "None",
     resultsLast: "Ongoing benefit",
     overview:
@@ -258,7 +258,7 @@ export const aestheticTreatments: Treatment[] = [
       { question: "Is LED phototherapy safe?", answer: "Yes, 100% UV-free, thermal-free, and FDA cleared for all skin types." }
     ],
     relatedSlugs: ["dfj-medical-grade-facials", "chemical-peels"],
-    highlights: ["Blue 415nm (Acne)", "Red 633nm (Collagen)", "Near-Infrared Repair"],
+    highlights: ["Blue 415nm (Acne)", "Red 633nm (Collagen)" , "Green 525nm (Redness)"],
     showBeforeAfter: true,
   },
   {
@@ -361,7 +361,7 @@ export const aestheticTreatments: Treatment[] = [
       "Physician-supervised medical weight reduction programs combining lipotropic IV infusions, FDA-approved GLP-1 therapy, and targeted lipolytic injections.",
     heroSubtitle:
       "Lose weight safely with doctor-guided plans, metabolic drips, and appetite control.",
-    duration: "30 mins",
+    duration: "15-20 mins",
     downtime: "None",
     resultsLast: "Sustained lifestyle result",
     overview:
@@ -401,7 +401,7 @@ export const aestheticTreatments: Treatment[] = [
       "Medical-grade chemical exfoliations using AHAs, BHAs, TCA, and natural spicules to purge pores, lighten hyperpigmentation, and smooth skin texture.",
     heroSubtitle:
       "Gently shed dull skin layers to reveal fresh, smooth, and spot-free skin.",
-    duration: "30 mins",
+    duration: "10-20 mins",
     downtime: "None to 3 days",
     resultsLast: "Long-lasting clarity",
     overview:
@@ -473,7 +473,7 @@ export const aestheticTreatments: Treatment[] = [
       { question: "What is the difference between PRP and PRGF?", answer: "PRGF removes pro-inflammatory white cells, delivering a purer growth factor concentration with zero post-treatment swelling." }
     ],
     relatedSlugs: ["vampire-facial", "polynucleotides-peptides", "mesotherapy"],
-    highlights: ["Autologous Face PRP", "Advanced PRGF Bio-Therapy", "Periorbital Under-Eye Refresh"],
+    highlights: ["Autologous Face PRP", "Advanced PRGF Bio-Therapy" ,"Collagen & Tissue Regeneration"],
     showBeforeAfter: true,
   },
   {
@@ -517,7 +517,7 @@ export const aestheticTreatments: Treatment[] = [
       { question: "How many mesotherapy sessions do I need?", answer: "A series of 3 to 5 sessions spaced 2 weeks apart yields optimal clinical results." }
     ],
     relatedSlugs: ["polynucleotides-peptides", "face-prp-prgf", "microneedling"],
-    highlights: ["Meso-Pigmentation & Whitening", "Meso-Acne & Sebum Control", "Meso-Scar Remodeling", "Meso-Under Eye Dark Circles", "Meso-Glow & Glass Skin", "Meso-Hand Rejuvenation"],
+    highlights: ["Pigmentation & Whitening", "Acne & Sebum Control", "Under Eye Dark Circles", "Glow & Glass Skin", "Hand Rejuvenation"],
     showBeforeAfter: true,
   },
   {
@@ -573,7 +573,7 @@ export const aestheticTreatments: Treatment[] = [
       "Painless radiofrequency ablation or micro-excision of benign facial and body moles, skin tags, warts, and seborrheic keratoses.",
     heroSubtitle:
       "Quickly and painlessly remove unwanted moles, warts, and skin tags.",
-    duration: "20–30 mins",
+    duration: "15–20 mins",
     downtime: "3–5 days (small scab)",
     resultsLast: "Permanent removal",
     overview:
@@ -828,7 +828,7 @@ export const aestheticTreatments: Treatment[] = [
       "Intravenous master antioxidant Glutathione and high-dose Vitamin C infusions for systemic skin brightening and cellular detoxification.",
     heroSubtitle:
       "Brighten your full-body skin tone and detoxify from within with Glutathione IV drips.",
-    duration: "30–45 mins",
+    duration: "15-20 mins",
     downtime: "None",
     resultsLast: "Ongoing with maintenance",
     overview:
@@ -941,7 +941,7 @@ export const aestheticTreatments: Treatment[] = [
       { question: "Are Exosomes better than PRP?", answer: "Exosomes deliver billions of standardized cell signals without relying on patient blood quality, making them significantly more potent." }
     ],
     relatedSlugs: ["rf-microneedling", "vampire-facial", "polynucleotides-peptides"],
-    highlights: ["Facial Bio-Exosome Therapy", "Exosome Post-Acne Scar Remodeling", "Exosome & RF Synergy"],
+    highlights: ["Facial Bio-Exosome Therapy", "Exosome Post-Acne Scar Remodeling", "Stimulate Collagen & Elastin"],
     showBeforeAfter: true,
   },
   {
@@ -983,7 +983,7 @@ export const aestheticTreatments: Treatment[] = [
       { question: "When do PLLA results show?", answer: "Results build progressively over 4 to 8 weeks as your body synthesizes new collagen." }
     ],
     relatedSlugs: ["profhilo", "sculptra", "filler"],
-    highlights: ["Mid-Face & Temple Volume Restoration", "Lower Face & Jawline Sculpting", "Decolletage & Neck Biostimulation"],
+    highlights: ["Mid-Face & Temple Volume Restoration", "Lower Face & Jawline Sculpting", "Decolletage & Neck Biostimulation" ],
     showBeforeAfter: true,
   },
   {
@@ -997,7 +997,7 @@ export const aestheticTreatments: Treatment[] = [
       "High-concentration thermally cross-linked Hyaluronic Acid injected across 5 BAP points to bio-remodel crepey, lax skin on face & neck.",
     heroSubtitle:
       "Deeply hydrate and firm thin, aging skin on your face and neck with pure Hyaluronic Acid.",
-    duration: "20 mins",
+    duration: "45 mins",
     downtime: "None (small bumps for 12 hours)",
     resultsLast: "6–9 months",
     overview:
@@ -1024,7 +1024,7 @@ export const aestheticTreatments: Treatment[] = [
       { question: "Is Profhilo a dermal filler?", answer: "No, Profhilo does not create artificial volume; it bio-remodels skin quality and firmness." }
     ],
     relatedSlugs: ["polynucleotides-peptides", "plla-biostimulator", "dfj-medical-grade-facials"],
-    highlights: ["Profhilo BAP Face Bio-Remodeling", "Profhilo Neck & Decolletage Lift", "Profhilo Body & Hand Bio-Remodeling"],
+    highlights: ["Profhilo BAP Face Bio-Remodeling", "Profhilo Neck & Decolletage Lift", "Profhilo Body & Hand Bio-Remodeling" ,"Deeply hydrates & Rejuvenate Skin"],
     showBeforeAfter: true,
   },
   {
@@ -1038,7 +1038,7 @@ export const aestheticTreatments: Treatment[] = [
       "Purified DNA polynucleotide chains (PDRN/PN) to repair cellular damage, thicken delicate skin, and eliminate under-eye dark circles.",
     heroSubtitle:
       "Repair thin skin and lighten dark under-eye circles naturally without puffiness.",
-    duration: "30 mins",
+    duration: "15-20 mins",
     downtime: "1 day",
     resultsLast: "6–12 months",
     overview:
@@ -1121,7 +1121,7 @@ export const aestheticTreatments: Treatment[] = [
       "Intravenous Coenzyme NAD+ infusions to repair mitochondrial DNA, activate Sirtuin longevity enzymes, and combat cellular fatigue.",
     heroSubtitle:
       "Boost your energy, clear brain fog, and recharge your body cells with NAD+ IV therapy.",
-    duration: "90–120 mins",
+    duration: "15-20 mins",
     downtime: "None",
     resultsLast: "Cumulative longevity benefits",
     overview:
@@ -1162,7 +1162,7 @@ export const aestheticTreatments: Treatment[] = [
       "Comprehensive systemic IV detox infusion featuring Alpha-Lipoic Acid, Glutathione, and minerals to clear free radicals and liver toxins.",
     heroSubtitle:
       "Flush out harmful toxins, boost your energy, and refresh tired skin with IV antioxidants.",
-    duration: "45 mins",
+    duration: "15-20 mins",
     downtime: "None",
     resultsLast: "Immediate wellness",
     overview:
@@ -1229,7 +1229,7 @@ export const aestheticTreatments: Treatment[] = [
       { question: "How many Sculptra sessions do I need?", answer: "Usually 2 to 3 sessions spaced 6 weeks apart." }
     ],
     relatedSlugs: ["plla-biostimulator", "filler", "profhilo"],
-    highlights: ["Facial Structural Volume Restoration", "Lower Face & Jawline Architecture", "Nasolabial Fold Softening"],
+    highlights: ["Facial Structural Volume Restoration", "Lower Face & Jawline Architecture", "Nasolabial Fold Softening","Enhances Facial Contours"],
     showBeforeAfter: true,
   },
   {
@@ -1368,7 +1368,7 @@ export const aestheticTreatments: Treatment[] = [
       "Automated scalp microneedling to stimulate hair growth factors, activate Wnt signaling, and boost peptide absorption.",
     heroSubtitle:
       "Wake up sleeping hair follicles and help hair serums absorb up to 5 times better.",
-    duration: "30 mins",
+    duration: "15-20 mins",
     downtime: "1 day",
     resultsLast: "Cumulative boost",
     overview:
@@ -1450,7 +1450,7 @@ export const aestheticTreatments: Treatment[] = [
       "Sustained-release peptide and Hyaluronic Acid complex injected into scalp tissue to revitalize weak hair follicles and block DHT.",
     heroSubtitle:
       "Nourish weak scalp roots continuously for 14 days to stop hair loss and boost density.",
-    duration: "30 mins",
+    duration: "45 mins",
     downtime: "None",
     resultsLast: "6–9 months",
     overview:
