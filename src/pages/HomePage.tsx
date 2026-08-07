@@ -370,18 +370,18 @@ export default function HomePage() {
       {/* 1. HERO SECTION */}
       {/* Mobile Hero (visible on screens < 768px / < 1024px) */}
       <section
-        className="block md:hidden relative overflow-hidden text-[#2D4A6B] pt-4 px-4 pb-5 flex flex-col justify-between"
+        className="block md:hidden relative overflow-hidden text-[#2D4A6B] pt-5 px-4.5 pb-6 flex flex-col justify-between"
         style={{
           backgroundImage: "url(/mobile_hero_back_newone.webp)",
           backgroundSize: "cover",
           backgroundPosition: "right bottom",
           backgroundColor: "#FAF7F2",
-          minHeight: "calc(100svh - 72px)",
+          minHeight: "calc(100vh - 65px)",
         }}
       >
         {/* Top Badge — Generous bottom margin before content */}
-        <div className="relative z-10 flex justify-start pt-1 mb-5">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A84C]/60 bg-white/95 backdrop-blur-md px-3.5 py-1.5 shadow-sm max-w-full">
+        <div className="relative z-10 flex justify-start pt-2 mb-6">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A84C]/60 bg-white/95 backdrop-blur-md px-4 py-1.5 shadow-sm max-w-full">
             <div className="w-4 h-4 rounded-full bg-[#C9A84C]/20 flex items-center justify-center flex-shrink-0">
               <Shield className="w-2.5 h-2.5 text-[#C9A84C]" />
             </div>
@@ -391,21 +391,21 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Main Content Column — Generous vertical spacing between text, icons, and buttons */}
-        <div className="relative z-10 flex-1 flex flex-col justify-start pt-2 pb-4">
+        {/* Main Content Column — Generous vertical gaps & breathing room */}
+        <div className="relative z-10 flex-1 flex flex-col justify-between pt-3 pb-6">
           <div className="flex flex-col items-start text-left max-w-[56%] xs:max-w-[54%]">
             
             {/* Category Tagline */}
-            <div className="flex items-center gap-1.5 mb-3">
+            <div className="flex items-center gap-2 mb-4">
               <span className="w-4 h-[1.5px] bg-[#C9A84C]" />
-              <span className="text-[9.5px] xs:text-[10px] font-bold tracking-[0.15em] uppercase text-[#C9A84C]">
+              <span className="text-[10px] xs:text-[10.5px] font-bold tracking-[0.16em] uppercase text-[#C9A84C]">
                 SCIENCE. CARE. CONFIDENCE.
               </span>
             </div>
 
-            {/* Headline — Comfortable line height and bottom margin */}
+            {/* Headline — Spacious line height & bottom margin */}
             <h1
-              className="font-bold text-[21px] xs:text-[23px] sm:text-[25px] leading-[1.22] tracking-tight mb-1"
+              className="font-bold text-[21px] xs:text-[23px] sm:text-[25px] leading-[1.28] tracking-tight mb-2"
               style={{ ...display, color: "#2D4A6B" }}
             >
               Advancing Health. <br />
@@ -417,53 +417,53 @@ export default function HomePage() {
             </h1>
 
             {/* Thin Accent Gold Line */}
-            <div className="w-10 h-[1.5px] bg-[#C9A84C] my-4" />
+            <div className="w-11 h-[1.5px] bg-[#C9A84C] my-5" />
 
-            {/* Description Paragraph — Generous line height and bottom spacing */}
-            <p className="text-[11px] xs:text-[12px] text-[#2C3E50] leading-[1.55] font-normal mb-4">
+            {/* Description Paragraph — Spacious line height & bottom spacing */}
+            <p className="text-[11.5px] xs:text-[12.5px] text-[#2C3E50] leading-[1.65] font-normal mb-6">
               Combining advanced regenerative medicine, aesthetic excellence, and expert OB-GYN care to support your health and well-being.
             </p>
 
-            {/* Micro Feature Icons Row (Star, Heart, Shield) — Increased vertical padding & margins */}
-            <div className="flex items-center justify-between w-full my-4 py-2 border-y border-[#C9A84C]/30 text-center">
+            {/* Micro Feature Icons Row (Star, Heart, Shield) — Spacious padding & margins */}
+            <div className="flex items-center justify-between w-full my-6 py-3 border-y border-[#C9A84C]/30 text-center">
               <div className="flex flex-col items-center flex-1">
-                <Star className="w-4 h-4 text-[#C9A84C] mb-1" />
-                <span className="text-[9px] xs:text-[9.5px] font-semibold text-[#2D4A6B] leading-tight">Advanced<br/>Care</span>
+                <Star className="w-4 h-4 text-[#C9A84C] mb-1.5" />
+                <span className="text-[9.5px] xs:text-[10px] font-semibold text-[#2D4A6B] leading-tight">Advanced<br/>Care</span>
               </div>
-              <div className="w-px h-7 bg-[#C9A84C]/30" />
+              <div className="w-px h-8 bg-[#C9A84C]/30" />
               <div className="flex flex-col items-center flex-1 px-0.5">
-                <Heart className="w-4 h-4 text-[#C9A84C] mb-1" />
-                <span className="text-[9px] xs:text-[9.5px] font-semibold text-[#2D4A6B] leading-tight">Personalized<br/>Approach</span>
+                <Heart className="w-4 h-4 text-[#C9A84C] mb-1.5" />
+                <span className="text-[9.5px] xs:text-[10px] font-semibold text-[#2D4A6B] leading-tight">Personalized<br/>Approach</span>
               </div>
-              <div className="w-px h-7 bg-[#C9A84C]/30" />
+              <div className="w-px h-8 bg-[#C9A84C]/30" />
               <div className="flex flex-col items-center flex-1">
-                <Shield className="w-4 h-4 text-[#C9A84C] mb-1" />
-                <span className="text-[9px] xs:text-[9.5px] font-semibold text-[#2D4A6B] leading-tight">Trusted<br/>Expertise</span>
+                <Shield className="w-4 h-4 text-[#C9A84C] mb-1.5" />
+                <span className="text-[9.5px] xs:text-[10px] font-semibold text-[#2D4A6B] leading-tight">Trusted<br/>Expertise</span>
               </div>
             </div>
 
-            {/* CTA Buttons — Generous margins & padding */}
-            <div className="flex flex-col gap-2.5 w-full mt-3 mb-3">
+            {/* CTA Buttons — Spacious button padding & gap */}
+            <div className="flex flex-col gap-3.5 w-full mt-5 mb-4">
               {/* Button 1: Book Appointment */}
               <Link
                 to="/book-appointment"
-                className="btn-primary shimmer-btn-primary flex items-center justify-between rounded-xl px-4 py-3 font-bold text-white text-[11px] leading-none shadow-md transition-all duration-200 active:scale-[0.98] w-full"
+                className="btn-primary shimmer-btn-primary flex items-center justify-between rounded-xl px-4 py-3.5 font-bold text-white text-[11.5px] leading-none shadow-md transition-all duration-200 active:scale-[0.98] w-full"
                 style={{ backgroundColor: "#C9A84C" }}
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <Calendar className="w-3.5 h-3.5 text-white flex-shrink-0" />
+                  <Calendar className="w-4 h-4 text-white flex-shrink-0" />
                   <span className="whitespace-nowrap leading-none">Book Appointment</span>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 text-white flex-shrink-0 ml-1" />
+                <ArrowRight className="w-4 h-4 text-white flex-shrink-0 ml-1" />
               </Link>
 
               {/* Button 2: Explore Treatments */}
               <Link
                 to="/treatments"
-                className="btn-secondary flex items-center justify-between rounded-xl px-4 py-3 font-semibold text-[#2D4A6B] text-[11px] leading-none border border-[#C9A84C] bg-white/95 shadow-sm transition-all duration-200 active:scale-[0.98] w-full"
+                className="btn-secondary flex items-center justify-between rounded-xl px-4 py-3.5 font-semibold text-[#2D4A6B] text-[11.5px] leading-none border border-[#C9A84C] bg-white/95 shadow-sm transition-all duration-200 active:scale-[0.98] w-full"
               >
                 <span className="whitespace-nowrap leading-none">Explore Treatments</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#2D4A6B] flex-shrink-0 ml-1" />
+                <ArrowRight className="w-4 h-4 text-[#2D4A6B] flex-shrink-0 ml-1" />
               </Link>
             </div>
 
@@ -471,28 +471,28 @@ export default function HomePage() {
         </div>
 
         {/* Bottom Stats Bar */}
-        <div className="relative z-10 mt-auto pt-2 pb-1 px-1">
-          <div className="flex items-center justify-evenly gap-2 bg-white/90 backdrop-blur-md rounded-2xl border border-[#C9A84C]/40 py-2.5 px-3 shadow-sm">
+        <div className="relative z-10 mt-auto pt-3 pb-2 px-1">
+          <div className="flex items-center justify-evenly gap-2 bg-white/90 backdrop-blur-md rounded-2xl border border-[#C9A84C]/40 py-3 px-3.5 shadow-sm">
             {/* Stat 1: 15+ Years */}
             <div className="flex flex-col items-center text-center flex-1">
-              <span className="text-[11px] xs:text-[12px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">15+ Years</span>
-              <span className="text-[10px] text-[#C9A84C] font-medium leading-tight mt-0.5">Experience</span>
+              <span className="text-[12px] xs:text-[13px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">15+ Years</span>
+              <span className="text-[10px] xs:text-[10.5px] text-[#C9A84C] font-medium leading-tight mt-0.5">Experience</span>
             </div>
 
-            <div className="w-px h-5 bg-[#C9A84C]/40 flex-shrink-0" />
+            <div className="w-px h-6 bg-[#C9A84C]/40 flex-shrink-0" />
 
             {/* Stat 2: FCPS, MRCOG */}
             <div className="flex flex-col items-center text-center flex-1">
-              <span className="text-[11px] xs:text-[12px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">FCPS, MRCOG</span>
-              <span className="text-[10px] text-[#C9A84C] font-medium leading-tight mt-0.5">UK Certified</span>
+              <span className="text-[12px] xs:text-[13px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">FCPS, MRCOG</span>
+              <span className="text-[10px] xs:text-[10.5px] text-[#C9A84C] font-medium leading-tight mt-0.5">UK Certified</span>
             </div>
 
-            <div className="w-px h-5 bg-[#C9A84C]/40 flex-shrink-0" />
+            <div className="w-px h-6 bg-[#C9A84C]/40 flex-shrink-0" />
 
             {/* Stat 3: 5000+ */}
             <div className="flex flex-col items-center text-center flex-1">
-              <span className="text-[11px] xs:text-[12px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">5000+</span>
-              <span className="text-[10px] text-[#C9A84C] font-medium leading-tight mt-0.5">Patients</span>
+              <span className="text-[12px] xs:text-[13px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">5000+</span>
+              <span className="text-[10px] xs:text-[10.5px] text-[#C9A84C] font-medium leading-tight mt-0.5">Patients</span>
             </div>
           </div>
         </div>
