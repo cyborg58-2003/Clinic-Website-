@@ -388,15 +388,15 @@ export default function HomePage() {
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundColor: "#FAF7F2",
-          height: "calc(100vh - 65px)",
-          maxHeight: "calc(100vh - 65px)",
+          height: "calc(100vh - 80px)",
+          maxHeight: "calc(100vh - 80px)",
         }}
       >
         {/* Doctor Image pinned to bottom right corner */}
         <img
           src="/Dr.png"
           alt="Dr. Farha Javaid"
-          className="absolute bottom-0 right-0 max-w-[56%] xs:max-w-[50%] max-h-[72%] h-auto object-contain pointer-events-none z-0 select-none"
+          className="absolute bottom-0 right-0 max-w-[95%] xs:max-w-[52%] max-h-[75%] h-auto object-contain pointer-events-none z-0 select-none"
         />
 
         {/* Top Badge — Center aligned top pill */}
@@ -415,16 +415,16 @@ export default function HomePage() {
         <div className="relative z-10 flex-1 flex flex-col justify-center py-2">
           <div className="flex flex-col items-start text-left max-w-[58%] xs:max-w-[55%]">
             {/* Category Tagline — Single Line & Positioned Higher */}
-            <div className="flex items-center gap-1.5 -mt-2 mb-3 w-max max-w-full">
+            <div className="flex items-center gap-1.5 -mt-20 mb-3 w-max max-w-full">
               <span className="w-3.5 h-[1.5px] bg-[#C9A84C] flex-shrink-0" />
-              <span className="text-[9px] xs:text-[10px] font-bold tracking-[0.14em] uppercase text-[#C9A84C] whitespace-nowrap">
+              <span className="text-[11px] xs:text-[10px] font-bold tracking-[0.14em] uppercase text-[#C9A84C] whitespace-nowrap">
                 SCIENCE. CARE. CONFIDENCE.
               </span>
             </div>
 
             {/* Headline — 2 Clean Lines */}
             <h1
-              className="font-bold text-[20px] xs:text-[22px] sm:text-[24px] leading-[1.2] tracking-tight mb-2"
+              className="font-bold text-[25px] xs:text-[23px] sm:text-[24px] leading-[1.2] tracking-tight mb-2"
               style={{ ...display, color: "#2D4A6B" }}
             >
               Advancing Health. Restoring Confidence. <br />
@@ -440,7 +440,7 @@ export default function HomePage() {
             </p> */}
 
             {/* CTA Buttons — Prominent Book Appointment & Explore Treatments */}
-            <div className="flex flex-col items-start gap-2 w-full max-w-[160px] xs:max-w-[170px] mt-3 mb-1">
+            <div className="flex flex-col items-start gap-2 w-full max-w-[160px] xs:max-w-[170px] mt-12 mb-1">
               {/* Button 1: Book Appointment (Glassy Transparent) */}
               <Link
                 to="/book-appointment"
