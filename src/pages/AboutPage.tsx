@@ -108,7 +108,7 @@ export default function AboutPage() {
             {/* LEFT COLUMN — Portrait Card */}
             <div className="w-[82%] mx-auto lg:w-full shrink-0 rounded-[32px] overflow-hidden shadow-[0_30px_60px_rgba(27,58,92,0.15)] flex justify-center items-center bg-transparent -mt-2 lg:-mt-12">
                <img 
-                 src="/dr_hero_card.jpg" 
+                 src="/dr_hero_card.jpeg" 
                  alt="Dr. Farha Javaid Qualifications" 
                  className="w-full h-auto object-contain scale-[1.06] translate-x-[1%] translate-y-[1.5%]" 
                />
