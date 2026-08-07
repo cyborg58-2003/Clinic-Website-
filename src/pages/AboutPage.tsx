@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { InteractiveAccreditationMarquee } from "../components/InteractiveAccreditationMarquee";
 import {
   Calendar,
   MessageCircle,
@@ -655,25 +656,8 @@ export default function AboutPage() {
             </h2>
           </div>
           
-          {/* Smooth Auto-Scrolling Logo Carousel */}
-          <div className="accreditation-marquee-container py-4">
-            <div className="accreditation-marquee-track">
-              {[...accreditationLogos, ...accreditationLogos].map((logo, idx) => (
-                <div
-                  key={idx}
-                  className="accreditation-logo-item"
-                  title={logo.title}
-                >
-                  <img
-                    src={logo.src}
-                    alt={logo.name}
-                    loading="lazy"
-                    className="h-28 md:h-36 w-auto object-contain max-h-[140px]"
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
+          {/* Interactive Physics Auto-Scrolling Logo Marquee */}
+          <InteractiveAccreditationMarquee logos={accreditationLogos} />
         </div>
       </section>
 
