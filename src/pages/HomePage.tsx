@@ -424,21 +424,21 @@ export default function HomePage() {
               Combining advanced regenerative medicine, aesthetic excellence, and expert OB-GYN care to support your health and well-being.
             </p>
 
-            {/* Micro Feature Icons Row (Star, Heart, Shield) — Spacious padding & margins */}
-            <div className="flex items-center justify-between w-full my-6 py-3 border-y border-[#C9A84C]/30 text-center">
-              <div className="flex flex-col items-center flex-1">
-                <Star className="w-4 h-4 text-[#C9A84C] mb-1.5" />
-                <span className="text-[9.5px] xs:text-[10px] font-semibold text-[#2D4A6B] leading-tight">Advanced<br/>Care</span>
+            {/* Micro Feature Icons Row (Star, Heart, Shield) — Compact horizontally */}
+            <div className="flex items-center gap-2 xs:gap-3 my-5 py-2 px-1 border-y border-[#C9A84C]/30 text-center max-w-max">
+              <div className="flex flex-col items-center px-1">
+                <Star className="w-3.5 h-3.5 text-[#C9A84C] mb-1" />
+                <span className="text-[9px] xs:text-[9.5px] font-semibold text-[#2D4A6B] leading-tight">Advanced<br/>Care</span>
               </div>
-              <div className="w-px h-8 bg-[#C9A84C]/30" />
-              <div className="flex flex-col items-center flex-1 px-0.5">
-                <Heart className="w-4 h-4 text-[#C9A84C] mb-1.5" />
-                <span className="text-[9.5px] xs:text-[10px] font-semibold text-[#2D4A6B] leading-tight">Personalized<br/>Approach</span>
+              <div className="w-px h-7 bg-[#C9A84C]/30 flex-shrink-0" />
+              <div className="flex flex-col items-center px-1">
+                <Heart className="w-3.5 h-3.5 text-[#C9A84C] mb-1" />
+                <span className="text-[9px] xs:text-[9.5px] font-semibold text-[#2D4A6B] leading-tight">Personalized<br/>Approach</span>
               </div>
-              <div className="w-px h-8 bg-[#C9A84C]/30" />
-              <div className="flex flex-col items-center flex-1">
-                <Shield className="w-4 h-4 text-[#C9A84C] mb-1.5" />
-                <span className="text-[9.5px] xs:text-[10px] font-semibold text-[#2D4A6B] leading-tight">Trusted<br/>Expertise</span>
+              <div className="w-px h-7 bg-[#C9A84C]/30 flex-shrink-0" />
+              <div className="flex flex-col items-center px-1">
+                <Shield className="w-3.5 h-3.5 text-[#C9A84C] mb-1" />
+                <span className="text-[9px] xs:text-[9.5px] font-semibold text-[#2D4A6B] leading-tight">Trusted<br/>Expertise</span>
               </div>
             </div>
 
