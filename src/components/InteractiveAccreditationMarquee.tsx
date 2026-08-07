@@ -72,14 +72,14 @@ export function InteractiveAccreditationMarquee({ logos }: Props) {
 
     if (dx !== 0) {
       lastMoveTimeRef.current = now;
-      // Add boost proportional to horizontal mouse speed
-      const speedBoost = dx * 16;
-      // If movementX > 0 (rightwards), increase velocity in right direction (+).
-      // If movementX < 0 (leftwards), increase velocity in left direction (-).
-      const newTarget = -40 + speedBoost;
+      // Inverted mouse interaction:
+      // Moving mouse RIGHT (dx > 0) -> logos slide fast to the LEFT (- velocity)
+      // Moving mouse LEFT (dx < 0) -> logos move to the RIGHT (+ velocity)
+      const speedBoost = dx * 28;
+      const newTarget = -40 - speedBoost;
       
-      // Clamp max velocity between -750 and +750 px/s for pleasant control
-      targetVelocityRef.current = Math.max(-750, Math.min(750, newTarget));
+      // Clamp max velocity between -900 and +900 px/s for fast responsive control
+      targetVelocityRef.current = Math.max(-900, Math.min(900, newTarget));
     }
   };
 
