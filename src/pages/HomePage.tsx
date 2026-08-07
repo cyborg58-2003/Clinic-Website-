@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import {
   Phone,
   MessageCircle,
@@ -119,6 +119,171 @@ const getTreatmentMedia = (
   return { type: "image", src: getTreatmentImage(slug, department) };
 };
 
+const BA_CASES = [
+  { treatment: "Tattoo Removal", image: "/ba-tattoo-removal.jpg" },
+  { treatment: "Hair Restoration", image: "/ba-hair-restoration.jpg" },
+  { treatment: "Acne Scar Treatment", image: "/ba-acne-scar.jpg" },
+  { treatment: "Mole Removal", image: "/ba-mole-removal.jpg" },
+  { treatment: "Scalp Treatment", image: "/ba-scalp-treatment.jpg" },
+  { treatment: "Rosacea Treatment", image: "/ba-rosacea-treatment.jpg" },
+  { treatment: "Body Contouring", image: "/ba-body-contouring.jpg" },
+  { treatment: "Laser Hair Removal", image: "/ba-laser-hair-removal.jpg" },
+  { treatment: "Vitiligo Treatment", image: "/ba-vitiligo-treatment.jpg" },
+  { treatment: "Skin Rejuvenation", image: "/ba-skin-rejuvenation.jpg" },
+];
+
+function BeforeAfterCarousel() {
+  const [active, setActive] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [slideDir, setSlideDir] = useState<"left" | "right">("left");
+  const touchStartX = useRef(0);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const goTo = useCallback((idx: number, dir: "left" | "right" = "left") => {
+    if (isTransitioning) return;
+    setSlideDir(dir);
+    setIsTransitioning(true);
+    setTimeout(() => {
+      setActive(idx);
+      setTimeout(() => setIsTransitioning(false), 50);
+    }, 150);
+  }, [isTransitioning]);
+
+  const goNext = useCallback(() => {
+    const next = (active + 1) % BA_CASES.length;
+    goTo(next, "left");
+  }, [active, goTo]);
+
+  const goPrev = useCallback(() => {
+    const prev = (active - 1 + BA_CASES.length) % BA_CASES.length;
+    goTo(prev, "right");
+  }, [active, goTo]);
+
+  useEffect(() => {
+    if (isPaused) return;
+    intervalRef.current = setInterval(goNext, 4000);
+    return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
+  }, [isPaused, goNext]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) goNext();
+      else goPrev();
+    }
+  };
+
+  return (
+    <section className="py-20 md:py-28 bg-background">
+      <div className="max-w-[1200px] mx-auto px-5">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <span
+            className="text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase block mb-4 flex items-center justify-center gap-3"
+            style={{ color: "var(--color-gold)" }}
+          >
+            <span className="w-8 h-[1px] bg-gold"></span>
+            REAL RESULTS
+            <span className="w-8 h-[1px] bg-gold"></span>
+          </span>
+          <h2
+            className="text-3xl md:text-[2.75rem] font-bold mt-3 text-navy leading-tight"
+            style={{ ...display }}
+          >
+            Before & After
+          </h2>
+          <p className="text-text-body text-[15px] mt-4 max-w-lg mx-auto">
+            See the real transformations our patients have achieved
+          </p>
+        </div>
+
+        {/* Carousel */}
+        <div
+          className="max-w-[700px] mx-auto"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={(e) => { setIsPaused(true); handleTouchStart(e); }}
+          onTouchEnd={(e) => { handleTouchEnd(e); setIsPaused(false); }}
+          aria-live="polite"
+        >
+          <div
+            className="overflow-hidden relative bg-white"
+            style={{ borderRadius: "14px", boxShadow: "0 4px 16px rgba(31,58,95,0.08)" }}
+          >
+            <div
+              className="transition-all duration-300 ease-out"
+              style={{
+                opacity: isTransitioning ? 0 : 1,
+                transform: isTransitioning
+                  ? `translateX(${slideDir === "left" ? "-30px" : "30px"})`
+                  : "translateX(0)",
+              }}
+            >
+              {/* Image with gold border + corner brackets */}
+              <div className="p-4 md:p-5">
+                <div className="relative">
+                  {/* Corner brackets */}
+                  <span className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-gold rounded-tl-[4px] z-10" />
+                  <span className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-gold rounded-tr-[4px] z-10" />
+                  <span className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-gold rounded-bl-[4px] z-10" />
+                  <span className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-gold rounded-br-[4px] z-10" />
+                  <div className="w-full overflow-hidden border-2 border-gold" style={{ borderRadius: "10px", aspectRatio: "16/10" }}>
+                    <img
+                      src={BA_CASES[active].image}
+                      alt={`${BA_CASES[active].treatment} before and after results`}
+                      className="w-full h-full object-cover object-top block"
+                      draggable={false}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            {/* Caption with flanking gold lines */}
+            <div className="px-6 py-4 text-center">
+              <div className="flex items-center justify-center gap-3">
+                <span className="w-4 h-[1px] bg-gold"></span>
+                <h4
+                  className="text-[16px] md:text-[18px] font-bold text-navy"
+                  style={{ ...display }}
+                >
+                  {BA_CASES[active].treatment}
+                </h4>
+                <span className="w-4 h-[1px] bg-gold"></span>
+              </div>
+            </div>
+          </div>
+
+          {/* Dot Indicators */}
+          <div className="flex justify-center gap-2 mt-6">
+            {BA_CASES.map((c, idx) => (
+              <button
+                key={idx}
+                onClick={() => goTo(idx, idx > active ? "left" : "right")}
+                aria-label={`Go to ${c.treatment} results`}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  idx === active
+                    ? "w-6 bg-gold"
+                    : "w-2 bg-navy/20 hover:bg-navy/40"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* CTA */}
+        <div className="text-center mt-10">
+          <Link to="/book-appointment" className="btn-primary">
+            Book Your Consultation
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function AnimatedNumber({
   target,
   suffix = "",
@@ -205,123 +370,104 @@ export default function HomePage() {
       {/* 1. HERO SECTION */}
       {/* Mobile Hero (visible on screens < 768px / < 1024px) */}
       <section
-        className="block md:hidden relative overflow-hidden text-[#1A2B3C] pt-3.5 px-3.5 pb-3 flex flex-col justify-between"
+        className="block md:hidden relative overflow-hidden text-[#2D4A6B] pt-3 px-3.5 pb-4 flex flex-col justify-between"
         style={{
-          backgroundImage: "url(/hero_mobile_back.png)",
-          backgroundSize: "cover",
-          backgroundPosition: "bottom",
+          backgroundImage: "url(/mobile_hero_back_newone.webp)",
+          backgroundSize: "100% auto",
+          backgroundRepeat:"no-repeat",
+          backgroundPosition: "right bottom",
           backgroundColor: "#FAF7F2",
-          minHeight: "calc(100svh - 76px)",
+          minHeight: "calc(100svh - 84px)",
         }}
       >
-        {/* Top Badge — absolutely pinned top-left */}
-        <div className="relative z-10 flex justify-start pt-3 pb-0">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#DFAD56]/60 bg-white/95 backdrop-blur-md px-2.5 py-1 shadow-sm max-w-full overflow-hidden">
-            <div className="w-3.5 h-3.5 rounded-full bg-[#DFAD56]/20 flex items-center justify-center flex-shrink-0">
-              <Shield className="w-2.5 h-2.5 text-[#DFAD56]" />
+        {/* Top Badge — 14-16px gap below badge before headline */}
+        <div className="relative z-10 flex justify-start pt-1 mb-3.5">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A84C]/60 bg-white/95 backdrop-blur-md px-3 py-1 shadow-sm max-w-full">
+            <div className="w-3.5 h-3.5 rounded-full bg-[#C9A84C]/20 flex items-center justify-center flex-shrink-0">
+              <Shield className="w-2.5 h-2.5 text-[#C9A84C]" />
             </div>
-            <span className="text-sm font-semibold text-[#1A2B3C] leading-tight whitespace-nowrap overflow-hidden text-ellipsis">
-              Pakistan's Pioneers in Aesthetic Gynaecology & Regenerative Medicine
+            <span className="text-[11px] xs:text-xs font-semibold text-[#2D4A6B] leading-tight text-left">
+              Pioneers in Aesthetic Gynaecology & Regenerative Medicine
             </span>
           </div>
         </div>
 
-        {/* Center Content — headline + description + buttons, vertically centered */}
-        <div className="relative z-10 flex-1 flex flex-col justify-center">
-          <div className="flex flex-col items-start text-left max-w-[52%]">
+        {/* Center Content — Headline spans 74% width to guarantee 2-line wrap for "Advancing Health. Restoring Confidence." */}
+        <div className="relative z-10 flex-1 flex flex-col justify-start pt-0 pb-2">
+          <div className="flex flex-col items-start text-left pl-0">
+            {/* Headline — max-w-[74%] guarantees 2 clean lines for "Advancing Health." & "Restoring Confidence." at 375px */}
             <h1
-              className="font-bold text-[19px] xs:text-[21px] leading-[1.18] tracking-tight mt-1"
-              style={{ ...display, color: "var(--color-navy)" }}
+              className="font-bold text-[19px] xs:text-[21px] sm:text-[23px] leading-[1.18] tracking-tight max-w-[74%] xs:max-w-[70%]"
+              style={{ ...display, color: "#2D4A6B", lineHeight: 1.18 }}
             >
               Advancing Health. <br />
               Restoring Confidence. <br />
-              <span style={{ color: "var(--color-gold)" }}>
+              <span style={{ color: "#C9A84C", lineHeight: 1.18 }}>
                 Where Science <br />
                 Meets Life.
               </span>
             </h1>
 
-            {/* Gold Sparkle Divider Line */}
-            <div className="flex items-center gap-2 mt-2.5 mb-2 w-full max-w-[115px]">
-              <div className="h-[1.5px] bg-[#DFAD56] flex-1" />
-              <Sparkles className="w-2.5 h-2.5 text-[#DFAD56]" />
-              <div className="h-[1.5px] bg-[#DFAD56] flex-1" />
+            {/* Clean full-width thin rule with centered accent dot — 14px vertical rhythm */}
+            <div className="flex items-center gap-2 mt-3 mb-3.5 w-full max-w-[130px]">
+              <div className="h-[1px] bg-[#C9A84C]/60 flex-1" />
+              <div className="w-1.5 h-1.5 rounded-full bg-[#C9A84C] flex-shrink-0" />
+              <div className="h-[1px] bg-[#C9A84C]/60 flex-1" />
             </div>
 
-            {/* Description Paragraph */}
-            <p className="text-[9.5px] xs:text-[10px] text-[#2C3E50] leading-[1.55] font-medium max-w-[165px] xs:max-w-[175px]">
-              Combining advanced regenerative medicine, aesthetic excellence, and expert OB-GYN care to support the health and well-being of women and men.
+            {/* Description Paragraph — max-w-[60%] with increased font size for readability */}
+            <p className="text-[11.5px] xs:text-[12.5px] text-[#2C3E50] leading-[1.48] font-medium max-w-[60%] xs:max-w-[56%] pr-3">
+              Combining advanced regenerative medicine, aesthetic excellence, and expert OB-GYN care to support your health.
             </p>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col gap-2 w-full mt-3 max-w-[170px] xs:max-w-[185px]">
+            {/* CTA Buttons — sleek compact inline buttons with large top margin from description text */}
+            <div className="flex flex-col items-start gap-2 mt-10 mb-8">
               {/* Button 1: Book Appointment */}
               <Link
                 to="/book-appointment"
-                className="btn-primary shimmer-btn-primary flex items-center justify-between rounded-xl px-3.5 py-2.5 font-bold text-white text-[10px] shadow-md transition-all duration-200 active:scale-[0.98]"
-                style={{
-                  backgroundColor: C.secondary,
-                }}
+                className="btn-primary shimmer-btn-primary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-bold text-white text-[10px] leading-none shadow-sm transition-all duration-200 active:scale-[0.98]"
+                style={{ backgroundColor: "#C9A84C" }}
               >
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <Calendar className="w-3.5 h-3.5 text-white flex-shrink-0" />
-                  <span className="whitespace-nowrap">Book Appointment</span>
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 text-white flex-shrink-0 ml-1" />
+                <Calendar className="w-3 h-3 text-white flex-shrink-0" />
+                <span className="whitespace-nowrap leading-none">Book Appointment</span>
+                <ArrowRight className="w-3 h-3 text-white flex-shrink-0 ml-0.5" />
               </Link>
 
               {/* Button 2: Explore Treatments */}
               <Link
                 to="/treatments"
-                className="btn-secondary flex items-center justify-between rounded-xl px-3.5 py-2.5 font-semibold text-[#1A2B3C] text-[10px] border border-[#DFAD56] bg-white/90 shadow-sm transition-all duration-200 active:scale-[0.98]"
+                className="btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-semibold text-[#2D4A6B] text-[10px] leading-none border border-[#C9A84C] bg-white/95 shadow-sm transition-all duration-200 active:scale-[0.98]"
               >
-                <span className="whitespace-nowrap">Explore Treatments</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#1A2B3C] flex-shrink-0 ml-1" />
+                <span className="whitespace-nowrap leading-none">Explore Treatments</span>
+                <ArrowRight className="w-3 h-3 text-[#2D4A6B] flex-shrink-0 ml-0.5" />
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Bottom Stats Row — no background, floats over hero image */}
-        <div className="relative z-10 mt-auto">
-          <div className="px-0 pt-2 pb-4">
-            <div className="flex items-center justify-around gap-3">
-              {/* Stat 1: 15+ Years */}
-              <div className="flex items-center gap-2 flex-1 justify-center">
-                <div className="size-9 rounded-full border border-[#DFAD56]/50 flex items-center justify-center flex-shrink-0">
-                  <Trophy className="size-5 text-gold" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-md font-bold text-surface">15+ Years</span>
-                  <span className="text-sm text-surface leading-tight">Experience</span>
-                </div>
-              </div>
+        {/* Bottom Stats Bar — 16px bottom margin, consistent 1-line stat headers */}
+        <div className="relative z-10 mt-auto pt-1 pb-3 px-1">
+          <div className="flex items-center justify-evenly gap-2 bg-white/90 backdrop-blur-md rounded-2xl border border-[#C9A84C]/40 py-2 px-3 shadow-sm">
+            {/* Stat 1: 15+ Years */}
+            <div className="flex flex-col items-center text-center flex-1">
+              <span className="text-[11px] xs:text-[12px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">15+ Years</span>
+              <span className="text-[10px] text-[#C9A84C] font-medium leading-tight mt-0.5">Experience</span>
+            </div>
 
-              <div className="w-px h-6 bg-[#DFAD56]/30 mx-1" />
+            <div className="w-px h-5 bg-[#C9A84C]/40 flex-shrink-0" />
 
-              {/* Stat 2: FCPS • MRCOG */}
-              <div className="flex items-center gap-2 flex-1 justify-center">
-                <div className="size-9 rounded-full border border-[#DFAD56]/50 flex items-center justify-center flex-shrink-0">
-                  <Users className="size-5 text-gold" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-md font-bold text-surface">FCPS • MRCOG</span>
-                  <span className="text-sm text-surface leading-tight">(UK)</span>
-                </div>
-              </div>
+            {/* Stat 2: FCPS, MRCOG */}
+            <div className="flex flex-col items-center text-center flex-1">
+              <span className="text-[11px] xs:text-[12px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">FCPS, MRCOG</span>
+              <span className="text-[10px] text-[#C9A84C] font-medium leading-tight mt-0.5">UK Certified</span>
+            </div>
 
-              <div className="w-px h-6 bg-[#DFAD56]/30 mx-1" />
+            <div className="w-px h-5 bg-[#C9A84C]/40 flex-shrink-0" />
 
-              {/* Stat 3: 5000+ */}
-              <div className="flex items-center gap-2 flex-1 justify-center">
-                <div className="size-9 rounded-full border border-[#DFAD56]/50 flex items-center justify-center flex-shrink-0">
-                  <Heart className="size-5 text-gold" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-md font-bold text-surface">5000+</span>
-                  <span className="text-sm text-surface">Happy Patients</span>
-                </div>
-              </div>
+            {/* Stat 3: 5000+ */}
+            <div className="flex flex-col items-center text-center flex-1">
+              <span className="text-[11px] xs:text-[12px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">5000+</span>
+              <span className="text-[10px] text-[#C9A84C] font-medium leading-tight mt-0.5">Patients</span>
             </div>
           </div>
         </div>
@@ -1099,111 +1245,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. YOUR HEALTH. OUR PRIORITY. */}
-      <section className="py-20 md:py-28 bg-background">
-        <div className="max-w-[1200px] mx-auto px-5">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            <div className="text-left reveal-base">
-              <span
-                className="text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase block mb-4 flex items-center gap-3"
-                style={{ color: "var(--color-gold)" }}
-              >
-                WHY CHOOSE DFJ CLINICS
-              </span>
-              <h2
-                className="text-3xl md:text-[2.75rem] font-bold mt-3 text-navy leading-tight mb-12"
-                style={{ ...display }}
-              >
-                Your Health. Our Priority.
-              </h2>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10">
-                {[
-                  {
-                    t: "Board-Certified",
-                    d: "Dr. Farha Javaid brings years of international expertise.",
-                    i: Trophy,
-                  },
-                  {
-                    t: "Pioneer Expert",
-                    d: "First certified specialist in aesthetic gynecology in Pakistan.",
-                    i: Star,
-                  },
-                  {
-                    t: "100% Confidential",
-                    d: "Your privacy is assured in a completely secure environment.",
-                    i: Shield,
-                  },
-                  {
-                    t: "Patient-First Care",
-                    d: "Tailored treatments ensuring comfort and complete safety.",
-                    i: Heart,
-                  },
-                ].map((item, idx) => (
-                  <div key={idx} className="flex flex-col gap-3 group">
-                    <div className="w-10 h-10 flex items-center justify-start text-[#4A7FA5]">
-                      <item.i size={24} strokeWidth={1.5} />
-                    </div>
-                    <div>
-                      <h4 className="text-[15px] font-bold text-[#1E2D3D] mb-1.5">{item.t}</h4>
-                      <p className="text-[13px] text-text-body leading-relaxed pr-4">{item.d}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="reveal-base relative" style={{ transitionDelay: "200ms" }}>
-              <div className="card-standard relative overflow-hidden p-10 md:p-14">
-                <svg
-                  className="absolute top-8 left-8 w-24 h-24 text-gold/15 pointer-events-none"
-                  fill="currentColor"
-                  viewBox="0 0 32 32"
-                >
-                  <path d="M10 8c-3.3 0-6 2.7-6 6v10h10V14H6c0-2.2 1.8-4 4-4V8zm18 0c-3.3 0-6 2.7-6 6v10h10V14H24c0-2.2 1.8-4 4-4V8z" />
-                </svg>
-                <div className="relative z-10">
-                  <p className="text-[16px] md:text-[18px] italic text-navy leading-relaxed mb-10 font-medium">
-                    "Finding a women's care authority who combines real medical excellence with the
-                    latest aesthetic techniques was life-changing for me. Dr. Farha completely
-                    understood my concerns."
-                  </p>
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-border-subtle relative">
-                      <img
-                        src="/avatar-sana.webp"
-                        alt="Sarah M."
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div>
-                      <div className="text-[14px] font-bold text-[#1E2D3D] flex items-center gap-1.5">
-                        Sarah M.
-                        <div className="w-3.5 h-3.5 rounded-full bg-[#4CAF7D] text-white flex items-center justify-center">
-                          <svg
-                            className="w-2 h-2"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth="3"
-                              d="M5 13l4 4L19 7"
-                            ></path>
-                          </svg>
-                        </div>
-                      </div>
-                      <div className="text-[12px] text-text-body">Verified Patient</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 4. BEFORE & AFTER RESULTS */}
+      <BeforeAfterCarousel />
 
       {/* 5. PATIENT STORIES */}
       <section className="py-20 md:py-28 bg-surface">
@@ -1220,7 +1264,7 @@ export default function HomePage() {
                 className="text-3xl md:text-[2.75rem] font-bold mt-3 text-navy leading-tight"
                 style={{ ...display }}
               >
-                Trusted by Women Like You
+                Trusted by Patients Like You
               </h2>
             </div>
             <Link to="/testimonials" className="btn-primary">
@@ -1228,7 +1272,7 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6">
             {[
               {
                 quote:
@@ -1250,6 +1294,13 @@ export default function HomePage() {
                 name: "Fatima Zahra",
                 city: "Taxila",
                 avatar: "/avatar-fatima.webp",
+              },
+              {
+                quote:
+                  "Professional care and real results. The hair transplant consultation was thorough and the team made me feel comfortable throughout.",
+                name: "Ahmed R.",
+                city: "Wah Cantt",
+                avatar: "/avatar-ahmed.webp",
               },
             ].map((item, idx) => (
               <div

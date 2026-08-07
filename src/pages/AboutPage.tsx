@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Calendar,
   MessageCircle,
@@ -60,8 +61,37 @@ const CustomShieldStarRibbon = ({ size = 60, className = "", strokeWidth = 1.2 }
   </svg>
 );
 
+const CREDENTIAL_TABS = [
+  "Medical Qualifications",
+  "Certifications",
+  "Clinical Roles",
+  "Specialties",
+  "Advanced Training",
+  "Workshops & Development",
+  "Academic & Speaking"
+];
+
 export default function AboutPage() {
-  const [activeTab, setActiveTab] = useState("Medical Qualifications");
+  const [activeTab, setActiveTab] = useState(CREDENTIAL_TABS[0]);
+  const [touchStart, setTouchStart] = useState(0);
+
+  const handleTouchStart = (e: React.TouchEvent) => setTouchStart(e.touches[0].clientX);
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (!touchStart) return;
+    const touchEnd = e.changedTouches[0].clientX;
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > 50;
+    const isRightSwipe = distance < -50;
+    
+    const currentIndex = CREDENTIAL_TABS.indexOf(activeTab);
+    if (isLeftSwipe && currentIndex < CREDENTIAL_TABS.length - 1) {
+      setActiveTab(CREDENTIAL_TABS[currentIndex + 1]);
+    }
+    if (isRightSwipe && currentIndex > 0) {
+      setActiveTab(CREDENTIAL_TABS[currentIndex - 1]);
+    }
+    setTouchStart(0);
+  };
   
   useEffect(() => {
     const targets = document.querySelectorAll<HTMLElement>(".reveal-section");
@@ -76,7 +106,7 @@ export default function AboutPage() {
           <div className="flex flex-col lg:grid lg:grid-cols-[520px_1fr] gap-[40px] lg:gap-[70px] items-center">
             
             {/* LEFT COLUMN — Portrait Card */}
-            <div className="w-[82%] mx-auto lg:w-full shrink-0 rounded-[32px] overflow-hidden shadow-[0_30px_60px_rgba(27,58,92,0.15)] flex justify-center items-center bg-transparent mt-2 lg:-mt-20">
+            <div className="w-[82%] mx-auto lg:w-full shrink-0 rounded-[32px] overflow-hidden shadow-[0_30px_60px_rgba(27,58,92,0.15)] flex justify-center items-center bg-transparent -mt-2 lg:-mt-12">
                <img 
                  src="/dr_hero_card.jpg" 
                  alt="Dr. Farha Javaid Qualifications" 
@@ -95,35 +125,16 @@ export default function AboutPage() {
 
               {/* Headline */}
               <h1 
-                className="font-semibold text-[#1B3A5C] leading-[1.1] mb-[14px] whitespace-nowrap"
+                className="font-semibold text-[#1B3A5C] leading-[1.1] mb-[4px] whitespace-nowrap"
                 style={{ fontFamily: "'Fraunces', 'Playfair Display', serif", fontSize: "clamp(32px, 3.2vw, 52px)" }}
               >
                 Dr. Farha Javaid
               </h1>
 
-              {/* Tagline Badges */}
-              <div className="flex flex-wrap gap-1.5 md:gap-[10px] mb-[28px]">
-                {[
-                  { text: "Aesthetic Physician", Icon: Stethoscope },
-                  { text: "Consultant Obstetrician & Gynaecologist", Icon: HeartPulse },
-                  { text: "Aesthetic & Medical Laser Expert", Icon: Sparkles },
-                  { text: "Regenerative Medicine", Icon: Dna },
-                  { text: "IVF & PCOS Specialist", Icon: Baby }
-                ].map((badge, idx) => (
-                  <span 
-                    key={idx}
-                    className={`inline-flex items-center justify-center px-2.5 py-1 md:px-[14px] md:py-[6px] rounded-full border font-[700] uppercase whitespace-nowrap shadow-sm shadow-[#C9A24B]/15 transition-all duration-300 ease-out lg:hover:scale-[1.03] lg:hover:-translate-y-0.5 text-[9px] sm:text-[10px] md:text-[11px] ${
-                      idx === 0 
-                        ? "bg-[#C9A24B] text-white border-transparent lg:hover:bg-[#B89445] lg:hover:shadow-md lg:hover:shadow-[#C9A24B]/30" 
-                        : "bg-[#C9A24B]/10 text-[#1B3A5C] border-[#C9A24B]/40 lg:hover:bg-[#C9A24B]/20 lg:hover:shadow-md lg:hover:shadow-[#C9A24B]/20"
-                    }`}
-                    style={{ letterSpacing: "0.06em" }}
-                  >
-                    <badge.Icon className="w-3 h-3 md:w-3.5 md:h-3.5 mr-1 md:mr-[6px] shrink-0" strokeWidth={2.5} />
-                    {badge.text}
-                  </span>
-                ))}
-              </div>
+              {/* Tagline */}
+              <p className="font-[700] text-[#C9A24B] uppercase mb-[28px] text-[12px] md:text-[14px]" style={{ letterSpacing: "0.1em" }}>
+                A LEADER. A HEALER. A TRUSTED PARTNER IN MENS & WOMEN'S HEALTH.
+              </p>
 
               {/* Bio */}
               <div 
@@ -181,9 +192,9 @@ export default function AboutPage() {
           </div>
 
           <div className="bg-surface rounded-3xl border border-gold/30 shadow-lg overflow-hidden max-w-5xl mx-auto flex flex-col">
-            {/* Tab Bar */}
-            <div className="flex w-full overflow-x-auto border-b border-gold/20 scrollbar-hide bg-surface/50">
-              {["Medical Qualifications", "Certifications", "Clinical Roles", "Specialties", "Advanced Training", "Workshops & Development", "Academic & Speaking"].map((tab) => (
+            {/* Desktop Tab Bar */}
+            <div className="hidden md:flex w-full overflow-x-auto border-b border-gold/20 scrollbar-hide bg-surface/50">
+              {CREDENTIAL_TABS.map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
@@ -195,8 +206,8 @@ export default function AboutPage() {
                 >
                   {tab === "Medical Qualifications" ? (
                     <>
-                      <span className="block md:inline">Medical</span>
-                      <span className="block md:inline md:ml-1">Qualifications</span>
+                      <span className="block">Medical</span>
+                      <span className="block">Qualifications</span>
                     </>
                   ) : (
                     tab
@@ -205,8 +216,44 @@ export default function AboutPage() {
               ))}
             </div>
 
+            {/* Mobile Tab UI */}
+            <div className="md:hidden flex flex-col items-center justify-center py-6 px-4 border-b border-gold/20 bg-surface/50">
+               <h3 className="text-gold font-bold text-[16px] uppercase tracking-widest text-center mb-3">
+                 {activeTab}
+               </h3>
+               
+               {/* Indicators */}
+               <div className="flex gap-2 mb-3">
+                 {CREDENTIAL_TABS.map((tab) => (
+                   <button 
+                     key={tab}
+                     onClick={() => setActiveTab(tab)}
+                     aria-label={`Go to ${tab} section`}
+                     className={`h-1.5 rounded-full transition-all duration-300 ${
+                       activeTab === tab ? "w-6 bg-gold" : "w-3 bg-navy/20"
+                     }`}
+                   />
+                 ))}
+               </div>
+               
+               <p className="text-[11px] text-navy/50 uppercase tracking-widest font-medium">
+                 Swipe left or right • {CREDENTIAL_TABS.indexOf(activeTab) + 1} of {CREDENTIAL_TABS.length}
+               </p>
+            </div>
+
             {/* Tab Content */}
-            <div className="p-8 md:p-12 lg:p-14 flex-1">
+            <AnimatePresence mode="wait">
+              <motion.div 
+                key={activeTab}
+                initial={{ opacity: 0, x: 15 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -15 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                onTouchStart={handleTouchStart}
+                onTouchEnd={handleTouchEnd}
+                className="p-8 md:p-12 lg:p-14 flex-1"
+                aria-live="polite"
+              >
               <div className={`grid grid-cols-1 md:grid-cols-2 ${(activeTab === "Certifications" || activeTab === "Clinical Roles" || activeTab === "Workshops & Development") ? "lg:grid-cols-3 lg:gap-x-10 xl:gap-x-12" : ""} gap-x-16 gap-y-10`}>
                 {activeTab === "Certifications" && [
                   { title: "Botulinum Toxin (Botox) & Dermal Fillers", desc: "Certification – Injectable Techniques (UK)" },
@@ -349,7 +396,8 @@ export default function AboutPage() {
                   </div>
                 ))}
               </div>
-            </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </section>
