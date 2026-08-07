@@ -442,28 +442,28 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* CTA Buttons — Spacious button padding & gap */}
-            <div className="flex flex-col gap-3.5 w-full mt-5 mb-4">
-              {/* Button 1: Book Appointment */}
+            {/* CTA Buttons — Primary Book Appointment & Smaller Secondary Explore Treatments */}
+            <div className="flex flex-col items-start gap-1.5 w-full max-w-[140px] xs:max-w-[150px] mt-3 mb-2">
+              {/* Button 1: Book Appointment (Primary - Full Width of container) */}
               <Link
                 to="/book-appointment"
-                className="btn-primary shimmer-btn-primary flex items-center justify-between rounded-xl px-4 py-3.5 font-bold text-white text-[11.5px] leading-none shadow-md transition-all duration-200 active:scale-[0.98] w-full"
+                className="btn-primary shimmer-btn-primary flex items-center justify-between rounded-md px-2.5 py-1.5 font-bold text-white text-[9px] xs:text-[9.5px] leading-none shadow-sm transition-all duration-200 active:scale-[0.98] w-full"
                 style={{ backgroundColor: "#C9A84C" }}
               >
-                <div className="flex items-center gap-2 min-w-0">
-                  <Calendar className="w-4 h-4 text-white flex-shrink-0" />
+                <div className="flex items-center gap-1 min-w-0">
+                  <Calendar className="w-3 h-3 text-white flex-shrink-0" />
                   <span className="whitespace-nowrap leading-none">Book Appointment</span>
                 </div>
-                <ArrowRight className="w-4 h-4 text-white flex-shrink-0 ml-1" />
+                <ArrowRight className="w-3 h-3 text-white flex-shrink-0 ml-0.5" />
               </Link>
 
-              {/* Button 2: Explore Treatments */}
+              {/* Button 2: Explore Treatments (Secondary - Smaller size & compact width) */}
               <Link
                 to="/treatments"
-                className="btn-secondary flex items-center justify-between rounded-xl px-4 py-3.5 font-semibold text-[#2D4A6B] text-[11.5px] leading-none border border-[#C9A84C] bg-white/95 shadow-sm transition-all duration-200 active:scale-[0.98] w-full"
+                className="btn-secondary inline-flex items-center justify-between rounded-lg px-2.5 py-1 font-semibold text-[#2D4A6B] text-[7.5px] xs:text-[8px] leading-none border border-gold bg-white/95 shadow-sm transition-all duration-200 active:scale-[0.98] self-start"
               >
                 <span className="whitespace-nowrap leading-none">Explore Treatments</span>
-                <ArrowRight className="w-4 h-4 text-[#2D4A6B] flex-shrink-0 ml-1" />
+                <ArrowRight className="w-2 h-2 text-[#2D4A6B] flex-shrink-0 ml-1" />
               </Link>
             </div>
 
