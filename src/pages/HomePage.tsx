@@ -372,8 +372,8 @@ export default function HomePage() {
       <section
         className="block md:hidden relative overflow-hidden text-[#2D4A6B] pt-5 px-4.5 pb-6 flex flex-col justify-between"
         style={{
-          backgroundImage: "url(/mobile_hero_background_new.jpeg)",
-          backgroundSize: "cover",
+          backgroundImage: "url(/mobile_hero_back_newone.webp)",
+          backgroundSize: "100% auto",
           backgroundPosition: "right bottom",
           backgroundColor: "#FAF7F2",
           minHeight: "calc(100vh - 65px)",
