@@ -77,11 +77,11 @@ export const treatmentImages: Record<string, string> = {
 
   // ── Obstetrics Care ───────────────────────────────────────────────────
   "preconception-counseling": "/preconceptionalcounseling.webp",
-  "antenatal-care": "/",
+  "antenatal-care": "/antenantal.webp",
   "normal-painless-delivery": "/treatment-painless-delivery.webp",
   "c-section": "/treatment-c-section.webp",
   "recurrent-miscarriages": "/treatment-recurrent-miscarriages.webp",
-  "postnatal-care": "/",
+  "postnatal-care": "/postnantal.webp",
   "normal-delivery": "/treatment-normal-delivery.webp",
   "painless-delivery": "/treatment-painless-delivery.webp",
   "pre-post-pregnancy": "/treatment-pre-post-pregnancy.webp",
