@@ -108,6 +108,16 @@ const accreditationLogos = [
     title: "Universitätsklinikum Schleswig-Holstein",
     src: "/Accreditations/badges/UK-SH.webp",
   },
+  {
+    name: "IAAGW",
+    title: "International Association of Aesthetic Gynaecology and Wellbeing",
+    src: "/Accreditations/badges/IAAGW.jpg",
+  },
+  {
+    name: "PAAG",
+    title: "Pakistan Association of Aesthetic Gynaecology",
+    src: "/Accreditations/badges/PAAG.jpg",
+  },
 ];
 
 const CREDENTIAL_TABS = [
