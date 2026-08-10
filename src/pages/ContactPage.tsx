@@ -114,7 +114,7 @@ export default function ContactPage() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const allTouched = { name: true, phone: true, email: true, message: true };
     setTouched(allTouched);
@@ -141,12 +141,38 @@ export default function ContactPage() {
     setIsSubmitting(true);
     setSubmitError("");
 
-    setTimeout(() => {
+    try {
+      const payload = {
+        access_key: "33848907-65ef-4a99-b119-67d0238eed43",
+        subject: "New Contact Form Submission - DFJ Clinics",
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        inquiry_type: formData.inquiryType,
+        message: `[INQUIRY TYPE: ${formData.inquiryType.toUpperCase()}]\n\n${formData.message}`,
+      };
+
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        setIsSubmitting(false);
+        setSubmitSuccess(true);
+        setFormData({ name: "", email: "", phone: "", inquiryType: "General Inquiry", message: "" });
+        setTouched({ name: false, phone: false, email: false, message: false });
+      } else {
+        setIsSubmitting(false);
+        setSubmitError("Something went wrong. Please try again or contact us directly.");
+      }
+    } catch {
       setIsSubmitting(false);
-      setSubmitSuccess(true);
-      setFormData({ name: "", email: "", phone: "", inquiryType: "General Inquiry", message: "" });
-      setTouched({ name: false, phone: false, email: false, message: false });
-    }, 1500);
+      setSubmitError("Something went wrong. Please try again or contact us directly.");
+    }
   };
 
   const faqs = [
