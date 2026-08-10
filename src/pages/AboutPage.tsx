@@ -118,6 +118,11 @@ const accreditationLogos = [
     title: "Pakistan Association of Aesthetic Gynaecology",
     src: "/Accreditations/badges/PAAG.jpg",
   },
+  {
+    name: "ISOG",
+    title: "International Society of Obstetrics & Gynaecology",
+    src: "/Accreditations/badges/ISOG.png",
+  },
 ];
 
 const CREDENTIAL_TABS = [
