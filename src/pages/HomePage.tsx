@@ -1165,65 +1165,11 @@ export default function HomePage() {
             {/* Top Left - Wide Card */}
             <Link
               to="/treatments/$department/$slug"
-              params={{ department: "aesthetic", slug: "botox" }}
+              params={{ department: "aesthetic", slug: "laser-hair-removal" }}
               className="card-standard reveal-base group relative overflow-hidden h-[300px] md:h-[380px] md:col-span-7 flex flex-col justify-end p-8"
             >
               <img
-                src="/botox.webp"
-                alt="Botox"
-                className="absolute inset-0 w-full h-full object-cover transition-transform ease-out group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A1828]/90 via-[#0A1828]/30 to-transparent" />
-              <div className="absolute top-6 left-6 bg-surface/20 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/30 text-[9px] font-extrabold tracking-widest text-white uppercase">
-                AESTHETIC
-              </div>
-              <div className="relative z-10">
-                <h3
-                  className="text-2xl md:text-3xl font-bold text-white mb-2"
-                  style={{ fontFamily: "'Outfit', sans-serif" }}
-                >
-                  Botox (Face & Body)
-                </h3>
-                <p className="text-white/80 text-[13px] md:text-[14px]">
-                  Reduce fine lines and wrinkles for a smoother look.
-                </p>
-              </div>
-            </Link>
-
-            {/* Top Right - Square Card */}
-            <Link
-              to="/treatments/$department/$slug"
-              params={{ department: "aesthetic", slug: "hydrafacial" }}
-              className="card-standard reveal-base group relative overflow-hidden h-[300px] md:h-[380px] md:col-span-5 flex flex-col justify-end p-8"
-              style={{ transitionDelay: "100ms" }}
-            >
-              <img
-                src="/hydrafacial.webp"
-                alt="Hydrafacial"
-                className="absolute inset-0 w-full h-full object-cover transition-transform ease-out group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0A1828]/90 via-[#0A1828]/30 to-transparent" />
-              <div className="absolute top-6 left-6 bg-surface/20 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/30 text-[9px] font-extrabold tracking-widest text-white uppercase">
-                AESTHETIC
-              </div>
-              <div className="relative z-10">
-                <h3
-                  className="text-2xl font-bold text-white mb-2"
-                  style={{ fontFamily: "'Outfit', sans-serif" }}
-                >
-                  Medical Grade HydraFacials
-                </h3>
-              </div>
-            </Link>
-
-            {/* Bottom Left - Square Card */}
-            <Link
-              to="/treatments/$department/$slug"
-              params={{ department: "aesthetic", slug: "laser-hair-removal" }}
-              className="card-standard reveal-base group relative overflow-hidden h-[300px] md:h-[380px] md:col-span-5 flex flex-col justify-end p-8"
-            >
-              <img
-                src="/laser.webp"
+                src="/treatment-laser-hair-removal.webp"
                 alt="Laser Hair Removal"
                 className="absolute inset-0 w-full h-full object-cover transition-transform ease-out group-hover:scale-105"
               />
@@ -1233,24 +1179,27 @@ export default function HomePage() {
               </div>
               <div className="relative z-10">
                 <h3
-                  className="text-2xl font-bold text-white mb-2"
+                  className="text-2xl md:text-3xl font-bold text-white mb-2"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
                 >
                   Laser Hair Removal
                 </h3>
+                <p className="text-white/80 text-[13px] md:text-[14px]">
+                  Advanced laser technology for smooth, hair-free skin.
+                </p>
               </div>
             </Link>
 
-            {/* Bottom Right - Wide Card */}
+            {/* Top Right - Square Card */}
             <Link
               to="/treatments/$department/$slug"
-              params={{ department: "aesthetic", slug: "fillers" }}
-              className="card-standard reveal-base group relative overflow-hidden h-[300px] md:h-[380px] md:col-span-7 flex flex-col justify-end p-8"
+              params={{ department: "aesthetic", slug: "body-contouring" }}
+              className="card-standard reveal-base group relative overflow-hidden h-[300px] md:h-[380px] md:col-span-5 flex flex-col justify-end p-8"
               style={{ transitionDelay: "100ms" }}
             >
               <img
-                src="/dermal_fillers.webp"
-                alt="Dermal Fillers"
+                src="/treatment-face-body-contouring.webp"
+                alt="Body Contouring"
                 className="absolute inset-0 w-full h-full object-cover transition-transform ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A1828]/90 via-[#0A1828]/30 to-transparent" />
@@ -1259,13 +1208,64 @@ export default function HomePage() {
               </div>
               <div className="relative z-10">
                 <h3
+                  className="text-2xl font-bold text-white mb-2"
+                  style={{ fontFamily: "'Outfit', sans-serif" }}
+                >
+                  Body Contouring
+                </h3>
+              </div>
+            </Link>
+
+            {/* Bottom Left - Square Card */}
+            <Link
+              to="/treatments/$department/$slug"
+              params={{ department: "gynecology", slug: "pcos" }}
+              className="card-standard reveal-base group relative overflow-hidden h-[300px] md:h-[380px] md:col-span-5 flex flex-col justify-end p-8"
+            >
+              <img
+                src="/treatment-pcos.webp"
+                alt="PCOS / PCOD Management"
+                className="absolute inset-0 w-full h-full object-cover transition-transform ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A1828]/90 via-[#0A1828]/30 to-transparent" />
+              <div className="absolute top-6 left-6 bg-surface/20 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/30 text-[9px] font-extrabold tracking-widest text-white uppercase">
+                GYNECOLOGY
+              </div>
+              <div className="relative z-10">
+                <h3
+                  className="text-2xl font-bold text-white mb-2"
+                  style={{ fontFamily: "'Outfit', sans-serif" }}
+                >
+                  PCOS / PCOD Management
+                </h3>
+              </div>
+            </Link>
+
+            {/* Bottom Right - Wide Card */}
+            <Link
+              to="/treatments/$department/$slug"
+              params={{ department: "aesthetic-gynecology", slug: "vaginal-tightening" }}
+              className="card-standard reveal-base group relative overflow-hidden h-[300px] md:h-[380px] md:col-span-7 flex flex-col justify-end p-8"
+              style={{ transitionDelay: "100ms" }}
+            >
+              <img
+                src="/treatment-vaginal-tightening.webp"
+                alt="Vaginal Tightening"
+                className="absolute inset-0 w-full h-full object-cover transition-transform ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A1828]/90 via-[#0A1828]/30 to-transparent" />
+              <div className="absolute top-6 left-6 bg-surface/20 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/30 text-[9px] font-extrabold tracking-widest text-white uppercase">
+                AESTHETIC GYNECOLOGY
+              </div>
+              <div className="relative z-10">
+                <h3
                   className="text-2xl md:text-3xl font-bold text-white mb-2"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
                 >
-                  Dermal Fillers
+                  Vaginal Tightening
                 </h3>
                 <p className="text-white/80 text-[13px] md:text-[14px]">
-                  Restore lost volume and enhance your natural contours.
+                  Surgical & Non-Surgical solutions for intimate wellness.
                 </p>
               </div>
             </Link>
