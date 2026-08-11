@@ -155,7 +155,7 @@ export default function Navbar() {
           >
             <div className="w-9 h-9 md:w-11 md:h-11 rounded-full border-[1.5px] border-gold bg-[#0F2137] flex items-center justify-center overflow-hidden flex-shrink-0">
               <img
-                src="/logo.webp"
+                src="/logo.png?v=2"
                 alt="DFJ Clinics Monogram"
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />

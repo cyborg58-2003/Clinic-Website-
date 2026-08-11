@@ -1429,7 +1429,7 @@ export default function HomePage() {
               </div>
 
               <div className="hidden md:block w-40 h-40 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-white/10 shadow-2xl flex-shrink-0">
-                <img src="/logo.webp" alt="Dr. Farha Javaid" className="w-full h-full object-center" />
+                <img src="/logo.png?v=2" alt="Dr. Farha Javaid" className="w-full h-full object-center" />
               </div>
             </div>
           </div>
