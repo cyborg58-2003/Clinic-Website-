@@ -468,37 +468,37 @@ export default function HomePage() {
         {/* Bottom Stats Bar */}
         <div className="relative z-10 mt-auto pt-2 pb-1 px-0.5">
           <div className="flex items-center justify-evenly gap-1.5 bg-white/90 backdrop-blur-md rounded-xl border border-[#C9A84C]/40 py-2.5 px-3 shadow-sm">
-            {/* Stat 1: 15+ Years */}
+            {/* Stat 1: 13+ Years Experience */}
             <div className="flex flex-col items-center text-center flex-1">
               <span className="text-[12px] xs:text-[13px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">
-                15+ Years
+                13+
               </span>
               <span className="text-[10px] xs:text-[10.5px] text-[#C9A84C] font-medium leading-tight mt-0.5">
-                Experience
+                Years Experience
               </span>
             </div>
 
             <div className="w-px h-6 bg-[#C9A84C]/40 flex-shrink-0" />
 
-            {/* Stat 2: FCPS, MRCOG */}
+            {/* Stat 2: 10K+ Patients Treated */}
             <div className="flex flex-col items-center text-center flex-1">
               <span className="text-[12px] xs:text-[13px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">
-                FCPS, MRCOG
+                10K+
               </span>
               <span className="text-[10px] xs:text-[10.5px] text-[#C9A84C] font-medium leading-tight mt-0.5">
-                UK Certified
+                Patients Treated
               </span>
             </div>
 
             <div className="w-px h-6 bg-[#C9A84C]/40 flex-shrink-0" />
 
-            {/* Stat 3: 5000+ */}
+            {/* Stat 3: 4.8/5 Google Rating */}
             <div className="flex flex-col items-center text-center flex-1">
               <span className="text-[12px] xs:text-[13px] font-bold text-[#2D4A6B] leading-none whitespace-nowrap">
-                5000+
+                4.8/5
               </span>
               <span className="text-[10px] xs:text-[10.5px] text-[#C9A84C] font-medium leading-tight mt-0.5">
-                Patients
+                Google Rating
               </span>
             </div>
           </div>
