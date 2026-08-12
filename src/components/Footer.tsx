@@ -188,6 +188,9 @@ export default function Footer() {
                 <a href={TEL} className="hover:text-white transition-colors">
                   0341-5555223
                 </a>
+                <a href="tel:+92514518994" className="hover:text-white transition-colors">
+                  (051) 4518994
+                </a>
                 <a
                   href={WA}
                   target="_blank"
@@ -200,8 +203,8 @@ export default function Footer() {
             </div>
             <div className="flex items-start gap-2.5">
               <Mail size={15} color="rgba(255,255,255,0.5)" className="mt-0.5" />
-              <a href="mailto:info@dfjclinics.com" className="hover:text-white transition-colors">
-                info@dfjclinics.com
+              <a href="mailto:dfjclinics@gmail.com" className="hover:text-white transition-colors">
+                dfjclinics@gmail.com
               </a>
             </div>
             <div className="flex items-start gap-2.5">
