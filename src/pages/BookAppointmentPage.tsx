@@ -32,6 +32,8 @@ const SITE_TITLE = "Book Appointment — DFJ Clinics | Dr. Farha Javaid";
 const SITE_DESC =
   "Schedule a private clinical consultation or aesthetic procedure at DFJ Clinics Wah Cantt. Secure, confidential booking online.";
 
+const CLINIC_WHATSAPP_NUMBER = "923415555223";
+
 
 
 const display = { fontFamily: "'Outfit', sans-serif" };
@@ -103,10 +105,49 @@ export default function BookAppointmentPage() {
     setFormData((prev) => ({ ...prev, date: dateStr }));
   };
 
+  const handleWhatsAppSubmit = () => {
+    const lines: string[] = [
+      "*New Appointment Request – DFJ Clinics*",
+      "",
+      `*Name:* ${formData.name.trim()}`,
+      `*Phone:* ${formData.phone.trim()}`,
+      `*Department:* ${selectedDeptLabel}`,
+    ];
+
+    if (selectedTreatmentName) {
+      lines.push(`*Treatment:* ${selectedTreatmentName}`);
+    }
+
+    lines.push(`*Preferred Date:* ${formData.date}`);
+
+    if (formData.timeSlot) {
+      const slotLabel = TIME_SLOTS.find((s) => s.id === formData.timeSlot)?.label;
+      if (slotLabel) {
+        lines.push(`*Time Window:* ${slotLabel}`);
+      }
+    }
+
+    if (formData.message.trim()) {
+      lines.push(`*Notes:* ${formData.message.trim()}`);
+    }
+
+    const encoded = encodeURIComponent(lines.join("\n"));
+    window.open(
+      `https://wa.me/${CLINIC_WHATSAPP_NUMBER}?text=${encoded}`,
+      "_blank",
+    );
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone || !formData.department || !formData.date) {
+    if (!formData.name.trim() || !formData.phone.trim() || !formData.department || !formData.date) {
       setSubmitError("Please complete all required fields marked with an asterisk (*).");
+      return;
+    }
+
+    const phoneDigits = formData.phone.replace(/\D/g, "");
+    if (phoneDigits.length !== 11) {
+      setSubmitError("Please enter a valid 11-digit phone number (e.g. 0341 5555223).");
       return;
     }
 
@@ -114,6 +155,7 @@ export default function BookAppointmentPage() {
     setSubmitError("");
 
     setTimeout(() => {
+      handleWhatsAppSubmit();
       setIsSubmitting(false);
       setSubmitSuccess(true);
     }, 1200);
