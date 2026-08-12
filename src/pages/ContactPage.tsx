@@ -363,6 +363,12 @@ export default function ContactPage() {
                             0341-5555223
                           </a>
                           <a
+                            href="tel:+92514518994"
+                            className="block text-[13px] md:text-sm font-semibold text-navy mb-1 hover:text-gold transition-colors text-left"
+                          >
+                            (051) 4518994
+                          </a>
+                          <a
                             href="https://wa.me/923415555223"
                             target="_blank"
                             rel="noreferrer"
