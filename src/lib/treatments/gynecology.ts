@@ -39,13 +39,13 @@ export const gynecologyTreatments: Treatment[] = [
       { question: "What is the difference between IUI and IVF?", answer: "IUI places prepared sperm inside the uterus around natural ovulation. IVF fertilizes eggs with sperm in a specialized lab before placing the embryo in the uterus." },
       { question: "Is ovulation induction painful?", answer: "No, it simply involves taking oral medication or tiny subcutaneous injections combined with quick ultrasound scans." }
     ],
-    relatedSlugs: ["pcos", "hsg-tube-test", "endometriosis-adenomyosis"],
+    relatedSlugs: ["pmos", "hsg-tube-test", "endometriosis-adenomyosis"],
     highlights: ["IVF (In Vitro Fertilization)", "IUI (Intrauterine Insemination)", "Ovulation Induction"],
     concerns: ["Infertility", "Fertility Options"],
     showBeforeAfter: false
   },
   {
-    slug: "pcos",
+    slug: "pmos",
     department: "gynecology",
     name: "PMOS / PCOD Management",
     typeTag: "SPECIALIST CARE",
@@ -76,7 +76,7 @@ export const gynecologyTreatments: Treatment[] = [
     ],
     relatedSlugs: ["menstrual-hormonal-disorders", "infertility", "ovarian-cysts"],
     highlights: ["Hormonal Balancing", "Ovulation Restoration", "Metabolic & Acne Management"],
-    concerns: ["PCOS", "Irregular Periods", "Hormonal Imbalance"],
+    concerns: ["PMOS", "Irregular Periods", "Hormonal Imbalance"],
     showBeforeAfter: false
   },
   {
@@ -109,7 +109,7 @@ export const gynecologyTreatments: Treatment[] = [
       { question: "What is considered heavy menstrual bleeding?", answer: "Needing to change pads every 1–2 hours, passing large blood clots, or periods lasting longer than 7 days." },
       { question: "How does the Mirena IUD help heavy periods?", answer: "Mirena releases a microscopic local progesterone dose that thins the uterine lining, reducing bleeding by up to 90%." }
     ],
-    relatedSlugs: ["pcos", "fibroids", "endometriosis-adenomyosis"],
+    relatedSlugs: ["pmos", "fibroids", "endometriosis-adenomyosis"],
     highlights: ["Irregular Periods", "Heavy Bleeding (Menorrhagia)", "Painful Periods (Dysmenorrhea)"],
     concerns: ["Menstrual Pain", "Heavy Bleeding", "Cycle Irregularity"],
     showBeforeAfter: false
@@ -144,7 +144,7 @@ export const gynecologyTreatments: Treatment[] = [
       { question: "Do all ovarian cysts require surgery?", answer: "No! Most simple functional cysts resolve spontaneously within 6 to 8 weeks and only require ultrasound observation." },
       { question: "Will cyst removal affect my fertility?", answer: "Dr. Farha uses microsurgical techniques specifically designed to preserve healthy ovarian tissue and protect your egg supply." }
     ],
-    relatedSlugs: ["pcos", "laparoscopic-surgery", "endometriosis-adenomyosis"],
+    relatedSlugs: ["pmos", "laparoscopic-surgery", "endometriosis-adenomyosis"],
     highlights: ["Pelvic Ultrasound Diagnosis", "Laparoscopic Cystectomy", "Hormonal Management"],
     concerns: ["Ovarian Cysts", "Pelvic Pain"],
     showBeforeAfter: false
@@ -440,7 +440,7 @@ export const gynecologyTreatments: Treatment[] = [
       { question: "Is an HSG test painful?", answer: "You may experience mild period-like cramps for a few minutes while the dye flows. Taking an over-the-counter painkiller 30 mins prior ensures comfort." },
       { question: "When is the best time in my cycle to take an HSG?", answer: "Between Days 7 and 10 of your menstrual cycle, after period bleeding stops completely but before ovulation." }
     ],
-    relatedSlugs: ["infertility", "laparoscopic-surgery", "pcos"],
+    relatedSlugs: ["infertility", "laparoscopic-surgery", "pmos"],
     highlights: ["Fallopian Tube Patency Check", "Uterine Cavity Evaluation"],
     concerns: ["Tubal Blockage", "Fertility Test"],
     showBeforeAfter: false

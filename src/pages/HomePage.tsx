@@ -1165,27 +1165,27 @@ export default function HomePage() {
             {/* Top Left - Wide Card */}
             <Link
               to="/treatments/$department/$slug"
-              params={{ department: "aesthetic", slug: "laser-hair-removal" }}
+              params={{ department: "obstetrics", slug: "normal-painless-delivery" }}
               className="card-standard reveal-base group relative overflow-hidden h-[300px] md:h-[380px] md:col-span-7 flex flex-col justify-end p-8"
             >
               <img
-                src="/treatment-laser-hair-removal.webp"
-                alt="Laser Hair Removal"
+                src="/treatment-painless-delivery.webp"
+                alt="Normal & Painless Vaginal Delivery"
                 className="absolute inset-0 w-full h-full object-cover transition-transform ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A1828]/90 via-[#0A1828]/30 to-transparent" />
               <div className="absolute top-6 left-6 bg-surface/20 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/30 text-[9px] font-extrabold tracking-widest text-white uppercase">
-                AESTHETIC
+                OBSTETRICS
               </div>
               <div className="relative z-10">
                 <h3
                   className="text-2xl md:text-3xl font-bold text-white mb-2"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
                 >
-                  Laser Hair Removal
+                  Normal & Painless Vaginal Delivery
                 </h3>
                 <p className="text-white/80 text-[13px] md:text-[14px]">
-                  Advanced laser technology for smooth, hair-free skin.
+                  Welcome your newborn safely with gentle labor coaching and epidural options.
                 </p>
               </div>
             </Link>
@@ -1198,7 +1198,7 @@ export default function HomePage() {
               style={{ transitionDelay: "100ms" }}
             >
               <img
-                src="/treatment-face-body-contouring.webp"
+                src="/treatment-cryolipolysis.webp"
                 alt="Body Contouring"
                 className="absolute inset-0 w-full h-full object-cover transition-transform ease-out group-hover:scale-105"
               />
@@ -1219,12 +1219,12 @@ export default function HomePage() {
             {/* Bottom Left - Square Card */}
             <Link
               to="/treatments/$department/$slug"
-              params={{ department: "gynecology", slug: "pcos" }}
+              params={{ department: "gynecology", slug: "pmos" }}
               className="card-standard reveal-base group relative overflow-hidden h-[300px] md:h-[380px] md:col-span-5 flex flex-col justify-end p-8"
             >
               <img
                 src="/treatment-pcos.webp"
-                alt="PCOS / PCOD Management"
+                alt="PMOS / PCOD Management"
                 className="absolute inset-0 w-full h-full object-cover transition-transform ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A1828]/90 via-[#0A1828]/30 to-transparent" />
@@ -1236,7 +1236,7 @@ export default function HomePage() {
                   className="text-2xl font-bold text-white mb-2"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
                 >
-                  PCOS / PCOD Management
+                  PMOS / PCOD Management
                 </h3>
               </div>
             </Link>
@@ -1428,8 +1428,11 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="hidden md:block w-40 h-40 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-white/10 shadow-2xl flex-shrink-0">
-                <img src="/logo.png?v=2" alt="Dr. Farha Javaid" className="w-full h-full object-center" />
+              <div className="flex flex-col items-center flex-shrink-0 mt-8 md:mt-0">
+                <div className="hidden md:block w-40 h-40 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-white/10 shadow-2xl mb-4 bg-navy">
+                  <img src="/logo.png?v=2" alt="Dr. Farha Javaid" className="w-full h-full object-center" />
+                </div>
+                <span className="text-gold font-bold tracking-[0.15em] uppercase text-[15px]" style={{ fontFamily: "'Outfit', sans-serif" }}>DFJ Clinics</span>
               </div>
             </div>
           </div>

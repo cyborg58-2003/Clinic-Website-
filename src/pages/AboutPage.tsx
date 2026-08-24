@@ -211,7 +211,7 @@ export default function AboutPage() {
                   With <span className="font-bold text-[#1B3A5C]">advanced international training</span> and a <span className="font-bold text-[#1B3A5C]">patient-centered approach</span>, Dr. Farha combines clinical expertise with the latest evidence-based techniques to deliver <span className="font-bold text-[#1B3A5C]">safe, personalized, and natural-looking treatments</span> tailored to each patient's unique needs and goals.
                 </p>
                 <p>
-                  Known for her <span className="font-bold text-[#1B3A5C]">commitment to excellence</span> and <span className="font-bold text-[#1B3A5C]">compassionate care</span>, Dr. Farha is dedicated to enhancing <span className="font-bold text-[#1B3A5C]">health, confidence, and overall well-being</span> through ethical, personalized, and evidence-based medical care.
+                  Known for her <span className="font-bold text-[#1B3A5C]">commitment to excellence</span> and <span className="font-bold text-[#1B3A5C]">compassionate care</span>, Dr. Farha is dedicated to enhancing <span className="font-bold text-[#1B3A5C]">health, confidence, and overall well-being</span> through ethical, personalized, and evidence-based medical care. Beyond her clinical practice, she is a respected <span className="font-bold text-[#1B3A5C]">international master trainer</span> who has educated and trained numerous doctors worldwide in advanced regenerative and aesthetic procedures.
                 </p>
               </div>
 
@@ -227,7 +227,7 @@ export default function AboutPage() {
                   className="relative z-10 italic font-[600] text-[#1B3A5C] mb-[8px]"
                   style={{ fontFamily: "'Fraunces', serif", fontSize: "22px", lineHeight: "1.4", maxWidth: "480px" }}
                 >
-                  &quot;I believe in treating every patient like family, combining expert care with trust and compassion.<br />My mission is to listen, understand, and support your health journey.&quot;
+                  &quot;I believe true expertise is not simply about knowing more&mdash;it is about continually learning, teaching, and bringing your very best to every patient you treat.&quot;
                 </p>
                 <div className="relative z-10 self-end flex items-center gap-[12px]">
                   <div className="w-[24px] h-[2px] bg-[#C9A24B]"></div>
