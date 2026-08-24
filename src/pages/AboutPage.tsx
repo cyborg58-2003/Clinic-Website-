@@ -126,13 +126,12 @@ const accreditationLogos = [
 ];
 
 const CREDENTIAL_TABS = [
-  "Medical Qualifications",
-  "Certifications",
-  "Clinical Roles",
-  "Specialties",
-  "Advanced Training",
-  "Workshops & Development",
-  "Academic & Speaking"
+  "Qualifications & Professional Credentials",
+  "Core Expertise",
+  "Professional Appointments",
+  "Leadership",
+  "Advanced Training & Professional Certifications",
+  "Professional Development"
 ];
 
 export default function AboutPage() {
@@ -165,7 +164,7 @@ export default function AboutPage() {
     <div className="bg-background text-navy font-sans min-h-screen pb-0">
       {/* 1. HERO SECTION */}
       <section id="bio" className="w-full flex justify-center overflow-hidden">
-        <div className="w-full max-w-[1400px] mx-auto px-[24px] py-[40px] lg:px-[60px] lg:py-[80px]">
+        <div className="w-full max-w-[1200px] mx-auto px-6 py-[40px] lg:py-[80px]">
           
           <div className="flex flex-col lg:grid lg:grid-cols-[520px_1fr] gap-[40px] lg:gap-[70px] items-center">
             
@@ -228,7 +227,7 @@ export default function AboutPage() {
                   className="relative z-10 italic font-[600] text-[#1B3A5C] mb-[8px]"
                   style={{ fontFamily: "'Fraunces', serif", fontSize: "22px", lineHeight: "1.4", maxWidth: "480px" }}
                 >
-                  "Empowering women through expert care, advanced treatments, and a personal touch."
+                  &quot;I believe in treating every patient like family, combining expert care with trust and compassion.<br />My mission is to listen, understand, and support your health journey.&quot;
                 </p>
                 <div className="relative z-10 self-end flex items-center gap-[12px]">
                   <div className="w-[24px] h-[2px] bg-[#C9A24B]"></div>
@@ -318,33 +317,18 @@ export default function AboutPage() {
                 className="p-8 md:p-12 lg:p-14 flex-1"
                 aria-live="polite"
               >
-              <div className={`grid grid-cols-1 md:grid-cols-2 ${(activeTab === "Certifications" || activeTab === "Clinical Roles" || activeTab === "Workshops & Development") ? "lg:grid-cols-3 lg:gap-x-10 xl:gap-x-12" : ""} gap-x-16 gap-y-10`}>
-                {activeTab === "Certifications" && [
-                  { 
-                    title: "Advanced Dermal Fillers Training (Basic & Advanced)", 
-                    desc: "United Kingdom (UK)" 
-                  },
-                  { 
-                    title: "Certification in Injectable Botulinum Toxin (Botox) & Dermal Fillers", 
-                    desc: "United Kingdom (UK)" 
-                  },
-                  { 
-                    title: "Advanced Thread Lift Training – Basic to Advanced Techniques", 
-                    desc: "United Kingdom (UK)" 
-                  },
-                  { 
-                    title: "Certification in PRP (Platelet-Rich Plasma), PRGF (Plasma Rich in Growth Factors), Microneedling & Mesotherapy", 
-                    desc: "United Kingdom (UK)" 
-                  },
-                  { 
-                    title: "Advanced Reproductive Health Training (BACME, UK)", 
-                    desc: "Simulations & Clinical Training",
-                    subItems: [
-                      "Ovum Pick-Up (OPU) Simulation",
-                      "Embryo Transfer (ET) Simulation",
-                      "Laparoscopy Simulation"
-                    ]
-                  },
+              <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-x-16 gap-y-10`}>
+                {activeTab === "Qualifications & Professional Credentials" && [
+                  { title: "MBBS", desc: "University of Health Sciences (UHS)" },
+                  { title: "MCPS", desc: "College of Physicians & Surgeons Pakistan (CPSP)" },
+                  { title: "Registered Medical Practitioner", desc: "Pakistan Medical & Dental Council (PMDC)" },
+                  { title: "American Board-Certified Trainer in Regenerative & Functional Gynaecology", desc: "" },
+                  { title: "Professional Diploma in Aesthetic Medicine", desc: "UK" },
+                  { title: "American Board-Certified in Regenerative Medicine", desc: "" },
+                  { title: "Professional Diploma in Aesthetic Gynaecology", desc: "UK" },
+                  { title: "American Board-Certified in Regenerative & Functional Gynaecology", desc: "" },
+                  { title: "Master's in IVF & Reproductive Medicine", desc: "with Advanced Training in PCOS Management - University of Kiel, Germany" },
+                  { title: "Member", desc: "Association of Aesthetic Physicians of Pakistan" }
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-5">
                     <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
@@ -352,7 +336,86 @@ export default function AboutPage() {
                     </div>
                     <div className="flex-1">
                       <h4 className="font-bold text-navy text-[16px] leading-[1.3]">{item.title}</h4>
-                      <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>
+                      {item.desc && <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>}
+                    </div>
+                  </div>
+                ))}
+
+                {activeTab === "Core Expertise" && [
+                  { title: "Aesthetic & Regenerative Gynaecology", desc: "" },
+                  { title: "Aesthetic & Regenerative Medicine", desc: "" },
+                  { title: "Medical Laser Medicine & Hair Restoration", desc: "" },
+                  { title: "IVF & Reproductive Medicine", desc: "" },
+                  { title: "Obstetrics & Gynaecology", desc: "" },
+                  { title: "Metabolic Health & Obesity Management", desc: "" },
+                  { title: "PCOS Management", desc: "" }
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-start gap-5">
+                    <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
+                        <CheckCircle2 size={18} />
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="font-bold text-navy text-[16px] leading-[1.3]">{item.title}</h4>
+                      {item.desc && <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>}
+                    </div>
+                  </div>
+                ))}
+
+                {activeTab === "Professional Appointments" && [
+                  { title: "Founder & Chief Executive Officer", desc: "DFJ Clinics | 2023-Present" },
+                  { title: "Consultant Aesthetic & Regenerative Gynaecologist", desc: "2018 - Present" },
+                  { title: "Consultant Obstetrician & Gynaecologist", desc: "SAH | 2016-Present" },
+                  { title: "Consultant Aesthetic Physician", desc: "3D Lifestyle | 2022-2023" },
+                  { title: "Senior Registrar in Obstetrics & Gynaecology", desc: "2012-2016" },
+                  { title: "Medical Intern in Obstetrics, Gynaecology & Radiology", desc: "2011-2012" }
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-start gap-5">
+                    <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
+                        <CheckCircle2 size={18} />
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="font-bold text-navy text-[16px] leading-[1.3]">{item.title}</h4>
+                      {item.desc && <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>}
+                    </div>
+                  </div>
+                ))}
+
+                {activeTab === "Leadership" && [
+                  { title: "Master Trainer", desc: "IVF, Reproductive Medicine & PCOS, UKSH, Germany" },
+                  { title: "American Board-Certified International Speaker & Trainer", desc: "in Regenerative, Functional & Cosmetic Gynaecology, delivering three international hands-on training programs annually for healthcare professionals" },
+                  { title: "Faculty Member & Speaker", desc: "AASP × AAWC" },
+                  { title: "Speaker & Chairperson", desc: "5th Global Conference on Gynaecology & Obstetrics, Malaysia" },
+                  { title: "Invited Speaker", desc: "2nd RAFA Summit" },
+                  { title: "Organizer", desc: "Professional Diploma in Facial Aesthetics (AACME)" },
+                  { title: "Guest Speaker", desc: "Breast Cancer Awareness Session" },
+                  { title: "Member", desc: "PADCON" },
+                  { title: "Participant", desc: "Pakistan Menopausal Conference" }
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-start gap-5">
+                    <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
+                        <CheckCircle2 size={18} />
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="font-bold text-navy text-[16px] leading-[1.3]">{item.title}</h4>
+                      {item.desc && <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>}
+                    </div>
+                  </div>
+                ))}
+
+                {activeTab === "Advanced Training & Professional Certifications" && [
+                  { title: "Advanced Dermal Fillers Training (Basic & Advanced)", desc: "UK" },
+                  { title: "Certification in Injectable Botulinum Toxin (Botox) & Dermal Fillers", desc: "UK" },
+                  { title: "Advanced Thread Lift Training (Basic to Advanced Techniques)", desc: "UK" },
+                  { title: "Certification in PRP (Platelet-Rich Plasma), PRGF (Plasma Rich in Growth Factors), Microneedling & Mesotherapy", desc: "UK" },
+                  { title: "Advanced Reproductive Health Training (BACME, UK)", desc: "Simulations & Clinical Training", subItems: ["Ovum Pick-Up (OPU) Simulation", "Embryo Transfer (ET) Simulation", "Laparoscopy Simulation"] }
+                ].map((item, idx) => (
+                  <div key={idx} className="flex items-start gap-5">
+                    <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
+                        <CheckCircle2 size={18} />
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="font-bold text-navy text-[16px] leading-[1.3]">{item.title}</h4>
+                      {item.desc && <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>}
                       {item.subItems && (
                         <ul className="mt-2.5 space-y-1.5">
                           {item.subItems.map((sub, sIdx) => (
@@ -367,92 +430,19 @@ export default function AboutPage() {
                   </div>
                 ))}
 
-                {activeTab === "Clinical Roles" && [
-                  { title: "Chief Executive Officer", desc: "DFJ Clinics | 2023–Present" },
-                  { title: "Consultant Aesthetic & Regenerative Gynaecologist", desc: "DFJ Clinics | 2023–Present" },
-                  { title: "Consultant Obstetrician & Gynaecologist", desc: "SAUH | 2016–Present" },
-                  { title: "Medical Laser Specialist", desc: "2022–Present" },
-                  { title: "Consultant Aesthetic Physician", desc: "3D Lifestyle | 2022–2023" },
-                  { title: "Senior Registrar, Obstetrics & Gynaecology", desc: "2012–2016" },
-                  { title: "Medical Intern", desc: "Obstetrics & Gynaecology & Radiology | 2011–2012" },
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-5">
-                    <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
-                        <CheckCircle2 size={18} />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-bold text-navy text-[16px] leading-[1.3]">{item.title}</h4>
-                      <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-
-                {activeTab === "Medical Qualifications" && [
-                  { title: "MBBS", desc: "University of Health Sciences (UHS)" },
-                  { title: "MCPS (Obstetrics & Gynaecology)", desc: "College of Physicians & Surgeons Pakistan (CPSP)" },
-                  { title: "Registered Medical Practitioner", desc: "Pakistan Medical & Dental Council (PMDC)" },
-                  { title: "Professional Diploma in Regenerative Medicine", desc: "United Kingdom" },
-                  { title: "Professional Diploma in Aesthetic Gynaecology", desc: "United Kingdom" },
-                  { title: "Master in IVF & Reproductive Medicine", desc: "Advanced Training in PCOS Management – University of Kiel, Germany" },
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-5">
-                    <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
-                        <CheckCircle2 size={18} />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-bold text-navy text-[16px] leading-[1.3]">{item.title}</h4>
-                      <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-
-                {activeTab === "Specialties" && [
-                  { title: "IVF & Reproductive Medicine", desc: "University Hospital Schleswig-Holstein, Germany" },
-                  { title: "Aesthetic Gynecology", desc: "IAAGSW, United Kingdom" },
-                  { title: "Facial & Body Aesthetic Medicine", desc: "United Kingdom" },
-                  { title: "High-Risk Pregnancy Care", desc: "Comprehensive Antenatal Management" },
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-5">
-                    <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
-                        <CheckCircle2 size={18} />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-bold text-navy text-[16px] leading-[1.3]">{item.title}</h4>
-                      <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-
-                {activeTab === "Advanced Training" && [
-                  { title: "Advanced Dermal Fillers Training", desc: "Basic & Advanced Techniques (UK)" },
-                  { title: "Advanced Thread Lift Training", desc: "Basic to Advanced Techniques (UK)" },
-                  { title: "Advanced Reproductive Health Training", desc: "BACME, UK – Ovum Pick-Up (OPU), Embryo Transfer (ET) & Laparoscopy Simulation" },
-                  { title: "Exosome & PLLA Biostimulators", desc: "Cellular Rejuvenation & Collagen Restoration" },
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-5">
-                    <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
-                        <CheckCircle2 size={18} />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-bold text-navy text-[16px] leading-[1.3]">{item.title}</h4>
-                      <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-
-                {activeTab === "Workshops & Development" && [
+                {activeTab === "Professional Development" && [
                   { title: "Basic Life Support (BLS)", desc: "College of Physicians & Surgeons Pakistan (CPSP)" },
-                  { title: "Aesthetic Dermatology", desc: "Workshop" },
-                  { title: "Breast Cancer Symposium", desc: "Scientific Symposium" },
-                  { title: "Sexually Transmitted Diseases (STDs)", desc: "Seminar" },
-                  { title: "Women's Health Awareness", desc: "Leaflet Competition" },
-                  { title: "Pakistan Association of Dermatologists (PAD)", desc: "Workshop" },
-                  { title: "Emergency Obstetric Skills", desc: "Workshop" },
+                  { title: "Workshop on Aesthetic Dermatology", desc: "" },
+                  { title: "Breast Cancer Symposium", desc: "" },
+                  { title: "Seminar on Sexually Transmitted Diseases (STDs)", desc: "" },
+                  { title: "Women's Health Awareness Leaflet Competition", desc: "" },
+                  { title: "Workshop by the Pakistan Association of Dermatologists (PAD)", desc: "" },
+                  { title: "Emergency Obstetric Skills Workshop", desc: "" },
                   { title: "16th Biennial Scientific Conference", desc: "Society of Obstetricians & Gynaecologists of Pakistan (SOGP)" },
-                  { title: "Hepatitis C – Prognosis & Management", desc: "Workshop on Advances" },
-                  { title: "Primary Surgical Skills", desc: "Workshop" },
-                  { title: "Communication Skills", desc: "Workshop" },
-                  { title: "Introduction to Computer & Internet Skills", desc: "Skill Development" },
+                  { title: "Workshop on Advances in the Prognosis & Management of Hepatitis C", desc: "" },
+                  { title: "Primary Surgical Skills Workshop", desc: "" },
+                  { title: "Communication Skills Workshop", desc: "" },
+                  { title: "Introduction to Computer & Internet Skills", desc: "" }
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-start gap-5">
                     <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
@@ -460,28 +450,7 @@ export default function AboutPage() {
                     </div>
                     <div className="flex-1">
                       <h4 className="font-bold text-navy text-[16px] leading-[1.3]">{item.title}</h4>
-                      <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>
-                    </div>
-                  </div>
-                ))}
-
-                {activeTab === "Academic & Speaking" && [
-                  { title: "Faculty Member & Speaker", desc: "AASP × AAWC, 2025" },
-                  { title: "Faculty Member", desc: "42nd PADCON, 2023" },
-                  { title: "Invited Speaker", desc: "2nd RAFA Summit, 2025" },
-                  { title: "Organizer", desc: "Professional Diploma in Facial Aesthetics (AACME), 2023" },
-                  { title: "Guest Speaker", desc: "Breast Cancer Awareness Session, 2022" },
-                  { title: "Master Trainer", desc: "IVF, Reproductive Medicine & PCOS, UKSH, Germany, 2024" },
-                  { title: "Speaker & Chairperson", desc: "5th Global Conference on Gynaecology & Obstetrics, Malaysia, 2026" },
-                  { title: "American Board-Certified International Speaker & Trainer", desc: "Regenerative, Functional & Cosmetic Gynaecology (2024–Present) — delivering three international hands-on training programs annually for healthcare professionals" },
-                ].map((item, idx) => (
-                  <div key={idx} className="flex items-start gap-5">
-                    <div className="w-9 h-9 rounded-full border border-gold flex items-center justify-center text-gold bg-gold/10 shrink-0 mt-0.5">
-                        <CheckCircle2 size={18} />
-                    </div>
-                    <div className="flex-1">
-                      <h4 className="font-bold text-navy text-[16px] leading-[1.3]">{item.title}</h4>
-                      <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>
+                      {item.desc && <p className="text-navy/60 text-[14px] mt-1.5 leading-[1.5]">{item.desc}</p>}
                     </div>
                   </div>
                 ))}
@@ -502,6 +471,10 @@ export default function AboutPage() {
             <h2 className="text-[2.5rem] md:text-[3rem] font-bold text-navy leading-tight" style={display}>
               Surgical Training & Procedural Expertise
             </h2>
+          
+            <p className="mt-6 text-[15px] md:text-[16px] text-navy/70 leading-[1.6] max-w-3xl mx-auto">
+              Our clinical and procedural expertise spans four major categories: <strong className="text-gold">Aesthetic & Regenerative Gynecology</strong>, <strong className="text-gold">Medical Laser</strong>, <strong className="text-gold">IVF & Fertility</strong>, and <strong className="text-gold">Obstetrics</strong>.
+            </p>
           </div>
 
           <div className="relative max-w-5xl mx-auto">
@@ -626,7 +599,7 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 relative z-10 w-full">
               {[
-                { year: "2009", title: "Practice Founded", desc: "Started with a vision to provide quality care", img: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=253&auto=format&fit=crop" },
+                { year: "2013", title: "Practice Founded", desc: "Started with a vision to provide quality care", img: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=253&auto=format&fit=crop" },
                 { year: "2016", title: "Aesthetic Expansion", desc: "Expanded into advanced aesthetic treatments", img: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=253&auto=format&fit=crop" },
                 { year: "2022", title: "DFJ Flagship Center", desc: "Opened our state-of-the-art flagship clinic", img: "/images/flagship-center.jpg" },
                 { year: "Future", title: "Continued Innovation", desc: "Committed to learning and elevating patient care", img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=253&auto=format&fit=crop" },
@@ -670,7 +643,7 @@ export default function AboutPage() {
               { icon: Infinity, title: "Proven Expertise", desc: "Years of clinical experience in gynecology, fertility, and aesthetics." },
               { icon: Crown, title: "International Standards", desc: "Globally recognized training and certifications ensure world-class care." },
               { icon: Star, title: "Personalized Care", desc: "Every patient receives individual attention and a customized plan." },
-              { icon: Wand2, title: "Comprehensive Services", desc: "All women's health and aesthetic solutions under one trusted roof." },
+              { icon: Wand2, title: "4 Core Specialties", desc: "Aesthetic & Regenerative Gynecology, Medical Laser, IVF & Fertility, and Obstetrics." },
               { icon: Building2, title: "Trusted Flagship Center", desc: "A modern, patient-friendly clinic built on trust, excellence, and results." },
             ].map((item, idx) => (
               <div key={idx} className="bg-surface rounded-3xl border border-gold/20 p-8 flex flex-col items-center text-center shadow-sm hover:shadow-lg hover:border-gold/50 transition-all duration-300">
@@ -747,3 +720,4 @@ export default function AboutPage() {
     </div>
   );
 }
+
