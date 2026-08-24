@@ -567,7 +567,7 @@ export const aestheticTreatments: Treatment[] = [
     department: "aesthetic",
     category: "Face & Body Procedures",
     name: "Mole Removal",
-    typeTag: "SURGICAL PROCEDURE",
+    typeTag: "NON SURGICAL PROCEDURE",
     hasDedicatedPage: true,
     shortDescription:
       "Painless radiofrequency ablation or micro-excision of benign facial and body moles, skin tags, warts, and seborrheic keratoses.",
@@ -730,7 +730,7 @@ export const aestheticTreatments: Treatment[] = [
       { question: "Do the threads dissolve naturally?", answer: "Yes, PDO threads dissolve safely in 6 to 8 months, leaving behind newly formed collagen scaffolding." }
     ],
     relatedSlugs: ["hifu-face-body", "botox", "filler"],
-    highlights: ["Midface & Cheek Vector Lift", "Lower Face & Jowl Definition", "Fox Eye & Eyebrow Lift Threads", "Neck Tightening Thread Lift"],
+    highlights: ["Midface & Cheek Vector Lift", "Aptos", "Lower Face & Jowl Definition", "Fox Eye & Eyebrow Lift Threads", "Neck Tightening Thread Lift"],
     showBeforeAfter: true,
   },
   {
