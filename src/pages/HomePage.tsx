@@ -1213,6 +1213,9 @@ export default function HomePage() {
                 >
                   Body Contouring
                 </h3>
+                <p className="text-white/80 text-[13px] md:text-[14px]">
+                  Freeze stubborn fat, smooth cellulite, and tone your muscles.
+                </p>
               </div>
             </Link>
 
@@ -1238,6 +1241,9 @@ export default function HomePage() {
                 >
                   PMOS / PCOD Management
                 </h3>
+                <p className="text-white/80 text-[13px] md:text-[14px]">
+                  Regain hormonal balance, normalize menstrual cycles.
+                </p>
               </div>
             </Link>
 
