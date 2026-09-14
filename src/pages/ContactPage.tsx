@@ -236,8 +236,8 @@ export default function ContactPage() {
               >
                 <div className="relative md:p-4">
                   {/* Subtle offset frame */}
-                  <div className="hidden md:block absolute inset-0 border-[1.5px] border-gold/20 translate-x-3 translate-y-3 -z-10" />
-                  <div className="overflow-hidden md:shadow-lg relative aspect-[4/3] md:aspect-square bg-surface">
+                  <div className="hidden md:block absolute inset-0  translate-x-3 translate-y-3 -z-10" />
+                  <div className="overflow-hidden md:shadow-lg relative aspect-[4/3] bg-surface">
                     <img
                       src="/contact_hero_clean.webp"
                       alt="Clinic Interior"
